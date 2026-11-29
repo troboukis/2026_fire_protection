@@ -1,14 +1,13 @@
 {
   "sources": {
     "kathimerini": {
-      "url": "https://www.kathimerini.gr/culture/tv/564617467/nees-istories-exi-diaforetikoi-kosmoi-sto-ertflix/",
-      "title": "Νέες ιστορίες, έξι διαφορετικοί κόσμοι στο ERTFLIX",
-      "normalized_title": "ΝΕΕΣ ΙΣΤΟΡΙΕΣ, ΕΞΙ ΔΙΑΦΟΡΕΤΙΚΟΙ ΚΟΣΜΟΙ ΣΤΟ ERTFLIX",
+      "url": "https://www.kathimerini.gr/world/564621121/israil-se-exelixi-oi-synomilies-netaniachoy-aizenkot/",
+      "title": "Ισραήλ: Σε εξέλιξη οι συνομιλίες Νετανιάχου – Αϊζενκοτ",
+      "normalized_title": "ΙΣΡΑΗΛ: ΣΕ ΕΞΕΛΙΞΗ ΟΙ ΣΥΝΟΜΙΛΙΕΣ ΝΕΤΑΝΙΑΧΟΥ – ΑΙΖΕΝΚΟΤ",
       "seen_urls": [
-        "https://www.kathimerini.gr/culture/tv/564617467/nees-istories-exi-diaforetikoi-kosmoi-sto-ertflix/",
-        "https://www.kathimerini.gr/world/564619384/nea-vavel-gia-to-klima/"
+        "https://www.kathimerini.gr/world/564621121/israil-se-exelixi-oi-synomilies-netaniachoy-aizenkot/"
       ],
-      "seen_at_utc": "2026-11-29T10:30:05.409962+00:00"
+      "seen_at_utc": "2026-11-29T10:51:06.007302+00:00"
     },
     "news247": {
       "url": "https://www.news247.gr/politiki/androulakis-oi-epta-desmefseis-tou-pasok-gia-tis-mikromesaies-epixeiriseis/",
@@ -1260,33 +1259,35 @@
       "seen_at_utc": "2026-07-13T16:41:36.396004+00:00"
     },
     "protothema": {
-      "url": "https://www.protothema.gr/greece/article/1918822/kakokairia-argos-upohreotikes-oi-adiolisthitikes-alusides-se-dromous-tis-dutikis-makedonias-pou-ishuoun-periorismoi/?utm_source=rss",
-      "title": "Κακοκαιρία Argos: Υποχρεωτικές οι αντιολισθητικές αλυσίδες σε δρόμους της Δυτικής Μακεδονίας, πού ισχύουν περιορισμοί",
-      "normalized_title": "ΚΑΚΟΚΑΙΡΙΑ ARGOS: ΥΠΟΧΡΕΩΤΙΚΕΣ ΟΙ ΑΝΤΙΟΛΙΣΘΗΤΙΚΕΣ ΑΛΥΣΙΔΕΣ ΣΕ ΔΡΟΜΟΥΣ ΤΗΣ ΔΥΤΙΚΗΣ ΜΑΚΕΔΟΝΙΑΣ, ΠΟΥ ΙΣΧΥΟΥΝ ΠΕΡΙΟΡΙΣΜΟΙ",
+      "url": "https://www.protothema.gr/greece/article/1918833/plimmurise-xana-me-lumata-i-leoforos-poseidonos-tritokosmikes-kai-epikindunes-katastaseis-grafei-o-dimarhos-alimou/?utm_source=rss",
+      "title": "Πλημμύρισε ξανά με λύματα η λεωφόρος Ποσειδώνος, «τριτοκοσμικές και επικίνδυνες καταστάσεις» μιλά ο δήμαρχος Αλίμου",
+      "normalized_title": "ΠΛΗΜΜΥΡΙΣΕ ΞΑΝΑ ΜΕ ΛΥΜΑΤΑ Η ΛΕΩΦΟΡΟΣ ΠΟΣΕΙΔΩΝΟΣ, «ΤΡΙΤΟΚΟΣΜΙΚΕΣ ΚΑΙ ΕΠΙΚΙΝΔΥΝΕΣ ΚΑΤΑΣΤΑΣΕΙΣ» ΜΙΛΑ Ο ΔΗΜΑΡΧΟΣ ΑΛΙΜΟΥ",
       "seen_urls": [
-        "https://www.protothema.gr/greece/article/1918822/kakokairia-argos-upohreotikes-oi-adiolisthitikes-alusides-se-dromous-tis-dutikis-makedonias-pou-ishuoun-periorismoi/?utm_source=rss"
+        "https://www.protothema.gr/greece/article/1918833/plimmurise-xana-me-lumata-i-leoforos-poseidonos-tritokosmikes-kai-epikindunes-katastaseis-grafei-o-dimarhos-alimou/?utm_source=rss"
       ],
-      "seen_at_utc": "2026-11-29T10:30:05.410071+00:00"
+      "seen_at_utc": "2026-11-29T10:51:06.007379+00:00"
     },
     "efsyn": {
-      "url": "https://www.efsyn.gr/politiki/1519821/androylakis-stirizoyme-ton-pedro-santseth-kai-toys-ispanoys-sosialistes-giati-edeixan-enan-diaforetiko-dromo/",
-      "title": "Ανδρουλάκης: «Στηρίζουμε τον Πέδρο Σάντσεθ και τους Ισπανούς σοσιαλιστές, γιατί έδειξαν έναν διαφορετικό δρόμο»",
-      "normalized_title": "ΑΝΔΡΟΥΛΑΚΗΣ: «ΣΤΗΡΙΖΟΥΜΕ ΤΟΝ ΠΕΔΡΟ ΣΑΝΤΣΕΘ ΚΑΙ ΤΟΥΣ ΙΣΠΑΝΟΥΣ ΣΟΣΙΑΛΙΣΤΕΣ, ΓΙΑΤΙ ΕΔΕΙΞΑΝ ΕΝΑΝ ΔΙΑΦΟΡΕΤΙΚΟ ΔΡΟΜΟ»",
+      "url": "https://www.efsyn.gr/life/1519827/ioanna-paliospyroy-apo-ta-pleyra-moy-eftiaxan-ayto-to-aristoyrgima-i-sygklonistiki-anartisi/",
+      "title": "Ιωάννα Παλιοσπύρου: «Από τα πλευρά μου έφτιαξαν αυτό το αριστούργημα» – Η συγκλονιστική ανάρτησή της",
+      "normalized_title": "ΙΩΑΝΝΑ ΠΑΛΙΟΣΠΥΡΟΥ: «ΑΠΟ ΤΑ ΠΛΕΥΡΑ ΜΟΥ ΕΦΤΙΑΞΑΝ ΑΥΤΟ ΤΟ ΑΡΙΣΤΟΥΡΓΗΜΑ» – Η ΣΥΓΚΛΟΝΙΣΤΙΚΗ ΑΝΑΡΤΗΣΗ ΤΗΣ",
       "seen_urls": [
-        "https://www.efsyn.gr/politiki/1519821/androylakis-stirizoyme-ton-pedro-santseth-kai-toys-ispanoys-sosialistes-giati-edeixan-enan-diaforetiko-dromo/"
+        "https://www.efsyn.gr/life/1519827/ioanna-paliospyroy-apo-ta-pleyra-moy-eftiaxan-ayto-to-aristoyrgima-i-sygklonistiki-anartisi/",
+        "https://www.efsyn.gr/ellada/1519823/kakokairia-argos-epikairopoiithike-to-ektakto-deltio-vrohes-10-mpofor-kai-hionia-oi-periohes-se-red-code/"
       ],
-      "seen_at_utc": "2026-11-29T10:30:05.410038+00:00"
+      "seen_at_utc": "2026-11-29T10:51:06.007363+00:00"
     },
     "in_gr": {
-      "url": "https://www.in.gr/2026/11/29/sports/football/episimo-telos-o-korona-apo-ton-panathinaiko/",
-      "title": "Επίσημο: Τέλος ο Κορόνα από τον Παναθηναϊκό",
-      "normalized_title": "ΕΠΙΣΗΜΟ: ΤΕΛΟΣ Ο ΚΟΡΟΝΑ ΑΠΟ ΤΟΝ ΠΑΝΑΘΗΝΑΙΚΟ",
+      "url": "https://www.in.gr/2026/11/29/politics/epikairotita/kke-synista-anekdoto-na-paristanei-o-mitsotakis-oti-dithen-diapragmateyetai-stin-ee-gia-to-symferon-ton-agroton/",
+      "title": "ΚΚΕ: Συνιστά ανέκδοτο να παριστάνει ο Μητσοτάκης ότι δήθεν διαπραγματεύεται στην ΕΕ για το συμφέρον των αγροτών",
+      "normalized_title": "ΚΚΕ: ΣΥΝΙΣΤΑ ΑΝΕΚΔΟΤΟ ΝΑ ΠΑΡΙΣΤΑΝΕΙ Ο ΜΗΤΣΟΤΑΚΗΣ ΟΤΙ ΔΗΘΕΝ ΔΙΑΠΡΑΓΜΑΤΕΥΕΤΑΙ ΣΤΗΝ ΕΕ ΓΙΑ ΤΟ ΣΥΜΦΕΡΟΝ ΤΩΝ ΑΓΡΟΤΩΝ",
       "seen_urls": [
-        "https://www.in.gr/2026/11/29/sports/football/episimo-telos-o-korona-apo-ton-panathinaiko/",
-        "https://www.in.gr/2026/11/29/greece/agrinio-i-15xroni-itan-tromokratimeni-i-paidiki-prostasia-einai-athorakisti-leei-o-giannopoulos-tou-xamogelou/"
+        "https://www.in.gr/2026/11/29/politics/epikairotita/kke-synista-anekdoto-na-paristanei-o-mitsotakis-oti-dithen-diapragmateyetai-stin-ee-gia-to-symferon-ton-agroton/",
+        "https://www.in.gr/2026/11/29/politics/epikairotita/tsoukalas-gia-mitsotaki-mataia-epixeirei-na-vgei-apo-tin-eikona-apodromis-kai-aposynthesis-tis-kyvernisis-tou/",
+        "https://www.in.gr/2026/11/29/politics/politiki-grammateia/mitsotakis-proeklogikes-yposxeseis-gia-metra-36-dis-eyro-eos-to-2030-kai-eksaggelies-se-ola-ta-metopa/"
       ],
-      "seen_at_utc": "2026-11-29T10:30:05.409999+00:00"
+      "seen_at_utc": "2026-11-29T10:51:06.007336+00:00"
     }
   },
-  "updated_at_utc": "2026-11-29T10:30:05.410137+00:00"
+  "updated_at_utc": "2026-11-29T10:51:06.007430+00:00"
 }
