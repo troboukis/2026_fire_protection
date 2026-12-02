@@ -199,3 +199,22 @@ def test_run_relevance_filter_handles_all_empty_decision_columns(tmp_path, monke
     assert stats["rows_processed"] == 1
     assert stats["rows_relevant"] == 1
     assert bool(pd.read_csv(input_csv).loc[0, "is_relevant"]) is True
+
+
+@pytest.mark.parametrize(
+    "subject",
+    [
+        "(Πυροπροστασία 2026) Εργασίες καθαρισμού και συντήρησης αγροτικών δρόμων",
+        "Δασοκομικοί χειρισμοί για την αντιπυρική προστασία των δασών",
+        "ΕΡΓΑ ΑΝΤΙΠΥΡΙΚΗΣ ΠΡΟΣΤΑΣΙΑΣ",
+    ],
+)
+def test_production_keywords_match_fire_protection_subjects(subject):
+    raw_df = pd.DataFrame([{"ada": "TEST-FIRE", "subject": subject, "org_name_clean": "ΔΗΜΟΣ Χ"}])
+
+    enriched, _ = mod.apply_relevance_filter(
+        raw_df, {}, mod.build_keyword_specs(mod.RELEVANCE_KEYWORDS), progress_every=1
+    )
+
+    assert bool(enriched.loc[0, "subject_match"]) is True
+    assert bool(enriched.loc[0, "is_relevant"]) is True

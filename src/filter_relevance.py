@@ -53,10 +53,10 @@ DEFAULT_FILTERED_CSV = REPO_DIR / "data" / "2026_diavgeia_filtered.csv"
 DEFAULT_RELEVANCE_LOG = REPO_DIR / "logs" / "relevance_filter_runs.csv"
 
 RELEVANCE_KEYWORDS = [
-    # "πυροπροστ",
+    "πυροπροστ",
     "αποψιλ",
     "δασοπροστ",
-    # "αντιπυρ",
+    "αντιπυρ",
     "δασικων πυρκαγιων",
     "δασικη πυρκαγια",
     "δημιουργια περιμετρικων ζωνων",
@@ -90,6 +90,9 @@ RELEVANCE_KEYWORDS = [
     "ΚΑΤΑΣΒΕΣΗ ΔΑΣΙΚΗΣ ΠΥΡΚΑΓΙΑΣ",
     "ΠΥΡΟΜΕΤΕΩΡΟΛΟΓΙΚΟΥ",
     "σχεδίων Πολιτικής Προστασίας",
+    "δασικου οδικου",
+    "περιαστικών δασών",
+    "δασικών δρόμων",
 ]
 
 RELEVANCE_COLUMNS = [

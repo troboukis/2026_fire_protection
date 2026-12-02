@@ -43,6 +43,7 @@ from municipality_normalization import normalizeMunicipality
 from src.diavgeia_amounts import resolve_diavgeia_amount_text
 from src.diavgeia_contract_links import CONTRACT_DIAVGEIA_LINKS_SELECT
 from src.diavgeia_relevance_rules import is_confirmed_irrelevant_decision
+from src.filter_relevance import parse_saved_boolean
 from src.keyword_exclusions import DEFAULT_EXCLUDE_KEYWORDS, keyword_max_intervening_words, text_has_exclusion
 from src.kimdis_relevance_rules import is_confirmed_irrelevant_procurement
 from src.organization_exclusions import record_has_hospital_organization
@@ -1548,7 +1549,12 @@ def load_existing_diavgeia_adas(cur, diav: pd.DataFrame) -> set[str]:
 
 
 def filter_new_diavgeia_rows(diav: pd.DataFrame, existing_adas: set[str]) -> pd.DataFrame:
-    """Apply exclusions only to potential inserts; preserve already stored documents."""
+    """Apply relevance and exclusions only to potential inserts; preserve already stored documents.
+
+    A new document is inserted only when src/filter_relevance.py saved
+    is_relevant=True for it. Rows still awaiting a relevance decision are
+    skipped and remain candidates for a later run.
+    """
     if diav.empty:
         return diav
     if "ada" in diav.columns:
@@ -1559,12 +1565,19 @@ def filter_new_diavgeia_rows(diav: pd.DataFrame, existing_adas: set[str]) -> pd.
     if incoming.empty:
         return diav
     excluded = incoming.apply(diavgeia_source_is_excluded, axis=1)
+    if "is_relevant" in incoming.columns:
+        relevance = incoming["is_relevant"].map(parse_saved_boolean)
+    else:
+        relevance = pd.Series(None, index=incoming.index, dtype=object)
+    relevant = relevance.eq(True)
     keep_mask = ~new_mask
-    keep_mask.loc[new_mask] = ~excluded
+    keep_mask.loc[new_mask] = relevant & ~excluded
     log(
-        f"Checked exclusions for {len(incoming)} new Diavgeia candidates; "
+        f"Checked relevance and exclusions for {len(incoming)} new Diavgeia candidates; "
         f"preserved {int((~new_mask).sum())} existing rows; "
-        f"skipped {int(excluded.sum())} excluded candidates"
+        f"skipped {int(relevance.eq(False).sum())} not relevant, "
+        f"{int(relevance.isna().sum())} awaiting a relevance decision, "
+        f"{int((relevant & excluded).sum())} excluded candidates"
     )
     return diav.loc[keep_mask].copy()
 

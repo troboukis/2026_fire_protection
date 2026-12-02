@@ -27,6 +27,53 @@ Run:
 python fetch_diavgeia.py
 ```
 
+## Αναδρομικός έλεγχος κατάστασης συμβάσεων ΚΗΜΔΗΣ
+
+Από τη ρίζα του repository:
+
+```bash
+.fireprotection/bin/python src/audit_kimdis_contracts.py --year "$(TZ=Europe/Athens date +%Y)"
+```
+
+Η παραπάνω εντολή χρησιμοποιεί το τρέχον ημερολογιακό έτος. Για άλλο έτος
+δίνεται η επιθυμητή τιμή στο `--year`. Ελέγχονται όλες οι ήδη αποθηκευμένες
+συμβάσεις που ανήκουν στο επιλεγμένο έτος βάσει ΑΔΑΜ, υπογραφής ή ανάρτησης. Περιλαμβάνει ακυρωμένες και
+παλιότερες εκδόσεις, χωρίς φίλτρα ποσού, CPV ή αναδόχου. Εμφανίζει progress bar
+και, για κάθε διαφορά, το ΑΔΑΜ και τις προηγούμενες/νέες τιμές.
+**Η προεπιλεγμένη εκτέλεση ενημερώνει αμέσως τη βάση**, με ξεχωριστή συναλλαγή
+και επαλήθευση ανά σύμβαση.
+
+Ελέγχονται και συγχρονίζονται η ακύρωση και τα στοιχεία της, προηγούμενο/επόμενο
+ΑΔΑΜ, ενδείξεις τροποποίησης/παράτασης, ημερομηνίες υπογραφής/έναρξης/λήξης και
+διάρκεια. Για κάθε ΑΔΑΜ το script στέλνει μόνο `referenceNumber`, χωρίς
+`dateFrom`, `dateTo` ή χρονικά παράθυρα 180 ημερών.
+
+Προαιρετικός έλεγχος χωρίς ενημερώσεις:
+
+```bash
+.fireprotection/bin/python src/audit_kimdis_contracts.py --year "$(TZ=Europe/Athens date +%Y)" --dry-run
+```
+
+Με το `--reference-number` και το ακριβές ΑΔΑΜ μπορεί να περιοριστεί
+ο έλεγχος σε μία συγκεκριμένη αποθηκευμένη σύμβαση.
+Οι προηγούμενες τιμές, οι απαντήσεις του API και το αποτέλεσμα κάθε ενημέρωσης
+αποθηκεύονται στο ignored `exports/kimdis-audit-<έτος>/<εκτέλεση>/`. Η διακοπή με Ctrl-C
+διατηρεί τις ολοκληρωμένες διορθώσεις· επόμενη εκτέλεση επανελέγχει τα δεδομένα.
+
+Αποτυχημένη/ελλιπής απάντηση, απουσία από το API, ταυτόχρονη αλλαγή της εγγραφής,
+ή απάντηση που αναιρεί γνωστή ακύρωση/σύνδεση καταγράφεται ως μη ολοκληρωμένος
+έλεγχος και δεν προκαλεί αυτόματη διαγραφή ή επανενεργοποίηση. Η απόσυρση πράξης
+(`revoked`) καταγράφεται για χωριστό έλεγχο, επειδή δεν υπάρχει αντίστοιχο πεδίο
+στο σημερινό σχήμα. Αν μείνουν σφάλματα ή ανεξέλεγκτες εγγραφές, η εντολή
+επιστρέφει μη μηδενικό exit code. Δεν γίνεται εισαγωγή νέων συμβάσεων ή αλλαγή
+ποσών, αναδόχων, ταξινομήσεων, CSV ή checkpoints της κανονικής συλλογής.
+
+Στοχευμένες δοκιμές χωρίς πρόσβαση σε API/βάση:
+
+```bash
+.fireprotection/bin/python -m pytest scripts/test_audit_kimdis_contracts.py
+```
+
 ## Current fires data source
 
 The live `public.current_fires` dataset and the homepage fire ticker are sourced from the Hellenic Fire Service live incidents page:
@@ -1013,6 +1060,10 @@ Behavior:
   existing identities are skipped by default and rows missing from the CSV are not deleted
 - by default, `stage2_load_erd.py` prunes `public.procurement` rows that match excluded keywords
   after payment upsert; `--skip-prune-excluded-procurements` disables only that final delete step
+- `stage2_load_erd.py` reads `data/2026_diavgeia.csv` and inserts a new ADA into `public.diavgeia`
+  only when `src/filter_relevance.py` saved `is_relevant == True` and no exclusion applies;
+  new ADAs without a saved decision are skipped until a later run, and ADAs already in the
+  database are preserved without a second check
 - `ingest_procurement.py` loads header-level rows from `data/2026_diavgeia_filtered.csv`
 - `ingest_procurement_lines.py` expands line-level detail from:
   - `spending_contractors_details`

@@ -141,5 +141,9 @@
   "m_c492e29a80bc": "✕ exclude",
   "m_3f60758b9dad": "Aerial forest firefighting services",
   "m_cad2d4cb1f47": "Forest monitoring or assessment services",
-  "m_f85b7907e4af": "Hire of aircraft with crew"
+  "m_f85b7907e4af": "Hire of aircraft with crew",
+  "m_8a78df894650": "We update only fields that differ and record the previous and new values. The link between versions may already be recorded in the newer contract, pointing back to the older one. Adding the corresponding link from the older contract to the newer one makes the records more complete; it does not represent a new amendment.",
+  "m_de76796a22ab": "Retrospective checks of cancellations and contract versions",
+  "m_dea26d8802da": "At regular intervals, contracts for the current year are checked retrospectively to identify possible changes in their status. For example, we check whether a contract has been cancelled or amended. The database is then updated.",
+  "m_ffa97099cbe0": "Cancelled contracts and superseded versions of the same contract are excluded from the analysis, so that each chain is counted only once."
 }

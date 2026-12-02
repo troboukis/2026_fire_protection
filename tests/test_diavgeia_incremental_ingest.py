@@ -5,9 +5,9 @@ from ingest import stage2_load_erd as loader
 
 def test_ingest_checks_only_new_documents_and_blocks_deleted_history(monkeypatch):
     source = pd.DataFrame([
-        {"ada": "EXISTING", "subject": "Συντήρηση πυροσβεστήρων", "org_name_clean": "Χ"},
-        {"ada": "DELETED", "subject": "Συντήρηση πυροσβεστήρων", "org_name_clean": "Χ"},
-        {"ada": "NEW", "subject": "Συντήρηση αντιπυρικών ζωνών", "org_name_clean": "Χ"},
+        {"ada": "EXISTING", "subject": "Συντήρηση πυροσβεστήρων", "org_name_clean": "Χ", "is_relevant": "True"},
+        {"ada": "DELETED", "subject": "Συντήρηση πυροσβεστήρων", "org_name_clean": "Χ", "is_relevant": "True"},
+        {"ada": "NEW", "subject": "Συντήρηση αντιπυρικών ζωνών", "org_name_clean": "Χ", "is_relevant": "True"},
     ], index=[10, 20, 30])
     checked_adas = []
     original_policy = loader.diavgeia_source_is_excluded
@@ -46,14 +46,38 @@ def test_existing_documents_do_not_invoke_exclusion_policy(monkeypatch):
 
 def test_documents_without_ada_are_checked_as_potential_inserts():
     source = pd.DataFrame([
-        {"ada": "", "subject": "Συντήρηση πυροσβεστήρων"},
-        {"ada": None, "subject": "Συντήρηση αντιπυρικών ζωνών"},
+        {"ada": "", "subject": "Συντήρηση πυροσβεστήρων", "is_relevant": "True"},
+        {"ada": None, "subject": "Συντήρηση αντιπυρικών ζωνών", "is_relevant": "True"},
     ])
     selected = loader.filter_new_diavgeia_rows(source, {"EXISTING"})
     assert selected["subject"].tolist() == ["Συντήρηση αντιπυρικών ζωνών"]
 
     selected_without_column = loader.filter_new_diavgeia_rows(source.drop(columns="ada"), set())
     assert selected_without_column["subject"].tolist() == ["Συντήρηση αντιπυρικών ζωνών"]
+
+
+def test_new_documents_require_a_saved_positive_relevance_decision():
+    source = pd.DataFrame([
+        {"ada": "EXISTING-FALSE", "subject": "Προμήθεια υλικών μαγειρικής", "is_relevant": "False"},
+        {"ada": "NEW-TRUE", "subject": "Συντήρηση αντιπυρικών ζωνών", "is_relevant": "True"},
+        {"ada": "NEW-BOOL", "subject": "Πυροπροστασία 2026 αγροτικοί δρόμοι", "is_relevant": True},
+        {"ada": "NEW-FALSE", "subject": "Προμήθεια υλικών μαγειρικής", "is_relevant": "False"},
+        {"ada": "NEW-PENDING", "subject": "Υπηρεσίες καθαρισμού κτιρίων", "is_relevant": ""},
+        {"ada": "NEW-INVALID", "subject": "Κουταλιών-Πιρουνιών", "is_relevant": "nan"},
+        {"ada": "NEW-EXCLUDED", "subject": "Συντήρηση πυροσβεστήρων", "is_relevant": "True"},
+    ])
+    selected = loader.filter_new_diavgeia_rows(source, {"EXISTING-FALSE"})
+    # Stored documents stay untouched; new ones need relevance and no exclusion.
+    assert selected["ada"].tolist() == ["EXISTING-FALSE", "NEW-TRUE", "NEW-BOOL"]
+
+
+def test_new_documents_without_relevance_column_are_not_inserted():
+    source = pd.DataFrame([
+        {"ada": "EXISTING", "subject": "Συντήρηση αντιπυρικών ζωνών"},
+        {"ada": "NEW", "subject": "Συντήρηση αντιπυρικών ζωνών"},
+    ])
+    selected = loader.filter_new_diavgeia_rows(source, {"EXISTING"})
+    assert selected["ada"].tolist() == ["EXISTING"]
 
 
 def test_empty_diavgeia_source_needs_no_exclusion_check(monkeypatch):

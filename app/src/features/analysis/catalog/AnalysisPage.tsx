@@ -2,8 +2,7 @@ import AnalysisCard from './AnalysisCard'
 import { fireSeasonReview } from './fireSeasonReview'
 import './AnalysisCatalog.css'
 
-// The yearly report stays off the catalog until it is complete; its page remains reachable by URL.
-const SHOW_YEARLY_REPORT = false
+const SHOW_YEARLY_REPORT = true
 
 export default function AnalysisPage() {
   return (

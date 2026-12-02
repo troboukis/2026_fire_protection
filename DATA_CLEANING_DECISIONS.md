@@ -191,6 +191,17 @@ Update, 2026-10-21:
 - Implementation: `src/fetch_kimdis_procurements.py` and `data/mappings/kimdis_reviewed_title_overrides.json`.
 - Date: 2026-10-20.
 
+### 13. Diavgeia ingestion requires a positive relevance decision
+
+- Problem: the Diavgeia full-text search also returns decisions that mention the search terms only in the document body (e.g. `Ρ8Ψ346Μ3ΥΠ-9ΞΤ`, `6Δ4Ο46Μ3ΥΠ-Υ2Κ`, `9Κ8Γ46Μ3ΥΠ-20Σ`, `9Χ6ΩΩ18-4Α6` on 2026-12-01). `src/filter_relevance.py` marked them `is_relevant = False`, but the importer loaded the raw CSV and applied only the exclusion lists, so they entered `public.diavgeia`. On 2026-12-01, 173 of 221 stored decisions had `is_relevant = False`.
+- Decision:
+- The importer inserts a new ADA only when its saved `is_relevant` is `True` and no exclusion applies. ADAs without a saved decision are skipped and retried on a later run.
+- `πυροπροστ` and `αντιπυρ` are relevance keywords again. `Προϋπολογισμού` remains in the list.
+- Saved relevance decisions and documents already in the database are not re-evaluated.
+- Scope: ingest (new documents) / relevance filter (new rows).
+- Implementation: `ingest/stage2_load_erd.py` (`filter_new_diavgeia_rows`), `src/filter_relevance.py` (`RELEVANCE_KEYWORDS`).
+- Date: 2026-12-02.
+
 ## Open / Next
 
 - Προαιρετικά: αποθήκευση `amount_raw_text`, `amount_corrected`, `correction_reason` στη βάση.

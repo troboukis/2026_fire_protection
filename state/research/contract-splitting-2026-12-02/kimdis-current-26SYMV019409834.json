@@ -1,0 +1,308 @@
+{
+  "requested_at": "2026-12-02T12:29:21.489822+02:00",
+  "request": {
+    "method": "POST",
+    "url": "https://cerpp.eprocurement.gov.gr/khmdhs-opendata/contract?page=0",
+    "json": {
+      "referenceNumber": "26SYMV019409834"
+    }
+  },
+  "status": 200,
+  "retry_after": null,
+  "response": {
+    "content": [
+      {
+        "title": "Εργασίες καθαρισμού οικοπέδων προς πρόληψη πυρκαγιών-κοπής βλάστησης περιαστικών δασων ΜΕΣΣΑΤΙΔΑ",
+        "referenceNumber": "26SYMV019409834",
+        "prevReferenceNo": null,
+        "noticeReferenceNumber": null,
+        "submissionDate": "2026-07-09T09:42:58.845",
+        "lastUpdateDate": "2026-08-31",
+        "contractSignedDate": "2026-07-09",
+        "startDate": "2026-07-09",
+        "noEndDate": false,
+        "endDate": "2026-12-31",
+        "cancelled": true,
+        "cancellationDate": "2026-08-31T10:38:00.325",
+        "cancellationType": "Ακύρωση λόγω λανθασμένης καταχώρησης",
+        "cancellationReason": "λάθος αρχείο",
+        "cancellationADA": null,
+        "decisionRelatedAda": null,
+        "contractNumber": "72797",
+        "authorEmail": null,
+        "organizationVatNumber": "997992450",
+        "greekOrganizationVatNumber": null,
+        "commitmentNo": null,
+        "diavgeiaADA": null,
+        "aaht": "1007.E83701.0001",
+        "budget": null,
+        "contractBudget": 30000,
+        "bidsSubmitted": null,
+        "maxBidsSubmitted": 1,
+        "numberOfSections": 1,
+        "assignedContract": {
+          "key": "2",
+          "value": "Όχι"
+        },
+        "socialContract": {
+          "key": "2",
+          "value": "Όχι"
+        },
+        "centralGovernmentAuthority": {
+          "key": "2",
+          "value": "Όχι"
+        },
+        "nutsCodes": [
+          {
+            "nutsCode": {
+              "key": "EL632",
+              "value": "Αχαΐα"
+            }
+          }
+        ],
+        "approvedRequestsList": [],
+        "organization": {
+          "key": "6241",
+          "value": "ΔΗΜΟΣ ΠΑΤΡΕΩΝ"
+        },
+        "procedureType": {
+          "key": "6",
+          "value": "Απευθείας ανάθεση"
+        },
+        "awardProcedure": null,
+        "nutsCode": {
+          "key": "EL632",
+          "value": "Αχαΐα"
+        },
+        "nutsCity": "ΠΑΤΡΑ",
+        "nutsPostalCode": "26223",
+        "nutsCountry": {
+          "key": "GR",
+          "value": "Ελλάδα"
+        },
+        "centralizedMarkets": [
+          {
+            "centralizedMarket": {
+              "key": "8",
+              "value": "Δεν χρησιμοποιείται"
+            }
+          }
+        ],
+        "legalContext": {
+          "key": "5",
+          "value": "ν.4412/2016 - Βιβλίο Ι – κάτω των ορίων"
+        },
+        "contractType": {
+          "key": "9",
+          "value": "Υπηρεσίες"
+        },
+        "assignCriteria": {
+          "key": "2",
+          "value": "Βάσει τιμής"
+        },
+        "classificationOfPublicLawOrganization": {
+          "key": "2",
+          "value": "ΟΤΑ"
+        },
+        "typeOfContractingAuthority": {
+          "key": "9",
+          "value": "ΝΠΔΔ"
+        },
+        "contractingAuthorityActivity": {
+          "key": "1",
+          "value": "Γενικές δημόσιες υπηρεσίες"
+        },
+        "contractDuration": 6,
+        "contractDurationUnitOfMeasure": {
+          "key": "3",
+          "value": "Μήνες"
+        },
+        "contractRelatedADA": {
+          "number1": null,
+          "number2": null,
+          "number3": "63ΘΧΩΞΙ-ΒΨΝ"
+        },
+        "fundingDetails": {
+          "publicFundingRef": null,
+          "publicFundingRefNum": null,
+          "publicFundingRefOps": null,
+          "cofundProgramRef": null,
+          "selfFundProgramRef": null,
+          "espaFundProgramRef": null,
+          "regularBudgetFundedProgramRef": "065.2440201"
+        },
+        "contractingDataDetails": {
+          "unitsOperator": {
+            "key": "90951",
+            "value": "ΓΡΑΦΕΙΟ ΔΗΜΑΡΧΟΥ"
+          },
+          "signers": {
+            "key": "100002117",
+            "value": "Κωσταντίνος Πελετίδης - Δήμαρχος"
+          },
+          "contractingMembersDataList": [
+            {
+              "country": {
+                "key": "GR",
+                "value": "Ελλάδα"
+              },
+              "vatNumber": "062332811",
+              "greekVatNumber": false,
+              "name": "ΣΑΜΑΡΗΣ ΖΑΧΑΡΙΑΣ",
+              "transactorDescription": null
+            }
+          ]
+        },
+        "totalCostWithVAT": 37200.0,
+        "totalCostWithoutVAT": 30000.0,
+        "objectDetailsList": [
+          {
+            "quantity": 26,
+            "type": {
+              "key": "HAR",
+              "value": "Εκτάριο"
+            },
+            "costWithoutVAT": 18200,
+            "vat": "24",
+            "currency": {
+              "key": "EUR",
+              "value": "Ευρώ"
+            },
+            "shortDescription": "Αποψίλωση με χρήση χειροκίνητου βενζινοκίνητου χορτοκοπτικού.",
+            "cpvs": [
+              {
+                "key": "77312000-0",
+                "value": "Υπηρεσίες εκκαθάρισης από αγριόχορτα"
+              }
+            ],
+            "greenContracts": {
+              "key": "1",
+              "value": "Δεν εμπίπτει στο ΕΣΔ"
+            },
+            "goodServices": null,
+            "cityOfConstruction": null,
+            "countryOfDelivery": {
+              "key": "GR",
+              "value": "Ελλάδα"
+            },
+            "addressForDelivery": null,
+            "postalCode": null,
+            "city": "ΠΑΤΡΑ",
+            "streetNumber": null,
+            "budgetCode": null,
+            "requestRefNo": "26AWRD019292909"
+          },
+          {
+            "quantity": 12,
+            "type": {
+              "key": "C62",
+              "value": "Τεμάχιο"
+            },
+            "costWithoutVAT": 1200,
+            "vat": "24",
+            "currency": {
+              "key": "EUR",
+              "value": "Ευρώ"
+            },
+            "shortDescription": "Ανανέωση κόμης ή κοπή δένδρων με ύψος από 8 έως 12 m.",
+            "cpvs": [
+              {
+                "key": "77341000-2",
+                "value": "Κλάδεμα δένδρων"
+              }
+            ],
+            "greenContracts": {
+              "key": "1",
+              "value": "Δεν εμπίπτει στο ΕΣΔ"
+            },
+            "goodServices": null,
+            "cityOfConstruction": null,
+            "countryOfDelivery": {
+              "key": "GR",
+              "value": "Ελλάδα"
+            },
+            "addressForDelivery": null,
+            "postalCode": null,
+            "city": "ΠΑΤΡΑ",
+            "streetNumber": null,
+            "budgetCode": null,
+            "requestRefNo": "26AWRD019292909"
+          },
+          {
+            "quantity": 1,
+            "type": {
+              "key": "E48",
+              "value": "Υπηρεσία"
+            },
+            "costWithoutVAT": 10600,
+            "vat": "24",
+            "currency": {
+              "key": "EUR",
+              "value": "Ευρώ"
+            },
+            "shortDescription": "Αποψίλωση – κοπή βλάστησης με χρήση αυτοκινούμενου μηχανήματος (καταστροφέα).",
+            "cpvs": [
+              {
+                "key": "77341000-2",
+                "value": "Κλάδεμα δένδρων"
+              }
+            ],
+            "greenContracts": {
+              "key": "1",
+              "value": "Δεν εμπίπτει στο ΕΣΔ"
+            },
+            "goodServices": null,
+            "cityOfConstruction": null,
+            "countryOfDelivery": {
+              "key": "GR",
+              "value": "Ελλάδα"
+            },
+            "addressForDelivery": null,
+            "postalCode": null,
+            "city": "ΠΑΤΡΑ",
+            "streetNumber": null,
+            "budgetCode": null,
+            "requestRefNo": "26AWRD019292909"
+          }
+        ],
+        "additionalContractTypes": null,
+        "mixedContract": false,
+        "requestRefNo": null,
+        "nextRefNo": null,
+        "nextExtended": null,
+        "nextModified": null,
+        "auctionRefNo": "26AWRD019292909",
+        "paymentRefNo": [],
+        "revoked": false,
+        "revocationStatus": null,
+        "revocationReason": null,
+        "exceptions": null
+      }
+    ],
+    "pageable": {
+      "pageNumber": 0,
+      "pageSize": 50,
+      "sort": {
+        "sorted": false,
+        "unsorted": true,
+        "empty": true
+      },
+      "offset": 0,
+      "paged": true,
+      "unpaged": false
+    },
+    "last": true,
+    "totalPages": 1,
+    "totalElements": 1,
+    "numberOfElements": 1,
+    "first": true,
+    "size": 50,
+    "number": 0,
+    "sort": {
+      "sorted": false,
+      "unsorted": true,
+      "empty": true
+    },
+    "empty": false
+  }
+}
