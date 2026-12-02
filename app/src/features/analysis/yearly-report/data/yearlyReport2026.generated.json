@@ -1,10 +1,10 @@
 {
  "meta": {
-  "built_at": "2026-12-02T16:25:40+00:00",
-  "database_now": "2026-12-02T16:25:36.122221+00:00",
-  "snapshot_at": "2026-12-02T18:25:35+02:00",
+  "built_at": "2026-12-02T16:40:59+00:00",
+  "database_now": "2026-12-02T16:40:55.622056+00:00",
+  "snapshot_at": "2026-12-02T18:40:54+02:00",
   "snapshot_date": "2026-12-02",
-  "snapshot_time": "18:25",
+  "snapshot_time": "18:40",
   "report_year": 2026,
   "period_start": "2026-01-01",
   "period_end": "2026-12-02",
@@ -16,9 +16,9 @@
  "total": {
   "contracts": 2358,
   "contracts_amount": 145995938.28,
-  "payments": 2441,
-  "payments_amount": 28765526.32,
-  "amount": 174761464.6
+  "payments": 2438,
+  "payments_amount": 26735493.16,
+  "amount": 172731431.44
  },
  "contracts": {
   "contracts": 2358,
@@ -2053,18 +2053,18 @@
   "records": 3115,
   "valid": 2957,
   "valid_amount": 200599960.66,
-  "counted": 2441,
-  "amount": 28765526.32,
-  "linked": 516,
-  "linked_amount": 171834434.34,
+  "counted": 2438,
+  "amount": 26735493.16,
+  "linked": 519,
+  "linked_amount": 173864467.5,
   "linked_by_method": {
    "database": {
-    "payments": 516,
-    "amount": 171834434.34
+    "payments": 519,
+    "amount": 173864467.5
    }
   },
-  "linked_to_report_year": 226,
-  "vat_removed": 1743,
+  "linked_to_report_year": 228,
+  "vat_removed": 1740,
   "vat_free": 698,
   "cancellations": 8,
   "positive_cancellations_by_org": {
@@ -2132,17 +2132,17 @@
     "category": "equipment",
     "label": "Εξοπλισμός, οχήματα και συντήρηση μέσων",
     "rule": "Προμήθειες, εξοπλισμός, ανταλλακτικά, επισκευές, συντήρηση μέσων, δεξαμενές.",
-    "payments": 497,
-    "amount": 4442291.24,
-    "bodies": 222
+    "payments": 496,
+    "amount": 2525291.24,
+    "bodies": 221
    },
    {
     "category": "unclear",
     "label": "Το θέμα δεν περιγράφει τη δαπάνη",
     "rule": "Το θέμα περιέχει μόνο αριθμό εντάλματος/εντολής χωρίς περιγραφή.",
-    "payments": 4,
-    "amount": 114243.16,
-    "bodies": 3
+    "payments": 2,
+    "amount": 1210.0,
+    "bodies": 2
    },
    {
     "category": "other",
@@ -2160,14 +2160,14 @@
     "amount": 23237973.15
    },
    {
-    "org_type": "ΥΠΟΥΡΓΕΙΟ",
-    "payments": 67,
-    "amount": 2807512.71
-   },
-   {
     "org_type": "ΑΛΛΟΣ ΦΟΡΕΑΣ",
     "payments": 190,
     "amount": 2129436.16
+   },
+   {
+    "org_type": "ΥΠΟΥΡΓΕΙΟ",
+    "payments": 64,
+    "amount": 777479.55
    },
    {
     "org_type": "ΠΕΡΙΦΕΡΕΙΑ",
@@ -2322,7 +2322,7 @@
   "vat_evidence": {
    "equals_with_vat": 141,
    "equals_without_vat": 1,
-   "other": 366
+   "other": 369
   },
   "subject_refs_not_in_db": 53,
   "without_beneficiary_vat": 656,
