@@ -41,6 +41,7 @@ if str(REPO) not in sys.path:
 
 from municipality_normalization import normalizeMunicipality
 from src.diavgeia_amounts import resolve_diavgeia_amount_text
+from src.diavgeia_contract_evidence import ContractEvidence, load_contract_evidence
 from src.diavgeia_contract_links import CONTRACT_DIAVGEIA_LINKS_SELECT
 from src.diavgeia_relevance_rules import is_confirmed_irrelevant_decision
 from src.filter_relevance import parse_saved_boolean
@@ -1548,12 +1549,18 @@ def load_existing_diavgeia_adas(cur, diav: pd.DataFrame) -> set[str]:
     return {row[0] for row in cur.fetchall()}
 
 
-def filter_new_diavgeia_rows(diav: pd.DataFrame, existing_adas: set[str]) -> pd.DataFrame:
+def filter_new_diavgeia_rows(
+    diav: pd.DataFrame,
+    existing_adas: set[str],
+    contract_evidence: ContractEvidence | None = None,
+) -> pd.DataFrame:
     """Apply relevance and exclusions only to potential inserts; preserve already stored documents.
 
-    A new document is inserted only when src/filter_relevance.py saved
-    is_relevant=True for it. Rows still awaiting a relevance decision are
-    skipped and remain candidates for a later run.
+    A new document is inserted when src/filter_relevance.py saved
+    is_relevant=True for it, or when it saved False but the document is tied
+    to a contract already in the database (src/diavgeia_contract_evidence.py).
+    Exclusions apply in both cases. Rows still awaiting a relevance decision
+    are skipped and remain candidates for a later run.
     """
     if diav.empty:
         return diav
@@ -1570,14 +1577,23 @@ def filter_new_diavgeia_rows(diav: pd.DataFrame, existing_adas: set[str]) -> pd.
     else:
         relevance = pd.Series(None, index=incoming.index, dtype=object)
     relevant = relevance.eq(True)
+    linked = pd.Series(False, index=incoming.index)
+    check_links = relevance.eq(False) & ~excluded
+    if contract_evidence is not None and check_links.any():
+        linked.loc[check_links] = [
+            contract_evidence.links(t(row.get("ada")), row.get("subject"))
+            for _, row in incoming.loc[check_links].iterrows()
+        ]
+    accepted = (relevant | linked) & ~excluded
     keep_mask = ~new_mask
-    keep_mask.loc[new_mask] = relevant & ~excluded
+    keep_mask.loc[new_mask] = accepted
     log(
         f"Checked relevance and exclusions for {len(incoming)} new Diavgeia candidates; "
         f"preserved {int((~new_mask).sum())} existing rows; "
-        f"skipped {int(relevance.eq(False).sum())} not relevant, "
+        f"accepted {int(linked.sum())} through a contract reference; "
+        f"skipped {int((relevance.eq(False) & ~linked).sum())} not relevant, "
         f"{int(relevance.isna().sum())} awaiting a relevance decision, "
-        f"{int((relevant & excluded).sum())} excluded candidates"
+        f"{int(((relevant | linked) & excluded).sum())} excluded candidates"
     )
     return diav.loc[keep_mask].copy()
 
@@ -2130,7 +2146,9 @@ def main() -> None:
     try:
         if selected_tables & {"diavgeia", "diavgeia_document_type", "diavgeia_procurement", "beneficiary"}:
             existing_diavgeia_adas = load_existing_diavgeia_adas(cur, bundle.diav)
-            bundle.diav = filter_new_diavgeia_rows(bundle.diav, existing_diavgeia_adas)
+            bundle.diav = filter_new_diavgeia_rows(
+                bundle.diav, existing_diavgeia_adas, load_contract_evidence(cur)
+            )
         diav = diav_rows(
             bundle.diav,
             diavgeia_org_map,

@@ -40,6 +40,9 @@ DOWNLOAD_DIAVGEIA_PDFS="$DOWNLOAD_DIAVGEIA_PDFS" ./.fireprotection/bin/python fe
 echo "[3/11] Rebuild Diavgeia filtered dataset..."
 ./.fireprotection/bin/python src/filter_relevance.py
 
+echo "[3b/11] Read contract references of new non-matching Diavgeia decisions..."
+./.fireprotection/bin/python scripts/scan_diavgeia_contract_candidates.py --limit 300
+
 if [[ "$REBUILD_ORG_MAPPINGS" == "1" ]]; then
   echo "[4/11] Rebuild org mappings (single-match + coverage)..."
   ./.fireprotection/bin/python ingest/build_org_mapping.py
@@ -84,6 +87,7 @@ git add \
   data/mappings/org_to_municipality_coverage.csv \
   data/mappings/region_to_municipalities.csv \
   state/kimdis_state.json \
+  state/diavgeia_candidate_contract_refs.csv \
   state/state.json \
   logs/fetch_runs.csv \
   logs/org_municipality_coverage_unresolved.csv \

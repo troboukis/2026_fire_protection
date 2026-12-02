@@ -196,10 +196,12 @@ Update, 2026-10-21:
 - Problem: the Diavgeia full-text search also returns decisions that mention the search terms only in the document body (e.g. `Ρ8Ψ346Μ3ΥΠ-9ΞΤ`, `6Δ4Ο46Μ3ΥΠ-Υ2Κ`, `9Κ8Γ46Μ3ΥΠ-20Σ`, `9Χ6ΩΩ18-4Α6` on 2026-12-01). `src/filter_relevance.py` marked them `is_relevant = False`, but the importer loaded the raw CSV and applied only the exclusion lists, so they entered `public.diavgeia`. On 2026-12-01, 173 of 221 stored decisions had `is_relevant = False`.
 - Decision:
 - The importer inserts a new ADA only when its saved `is_relevant` is `True` and no exclusion applies. ADAs without a saved decision are skipped and retried on a later run.
+- Exception: a new ADA with `is_relevant = False` is still inserted, unless excluded, when it is tied to a contract already in the database: its subject or PDF cites the contract's ADAM, or the contract's PDF cites the ADA. Otherwise payments, commitments and measurements with generic titles would never reach the contract-link step. Their PDFs are read before the import (`scripts/scan_diavgeia_contract_candidates.py`, up to 300 per run); the references are kept in `state/diavgeia_candidate_contract_refs.csv` and rematched on every run, so a decision is admitted later if its contract arrives later.
+- Historical cleanup (`scripts/delete_irrelevant_diavgeia_records.py`, preview by default, verified backup before `--apply`): stored decisions without a relevance keyword in the subject, or matching an exclusion, are removed, except decisions linked to a contract (`public.diavgeia_procurement`), decisions citing or cited by a contract in the database, and decisions classified as `prevention` 0 or 1. The PDF contract references of removed decisions are kept in the same state file.
 - `πυροπροστ` and `αντιπυρ` are relevance keywords again. `Προϋπολογισμού` remains in the list.
 - Saved relevance decisions and documents already in the database are not re-evaluated.
 - Scope: ingest (new documents) / relevance filter (new rows).
-- Implementation: `ingest/stage2_load_erd.py` (`filter_new_diavgeia_rows`), `src/filter_relevance.py` (`RELEVANCE_KEYWORDS`).
+- Implementation: `ingest/stage2_load_erd.py` (`filter_new_diavgeia_rows`), `src/filter_relevance.py` (`RELEVANCE_KEYWORDS`), `src/diavgeia_contract_evidence.py`, `scripts/scan_diavgeia_contract_candidates.py`, `scripts/delete_irrelevant_diavgeia_records.py`.
 - Date: 2026-12-02.
 
 ## Open / Next

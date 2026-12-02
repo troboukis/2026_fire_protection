@@ -1061,7 +1061,10 @@ Behavior:
 - by default, `stage2_load_erd.py` prunes `public.procurement` rows that match excluded keywords
   after payment upsert; `--skip-prune-excluded-procurements` disables only that final delete step
 - `stage2_load_erd.py` reads `data/2026_diavgeia.csv` and inserts a new ADA into `public.diavgeia`
-  only when `src/filter_relevance.py` saved `is_relevant == True` and no exclusion applies;
+  only when `src/filter_relevance.py` saved `is_relevant == True` and no exclusion applies,
+  or when it saved `False` but the ADA is tied to a contract already in the database
+  (subject/PDF cites the ADAM or the contract PDF cites the ADA; PDFs are read beforehand by
+  `scripts/scan_diavgeia_contract_candidates.py` into `state/diavgeia_candidate_contract_refs.csv`);
   new ADAs without a saved decision are skipped until a later run, and ADAs already in the
   database are preserved without a second check
 - `ingest_procurement.py` loads header-level rows from `data/2026_diavgeia_filtered.csv`

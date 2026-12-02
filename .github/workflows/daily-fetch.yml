@@ -72,6 +72,10 @@ jobs:
         continue-on-error: true
         run: python src/filter_relevance.py --allow-ci
 
+      - name: Read contract references of new non-matching Diavgeia decisions
+        continue-on-error: true
+        run: python scripts/scan_diavgeia_contract_candidates.py --limit 300
+
       - name: Refresh KIMDIS source dataset
         continue-on-error: true
         run: python fetch_kimdis_procurements.py
@@ -201,6 +205,7 @@ jobs:
             data/fires/copernicus_latest.csv \
             data/raw_procurements.csv \
             state/kimdis_state.json \
+            state/diavgeia_candidate_contract_refs.csv \
             state/locate_work_state.json \
             state/state.json \
             logs/fetch_runs.csv \
