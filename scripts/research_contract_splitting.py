@@ -14,6 +14,7 @@ from collections import Counter, defaultdict
 from datetime import date, datetime
 from decimal import Decimal
 import hashlib
+import html
 import importlib.util
 from itertools import combinations
 import json
@@ -312,6 +313,72 @@ def markdown(data, command):
     return '\n'.join(text)
 
 
+def html_report(data):
+    """Keep the original standalone report layout, populated from final results."""
+    counts, criteria = data['counts'], data['criteria']
+    if counts['qualifying_groups'] != len(data['groups']) or counts['grouped_contracts'] != sum(len(g['rows']) for g in data['groups']):
+        raise ValueError('Οι μετρήσεις δεν συμφωνούν με τις αναλυτικές εγγραφές')
+
+    def esc(value):
+        return html.escape('' if value is None else str(value), quote=True)
+
+    def day(value):
+        return date.fromisoformat(str(value)[:10]).strftime('%d/%m/%Y') if value else '—'
+
+    def source(reference):
+        if not reference:
+            return '—'
+        if not re.fullmatch(r'\d{2}SYMV\d{9}', reference, re.ASCII):
+            raise ValueError('Μη έγκυρο ΑΔΑΜ στην αναφορά')
+        url = 'https://cerpp.eprocurement.gov.gr/khmdhs-opendata/contract/attachment/' + reference
+        return f'<a href="{url}">{esc(reference)}</a>'
+
+    summary, details = [], []
+    for group in data['groups']:
+        gid = group['group_id']
+        search_text = ' '.join([group['authority_display'], group['contractor_display'], group['contractor_vat'],
+                               *[str(row.get(field) or '') for row in group['rows']
+                                 for field in ('reference_number', 'title', 'short_descriptions', 'units_operator')]])
+        attrs = f'data-group="{gid}" data-search="{esc(search_text)}"'
+        summary.append(f'<tr {attrs}><td><a href="#group-{gid}">{gid}</a></td><td>{esc(group["authority_display"])}</td><td>{esc(group["contractor_display"])}</td><td>{group["count"]}</td><td class="number">{euros(group["total_without_vat"])}</td><td>{group["min_gap_days"]}</td></tr>')
+        rows = []
+        for row in group['rows']:
+            rows.append(f'<tr><td>{source(row["reference_number"])}</td><td>{day(row["contract_signed_date"])}</td><td class="number">{euros(row["amount_without_vat"])}</td><td>{esc(row["title"])}</td><td>{esc(row.get("short_descriptions"))}</td><td>{esc(", ".join(row["cpv_codes"]))}</td><td>{esc(row["contract_number"])}</td><td>{esc(row["units_operator"])}</td></tr>')
+        details.append(f'<section class="group" id="group-{gid}" {attrs}><p class="status">{group["count"]} συμβάσεις · ελάχιστη απόσταση {group["min_gap_days"]} ημέρες</p><h2>{gid}. {esc(group["authority_display"])} → {esc(group["contractor_display"])}</h2><p>ΑΦΜ αναδόχου: <strong>{esc(group["contractor_vat"])}</strong> · σύνολο χωρίς ΦΠΑ: <strong>{euros(group["total_without_vat"])}</strong></p><p>{esc(group.get("note"))}</p><div class="scroll"><table><thead><tr><th>Σύμβαση / πηγή ΚΗΜΔΗΣ</th><th>Υπογραφή</th><th>Αξία χωρίς ΦΠΑ</th><th>Πρωτότυπος τίτλος</th><th>Πρωτότυπη περιγραφή</th><th>CPV</th><th>Αρ. σύμβασης</th><th>Υπηρεσιακή μονάδα</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>')
+
+    # Original report styling, including its responsive and print behaviour.
+    css = '''*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#202625;background:#fff;margin:0;padding:36px 5%;line-height:1.55}h1{font-size:30px;max-width:950px;line-height:1.2}h2{font-size:21px;line-height:1.35}p{max-width:1100px}a{color:#145c85}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}th,td{padding:10px 12px;border-bottom:1px solid #dfe5e2;vertical-align:top}th{background:#edf3ef;color:#173b2d}td.number{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.scroll{overflow-x:auto;margin:18px 0}.group{border-top:2px solid #c9d7cd;margin-top:45px;padding-top:22px;scroll-margin-top:15px}.group table{min-width:1200px}.group td:nth-child(4),.group td:nth-child(5){min-width:250px;max-width:450px;overflow-wrap:anywhere}.status{font-size:13px;font-weight:bold;color:#356148;text-transform:uppercase;letter-spacing:.03em}input{width:min(700px,100%);padding:12px;border:1px solid #9cafa2;font-size:16px;margin-bottom:12px}.small{color:#58635d;font-size:14px}summary{cursor:pointer;font-size:19px;font-weight:bold;padding:10px 0}footer{margin-top:42px;border-top:1px solid #ddd;padding-top:15px}@media print{input,.search-label{display:none}body{padding:12px}.group{break-before:page}.scroll{overflow:visible}.group table{min-width:0;font-size:10px}.group td:nth-child(4),.group td:nth-child(5){min-width:0}a{color:#202625}}'''
+    snapshot = datetime.fromisoformat(str(data['meta']['snapshot_at'])).astimezone(TZ).strftime('%d/%m/%Y %H:%M')
+    document = [f'<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Πιθανές κατατμήσεις συμβάσεων — {criteria["year"]}</title><style>{css}</style></head><body>',
+                f'<h1>Πιθανές κατατμήσεις συμβάσεων<br>Ενημερωμένος έλεγχος {criteria["year"]}</h1>',
+                f'<p class="small">Ανάγνωση βάσης: {snapshot}, ώρα Ελλάδας. Περίοδος υπογραφής: {day(criteria["start"])}–{day(criteria["end"])}.</p>',
+                f'<p><strong>{counts["qualifying_groups"]} περιπτώσεις φορέα–αναδόχου, με {counts["grouped_contracts"]} συμβάσεις συνολικά.</strong> Σε {counts["same_day_groups"]} περιπτώσεις υπάρχουν συμβάσεις της ίδιας ημέρας.</p>',
+                '<p>Κριτήρια: τουλάχιστον δύο απευθείας αναθέσεις, ίδιος φορέας και ίδιος ΑΦΜ αναδόχου, καθεμία από 20.000 έως 40.000 € χωρίς ΦΠΑ, συμπεριλαμβανομένων των ορίων. Τα ποσά είναι αξίες συμβάσεων, όχι πληρωμές. Εξαιρούνται οι ακυρωμένες και οι παλαιότερες εκδόσεις.</p>',
+                f'<p class="small">{counts["source_verified_identities"]} ΑΦΜ διασταυρώθηκαν στα συμφωνητικά για την ανάλυση. {counts["missing_identity"]} εγγραφές δεν ομαδοποιήθηκαν λόγω μη τεκμηριωμένου ΑΦΜ. Οι συγκεκριμένες εγγραφές και οι εξαιρέσεις παρατίθενται στο τέλος.</p>',
+                '<label class="search-label" for="search">Αναζήτηση στις περιπτώσεις</label><br><input id="search" type="search" placeholder="Φορέας, ανάδοχος, ΑΦΜ, ΑΔΑΜ ή αντικείμενο">',
+                '<div class="scroll"><table><thead><tr><th>Περίπτωση</th><th>Φορέας</th><th>Ανάδοχος</th><th>Συμβάσεις</th><th>Σύνολο χωρίς ΦΠΑ</th><th>Ελάχιστη απόσταση ημερών</th></tr></thead><tbody>' + ''.join(summary) + '</tbody></table></div>',
+                ''.join(details)]
+    document.append('<section class="group"><h2>Διασταύρωση ΑΦΜ στα συμφωνητικά</h2><div class="scroll"><table><thead><tr><th>ΑΔΑΜ</th><th>ΑΦΜ στη βάση</th><th>ΑΦΜ στο συμφωνητικό</th></tr></thead><tbody>')
+    for identity in data['identity_review_decisions']:
+        document.append(f'<tr><td>{source(identity["reference"])}</td><td>{esc(identity["expected"]["beneficiary_vat_number"])}</td><td>{esc(identity["contractor_vat"])}</td></tr>')
+    document.append('</tbody></table></div></section>')
+    document.append('<section class="group"><h2>Επανεξέταση αναρτήσεων με κοινή διαδικασία</h2><div class="scroll"><table><thead><tr><th>Παλαιότερη ανάρτηση</th><th>Νεότερη ανάρτηση</th><th>Εύρημα ελέγχου</th></tr></thead><tbody>')
+    for decision in data['document_review_decisions']:
+        document.append(f'<tr><td>{source(decision["earlier"])}</td><td>{source(decision["later"])}</td><td>{esc(decision["reason"])}</td></tr>')
+    document.append('</tbody></table></div></section>')
+    document.append('<section class="group"><h2>Εγγραφές που δεν προσμετρώνται πλέον</h2><div class="scroll"><table><thead><tr><th>ΑΔΑΜ</th><th>Αιτία</th></tr></thead><tbody>')
+    for change in data['changes_from_previous_raw_results']:
+        document.append(f'<tr><td>{source(change["reference"])}</td><td>{esc(change["reason"])}</td></tr>')
+    document.append('</tbody></table></div></section>')
+    document.append('<section class="group"><h2>Εγγραφές χωρίς τεκμηριωμένο ΑΦΜ</h2><div class="scroll"><table><thead><tr><th>ΑΔΑΜ</th><th>Ανάδοχος</th><th>ΑΦΜ στη βάση</th></tr></thead><tbody>')
+    for row in data['missing_identity']:
+        document.append(f'<tr><td>{source(row["reference_number"])}</td><td>{esc(row["beneficiary_name"])}</td><td>{esc(row["beneficiary_vat_number"])}</td></tr>')
+    document.append('</tbody></table></div></section>')
+    document.append('<footer class="small">Η λίστα αφορά τις συλλεγμένες συμβάσεις που πληρούν το φίλτρο έρευνας. Δεν συνιστά διαπίστωση παράβασης. Τα ΑΔΑΜ ανοίγουν τα πρωτότυπα συμφωνητικά στο ΚΗΜΔΗΣ.</footer>')
+    document.append(r'''<script>const normalize=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("el").replaceAll("ς","σ");document.querySelector("#search").addEventListener("input",e=>{const q=normalize(e.target.value.trim());document.querySelectorAll("[data-group]").forEach(s=>s.hidden=!normalize(s.dataset.search).includes(q));});</script></body></html>''')
+    return '\n'.join(document) + '\n'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--year', type=int, default=datetime.now(TZ).year)
@@ -339,6 +406,7 @@ def main():
     if args.reviews_file:
         command += ['--reviews-file', str(args.reviews_file)]
     (output / 'results.md').write_text(markdown(data, shlex.join(command)))
+    (output / 'results.html').write_text(html_report(data))
     print(json.dumps({'counts': data['counts'], 'output': str(output), 'groups': [
         {k: v for k, v in g.items() if k not in ('rows', 'pairs', 'authority_source_names')}
         for g in data['groups']]}, ensure_ascii=False, indent=2, default=encoded))
