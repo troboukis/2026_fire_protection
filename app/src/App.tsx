@@ -2366,6 +2366,13 @@ export default function App() {
                 <strong>{ui("Διότι η λογοδοσία είναι θεμέλιο της δημοκρατίας")}</strong>
               </div>
               <div>
+                <span className="label">Open Source</span>
+                <strong>
+                  <Link to="/analysis/methodology_guide">{ui("Οδηγός μεθοδολογίας: πώς συλλέγουμε τις συμβάσεις πυροπροστασίας")}</Link>
+                </strong>
+              </div>
+              <div>
+                <span className="label">Disclaimer</span>
                 <strong>{ui("Η παρούσα εφαρμογή είναι προϊόν συνεργασίας ανθρώπινης και τεχνητής νοημοσύνης")}</strong>
               </div>
               <div className="about-media-link">

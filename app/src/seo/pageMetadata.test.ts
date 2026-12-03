@@ -86,7 +86,7 @@ describe('server-delivered metadata', () => {
     const result = fillStaticFallback(shell, metadata)
     expect(result).toContain('<h1>Analysis</h1>')
     expect(result).toContain('href="/en/contracts"')
-    expect(result).toContain('<a href="/en/analysis/methodology_guide">Methodology guide</a>')
+    expect(result).toContain('<a href="/en/analysis/methodology_guide">Guide</a>')
     expect(result).not.toMatch(/[Α-Ωα-ω]/)
     expect(result).not.toContain('href="/en/analysis/yearly_report"')
     expect(fillStaticFallback(result, metadata)).toBe(result)
