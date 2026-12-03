@@ -84,6 +84,7 @@ BEGIN
     FROM public.procurement p
     JOIN pay_by_proc pp ON pp.procurement_id = p.id
     WHERE p.contract_signed_date IS NOT NULL
+      AND COALESCE(p.cancelled, FALSE) = FALSE
       AND NULLIF(TRIM(p.next_ref_no), '') IS NULL
       AND NOT EXISTS (
         SELECT 1
@@ -141,6 +142,7 @@ BEGIN
     FROM public.procurement p
     JOIN pay_by_proc pp ON pp.procurement_id = p.id
     WHERE p.contract_signed_date IS NOT NULL
+      AND COALESCE(p.cancelled, FALSE) = FALSE
       AND NULLIF(TRIM(p.next_ref_no), '') IS NULL
       AND NOT EXISTS (
         SELECT 1
@@ -202,6 +204,7 @@ BEGIN
     FROM public.procurement p
     JOIN pay_by_proc pp ON pp.procurement_id = p.id
     WHERE p.contract_signed_date IS NOT NULL
+      AND COALESCE(p.cancelled, FALSE) = FALSE
       AND NULLIF(TRIM(p.next_ref_no), '') IS NULL
       AND NOT EXISTS (
         SELECT 1
@@ -279,6 +282,7 @@ BEGIN
     FROM public.procurement p
     JOIN pay_by_proc pp ON pp.procurement_id = p.id
     WHERE p.contract_signed_date IS NOT NULL
+      AND COALESCE(p.cancelled, FALSE) = FALSE
   ),
   rows_base AS (
     SELECT
