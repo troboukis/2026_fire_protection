@@ -151,3 +151,29 @@ def test_frontend_export_contains_only_public_table_fields_and_original_titles()
     assert set(row['contracts'][0])=={'adam','signed_date','amount_without_vat','title'}
     assert row['contracts'][0]['title']=='Πρωτότυπος τίτλος «σύμβασης»'
     assert exported['categories']['1a']['incident_count']==1
+
+
+def test_documented_amount_correction_changes_the_published_value_and_grouping():
+    snapshot = dict(meta={'snapshot_at':'2026-12-02T20:59:37+00:00'},
+                    criteria={'start':'2026-01-01','end':'2026-12-02','minimum':'20000','maximum':'40000'},
+                    contracts=[contract(1,date(2026,6,8),'23900'),contract(2,date(2026,6,8),'29611.20')])
+    corrections = [{'reference':'26SYMV000000002','recorded_amount_without_vat':'29611.20','amount_without_vat':'23900.00'}]
+    result = analyse(snapshot, corrections=corrections)
+    assert [len(category['incidents']) for category in result['categories']] == [1, 0, 0, 0]
+    assert result['contracts']['26SYMV000000002']['amount_without_vat'] == Decimal('23900.00')
+    assert result['contracts']['26SYMV000000002']['recorded_amount_without_vat'] == Decimal('29611.20')
+    assert result['amount_corrections'][0]['reference'] == '26SYMV000000002'
+    assert 'σύμφωνα με το συμφωνητικό' in render_html(result)
+
+
+def test_stale_amount_correction_stops_the_report():
+    snapshot = dict(meta={}, criteria={}, contracts=[contract(1,date(2026,6,8),'25000')])
+    with pytest.raises(ValueError, match='άλλαξε'):
+        analyse(snapshot, corrections=[{'reference':'26SYMV000000001','recorded_amount_without_vat':'29611.20','amount_without_vat':'23880.00'}])
+
+
+def test_corrected_amount_outside_the_range_removes_the_contract():
+    snapshot = dict(meta={}, criteria={'minimum':'20000','maximum':'40000'},
+                    contracts=[contract(1,date(2026,6,8)),contract(2,date(2026,6,8),'24800')])
+    result = analyse(snapshot, corrections=[{'reference':'26SYMV000000002','recorded_amount_without_vat':'24800','amount_without_vat':'19999.99'}])
+    assert all(not category['incidents'] for category in result['categories'])

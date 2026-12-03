@@ -43,9 +43,9 @@ describe('annual-report language and financial meaning', () => {
       expect([...html.matchAll(/id="contract-incidents-(1a|1b|2a|2b)"/g)].map(match => match[1])).toEqual(['1a', '1b', '2a', '2b'])
       for (const code of ['1a', '1b', '2a', '2b']) expect(html).toMatch(new RegExp(`</p><details id="contract-incidents-${code}"`))
     }
-    expect(copy).toContain('The analysis of contracts signed in 2026 identifies two cases')
-    expect(copy).toContain('In 13 cases, an authority signs two or more contracts of different values')
-    expect(copy).toContain('In a further 5 cases, an authority signs two or more contracts of equal value')
+    expect(copy).toContain('The analysis of contracts signed in 2026 identifies one case in which')
+    expect(copy).toContain('In 11 cases, an authority signs two or more contracts of different values')
+    expect(copy).toContain('In a further 4 cases, an authority signs two or more contracts of equal value')
     expect(copy).toContain('In a further 18 cases, an authority signs two or more contracts of different values')
     expect(JSON.stringify(data.report)).toBe(original)
   })

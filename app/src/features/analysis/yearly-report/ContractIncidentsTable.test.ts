@@ -28,6 +28,24 @@ describe('annual-report contract incidents', () => {
     expect(new Set(references).size).toBe(references.length)
     expect(references).not.toContain('26SYMV018999204')
     expect(references).not.toContain('26SYMV018999218')
+    // Earlier postings of the same contract and Δ.Α.Σ.Ε. firewood agreements are excluded (03/12/2026).
+    for (const reference of ['26SYMV020063144', '26SYMV019949886', '26SYMV019374335', '26SYMV019700756', '26SYMV019700779',
+      '26SYMV019703746', '26SYMV019704142', '26SYMV019705816', '26SYMV019706205']) expect(references).not.toContain(reference)
+    expect(references).toContain('26SYMV019858447')
+    const corrected = categories.flatMap(code => data.categories[code].rows.flatMap(row => row.contracts))
+      .find(contract => contract.adam === '26SYMV019176214')
+    expect(corrected?.amount_without_vat).toBe('23880.00')
+  })
+
+  it('uses the singular for a single same-day equal-value incident in both languages', () => {
+    expect(data.categories['1a'].incident_count).toBe(1)
+    const text = (language: 'el' | 'en') => renderToStaticMarkup(
+      createElement(I18nProvider, { language, children: createElement(YearlyReport) }),
+    ).replace(/<[^>]+>/g, ' ')
+    expect(text('el')).toContain('προκύπτει μία περίπτωση όπου ένας φορέας υπογράφει την ίδια ημέρα')
+    expect(text('el')).not.toContain('προκύπτουν μία')
+    expect(text('en')).toContain('identifies one case in which an authority signs')
+    expect(text('en')).not.toMatch(/[\u0370-\u03ff]+ case/)
   })
 
   it('uses the existing closed disclosure and exactly the requested columns', () => {
@@ -113,7 +131,7 @@ describe('annual-report contract incidents', () => {
         }
       })
     })
-    expect(references).toHaveLength(96)
+    expect(references).toHaveLength(85)
     expect(new Set(references).size).toBe(references.length)
   })
 })

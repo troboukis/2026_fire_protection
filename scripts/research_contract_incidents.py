@@ -218,7 +218,33 @@ def validate_exclusive_assignment(categories):
         raise ValueError('Σύμβαση επαναλαμβάνεται σε περισσότερες από μία καταχωρίσεις')
 
 
-def analyse(snapshot, exclusions=()):
+def apply_amount_corrections(contracts, corrections, criteria):
+    """Replace a recorded net value only where an explicit, documented correction names it.
+
+    The recorded value must still match the correction's recorded value, so a
+    changed source record cannot be silently overwritten by a stale correction.
+    A corrected value outside the selected amount range removes the contract.
+    """
+    by_reference = {entry['reference']: entry for entry in corrections}
+    minimum, maximum = criteria.get('minimum'), criteria.get('maximum')
+    selected, applied = [], []
+    for row in contracts:
+        entry = by_reference.get(row['reference_number'])
+        if entry:
+            recorded = amount(row)
+            if recorded != Decimal(str(entry['recorded_amount_without_vat'])):
+                raise ValueError(f"Η καταγεγραμμένη αξία της {row['reference_number']} άλλαξε· χρειάζεται νέος έλεγχος της διόρθωσης")
+            row = dict(row, amount_without_vat=Decimal(str(entry['amount_without_vat'])),
+                       recorded_amount_without_vat=recorded)
+            applied.append(dict(entry))
+            if ((minimum is not None and amount(row) < Decimal(str(minimum)))
+                    or (maximum is not None and amount(row) > Decimal(str(maximum)))):
+                continue
+        selected.append(row)
+    return selected, applied
+
+
+def analyse(snapshot, exclusions=(), corrections=()):
     contracts = snapshot['contracts']
     if any(row['amount_rows'] != 1 for row in contracts):
         raise ValueError('Υπάρχει σύμβαση με περισσότερες από μία εγγραφές αξίας· χρειάζεται έλεγχος πριν συγκριθούν τα ποσά')
@@ -226,16 +252,19 @@ def analyse(snapshot, exclusions=()):
     if len(set(refs)) != len(refs):
         raise ValueError('Διπλό ΑΔΑΜ στην εξαγωγή')
     excluded = {entry['reference'] for entry in exclusions}
-    selected = [row for row in contracts if row['reference_number'] not in excluded]
+    selected, applied_corrections = apply_amount_corrections(
+        [row for row in contracts if row['reference_number'] not in excluded],
+        corrections, snapshot.get('criteria') or {})
     categories = classify_incidents(selected)
     matched = {ref for category in categories for incident in category['incidents'] for ref in incident['references']}
     return dict(
         meta=snapshot['meta'], criteria=snapshot['criteria'], categories=categories,
-        contracts={row['reference_number']: row for row in contracts if row['reference_number'] in matched},
+        contracts={row['reference_number']: row for row in selected if row['reference_number'] in matched},
         counts=dict(amount_band_contracts=len(contracts),
                     incident_rows=sum(category['incident_count'] for category in categories),
                     matched_contracts=len(matched)),
         user_exclusions=list(exclusions),
+        amount_corrections=applied_corrections,
         unusable_identity=[row for row in selected if not valid_identity(row)],
         grouping=dict(same_day='whole authority/contractor/date groups; all amounts equal or mixed',
                       successive='unassigned contracts only; consecutive signatures <=30 days stay together',
@@ -320,6 +349,7 @@ def render_html(data):
 <label for="search">Αναζήτηση με φορέα, ανάδοχο, ΑΦΜ ή ΑΔΑΜ</label><input id="search" type="search">
 {''.join(tables)}
 <p class="secondary">Δεν ομαδοποιήθηκαν {len(data['unusable_identity'])} εγγραφές χωρίς επαρκή στοιχεία ταυτοποίησης αναδόχου. Τα ΑΔΑΜ ανοίγουν τα αντίστοιχα συμφωνητικά στο ΚΗΜΔΗΣ.</p>
+{''.join(f'<p class="secondary">Η αξία χωρίς ΦΠΑ της {esc(entry["reference"])} είναι {euros(entry["amount_without_vat"])} σύμφωνα με το συμφωνητικό· στο ΚΗΜΔΗΣ έχει καταχωριστεί {euros(entry["recorded_amount_without_vat"])}.</p>' for entry in data.get('amount_corrections', []))}
 <div id="contract-tooltip" class="contract-tooltip" role="tooltip" hidden></div>
 <script>
 const tooltip=document.querySelector('#contract-tooltip');let tooltipAnchor=null;
@@ -365,8 +395,8 @@ def main():
     # the database records and metadata without importing those calculations.
     source = {key: snapshot[key] for key in ('meta', 'criteria', 'contracts')}
     write_json(output / 'database-snapshot.json', source)
-    exclusions = json.loads(args.exclusions_file.read_text())['excluded_contracts'] if args.exclusions_file.exists() else []
-    result = analyse(source, exclusions)
+    decisions = json.loads(args.exclusions_file.read_text()) if args.exclusions_file.exists() else {}
+    result = analyse(source, decisions.get('excluded_contracts', []), decisions.get('amount_corrections', []))
     write_json(output / 'results.json', result)
     if args.frontend_output:
         args.frontend_output.parent.mkdir(parents=True, exist_ok=True)
