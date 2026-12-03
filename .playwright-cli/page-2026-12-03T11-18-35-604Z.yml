@@ -1,0 +1,672 @@
+- generic [ref=e3]:
+  - 'button "DEV: OFF" [ref=e4] [cursor=pointer]'
+  - banner [ref=e5]:
+    - generic [ref=e7]:
+      - link [ref=e8] [cursor=pointer]:
+        - /url: /
+        - heading [level=1] [ref=e9]:
+          - img "FireWatch — παρατηρητήριο για τις δασικές πυρκαγιές" [ref=e10]
+      - generic [ref=e11]:
+        - text: Τελευταία ενημέρωση / 02 Δεκ 2026, 04:43 μ.μ.
+        - group "Γλώσσα" [ref=e12]:
+          - link "Ελληνικά" [ref=e13] [cursor=pointer]:
+            - /url: /
+          - link "English" [ref=e14] [cursor=pointer]:
+            - /url: /en/
+    - navigation "Κύρια πλοήγηση" [ref=e15]:
+      - link "Αρχική" [ref=e16] [cursor=pointer]:
+        - /url: /
+      - link "Χάρτης" [ref=e17] [cursor=pointer]:
+        - /url: /maps
+      - link "Δήμοι" [ref=e18] [cursor=pointer]:
+        - /url: /municipalities
+      - link "Υπ. Περιβάλλοντος" [ref=e19] [cursor=pointer]:
+        - /url: /environment-ministry
+      - link "Συμβάσεις" [ref=e20] [cursor=pointer]:
+        - /url: /contracts
+      - link "Διαύγεια" [ref=e21] [cursor=pointer]:
+        - /url: /diavgeia
+      - link "Ανάλυση New" [ref=e22] [cursor=pointer]:
+        - /url: /analysis
+        - text: Ανάλυση
+        - generic [ref=e23]: New
+      - button "Σχετικά" [ref=e24] [cursor=pointer]
+  - main [ref=e25]:
+    - region "Προτεινόμενες αναλύσεις" [ref=e26]:
+      - link "Όλες οι αναλύσεις" [ref=e28] [cursor=pointer]:
+        - /url: /analysis
+        - generic [aria-hidden] [ref=e30]: →
+      - generic [ref=e31]:
+        - link "21 Νοε 2026 Ετήσια αναφορά FireWatch 2026 Οι απευθείας αναθέσεις, το ζήτημα με τις κατατμήσεις συμβάσεων, η καθυστέρηση στον προγραμματισμό των προληπτικών έργων. Διαβάστε την αναφορά" [ref=e32] [cursor=pointer]:
+          - /url: /analysis/yearly_report
+          - time [ref=e34]: 21 Νοε 2026
+          - heading "Ετήσια αναφορά FireWatch 2026" [level=2] [ref=e35]
+          - paragraph [ref=e36]: Οι απευθείας αναθέσεις, το ζήτημα με τις κατατμήσεις συμβάσεων, η καθυστέρηση στον προγραμματισμό των προληπτικών έργων.
+          - generic [ref=e37]:
+            - generic [ref=e38]: Διαβάστε την αναφορά
+            - generic [aria-hidden] [ref=e39]: ↗
+        - list [ref=e40]:
+          - listitem [ref=e41]:
+            - link "WWF, Flame, FireWatch 03 Νοε 2026 PDF Ανασκόπηση Αντιπυρικής Περιόδου 2026" [ref=e42] [cursor=pointer]:
+              - /url: https://wwfeu.awsassets.panda.org/downloads/anaskopisi2026f2.pdf
+              - generic [ref=e43]:
+                - generic [ref=e44]: WWF, Flame, FireWatch
+                - time [ref=e45]: 03 Νοε 2026
+                - generic [ref=e46]: PDF
+              - heading "Ανασκόπηση Αντιπυρικής Περιόδου 2026" [level=3] [ref=e47]
+              - generic [aria-hidden] [ref=e48]: ↗
+          - listitem [ref=e49]:
+            - link "Δυτική Αττική 12 Σεπ 2026 Εξερευνήστε το δίκτυο συμβάσεων έργων AntiNERO" [ref=e50] [cursor=pointer]:
+              - /url: /analysis/antinero-west-attica
+              - generic [ref=e51]:
+                - generic [ref=e52]: Δυτική Αττική
+                - time [ref=e53]: 12 Σεπ 2026
+              - heading "Εξερευνήστε το δίκτυο συμβάσεων έργων AntiNERO" [level=3] [ref=e54]
+              - generic [aria-hidden] [ref=e55]: ↗
+          - listitem [ref=e56]:
+            - link "AntiNERO 14 Σεπ 2026 Πώς επηρέασαν τα AntiNERO έργα τη μεγάλη πυρκαγιά της Δυτικής Αττικής το 2026;" [ref=e57] [cursor=pointer]:
+              - /url: /analysis/west-attica-fire-2026/
+              - generic [ref=e58]:
+                - generic [ref=e59]: AntiNERO
+                - time [ref=e60]: 14 Σεπ 2026
+              - heading "Πώς επηρέασαν τα AntiNERO έργα τη μεγάλη πυρκαγιά της Δυτικής Αττικής το 2026;" [level=3] [ref=e61]
+              - generic [aria-hidden] [ref=e62]: ↗
+    - generic [ref=e214]:
+      - generic [ref=e215]:
+        - generic [ref=e216]: Χάρτης
+        - heading "Οι καμμένες εκτάσεις στην Ελλάδα από την αρχή του έτους μέχρι σήμερα." [level=2] [ref=e217]
+        - generic [ref=e218]: Τελευταία ενημέρωση / 03 Δεκ 2026, 12:09 μ.μ.
+        - paragraph [ref=e219]:
+          - text: Ο χάρτης απεικονίζει τις καμμένες εκτάσεις στην επικράτεια όπως αυτές καταγράφονται από την ευρωπαίκή υπηρεσία
+          - link "Copernicus EFFIS" [ref=e220] [cursor=pointer]:
+            - /url: https://forest-fire.emergency.copernicus.eu/
+          - text: .
+        - generic [ref=e222]:
+          - generic [ref=e223]: Βλέπετε δεδομένα δασικών πυρκαγιών για το διάστημα
+          - generic "Φίλτρο ημερομηνιών Copernicus" [ref=e224]:
+            - generic [ref=e225]:
+              - generic [ref=e226]: Από
+              - textbox "Έναρξη φίλτρου ημερομηνίας" [ref=e227]: 2026-01-01
+            - generic [ref=e228]:
+              - generic [ref=e229]: Έως
+              - textbox "Λήξη φίλτρου ημερομηνίας" [ref=e230]: 2026-12-03
+        - generic [ref=e231]:
+          - generic [ref=e232]:
+            - generic [ref=e233]: Συμβάντα
+            - strong [ref=e234]: "195"
+          - generic [ref=e235]:
+            - generic [ref=e236]: Καμένη Έκταση
+            - strong [ref=e237]: 363.250 στρ.
+          - generic [ref=e238]:
+            - generic [ref=e239]: Τελευταία Εγγραφή
+            - strong [ref=e240]: 25 Νοε 2026
+        - paragraph [ref=e241]: "Σημείωση: Οι ημερομηνίες και τα μεγέθη ενδέχεται να αναθεωρηθούν καθώς ενημερώνεται η βάση δεδομένων."
+      - generic [ref=e242]:
+        - generic [ref=e243]:
+          - generic "Τρόπος προβολής Copernicus" [ref=e244]:
+            - button "Σημεία" [ref=e245] [cursor=pointer]
+            - button "Εκτάσεις" [ref=e246] [cursor=pointer]
+          - img "Χάρτης καμμένων εκτάσεων Copernicus στην Ελλάδα" [ref=e247]:
+            - generic [ref=e575]:
+              - generic [ref=e576] [cursor=pointer]
+              - generic [ref=e577] [cursor=pointer]
+              - generic [ref=e578] [cursor=pointer]
+              - generic [ref=e579] [cursor=pointer]
+              - generic [ref=e580] [cursor=pointer]
+              - generic [ref=e581] [cursor=pointer]
+              - generic [ref=e582] [cursor=pointer]
+              - generic [ref=e583] [cursor=pointer]
+              - generic [ref=e584] [cursor=pointer]
+              - generic [ref=e585] [cursor=pointer]
+              - generic [ref=e586] [cursor=pointer]
+              - generic [ref=e587] [cursor=pointer]
+              - generic [ref=e588] [cursor=pointer]
+              - generic [ref=e589] [cursor=pointer]
+              - generic [ref=e590] [cursor=pointer]
+              - generic [ref=e591] [cursor=pointer]
+              - generic [ref=e592] [cursor=pointer]
+              - generic [ref=e593] [cursor=pointer]
+              - generic [ref=e594] [cursor=pointer]
+              - generic [ref=e595] [cursor=pointer]
+              - generic [ref=e596] [cursor=pointer]
+              - generic [ref=e597] [cursor=pointer]
+              - generic [ref=e598] [cursor=pointer]
+              - generic [ref=e599] [cursor=pointer]
+              - generic [ref=e600] [cursor=pointer]
+              - generic [ref=e601] [cursor=pointer]
+              - generic [ref=e602] [cursor=pointer]
+              - generic [ref=e603] [cursor=pointer]
+              - generic [ref=e604] [cursor=pointer]
+              - generic [ref=e605] [cursor=pointer]
+              - generic [ref=e606] [cursor=pointer]
+              - generic [ref=e607] [cursor=pointer]
+              - generic [ref=e608] [cursor=pointer]
+              - generic [ref=e609] [cursor=pointer]
+              - generic [ref=e610] [cursor=pointer]
+              - generic [ref=e611] [cursor=pointer]
+              - generic [ref=e612] [cursor=pointer]
+              - generic [ref=e613] [cursor=pointer]
+              - generic [ref=e614] [cursor=pointer]
+              - generic [ref=e615] [cursor=pointer]
+              - generic [ref=e616] [cursor=pointer]
+              - generic [ref=e617] [cursor=pointer]
+              - generic [ref=e618] [cursor=pointer]
+              - generic [ref=e619] [cursor=pointer]
+              - generic [ref=e620] [cursor=pointer]
+              - generic [ref=e621] [cursor=pointer]
+              - generic [ref=e622] [cursor=pointer]
+              - generic [ref=e623] [cursor=pointer]
+              - generic [ref=e624] [cursor=pointer]
+              - generic [ref=e625] [cursor=pointer]
+              - generic [ref=e626] [cursor=pointer]
+              - generic [ref=e627] [cursor=pointer]
+              - generic [ref=e628] [cursor=pointer]
+              - generic [ref=e629] [cursor=pointer]
+              - generic [ref=e630] [cursor=pointer]
+              - generic [ref=e631] [cursor=pointer]
+              - generic [ref=e632] [cursor=pointer]
+              - generic [ref=e633] [cursor=pointer]
+              - generic [ref=e634] [cursor=pointer]
+              - generic [ref=e635] [cursor=pointer]
+              - generic [ref=e636] [cursor=pointer]
+              - generic [ref=e637] [cursor=pointer]
+              - generic [ref=e638] [cursor=pointer]
+              - generic [ref=e639] [cursor=pointer]
+              - generic [ref=e640] [cursor=pointer]
+              - generic [ref=e641] [cursor=pointer]
+              - generic [ref=e642] [cursor=pointer]
+              - generic [ref=e643] [cursor=pointer]
+              - generic [ref=e644] [cursor=pointer]
+              - generic [ref=e645] [cursor=pointer]
+              - generic [ref=e646] [cursor=pointer]
+              - generic [ref=e647] [cursor=pointer]
+              - generic [ref=e648] [cursor=pointer]
+              - generic [ref=e649] [cursor=pointer]
+              - generic [ref=e650] [cursor=pointer]
+              - generic [ref=e651] [cursor=pointer]
+              - generic [ref=e652] [cursor=pointer]
+              - generic [ref=e653] [cursor=pointer]
+              - generic [ref=e654] [cursor=pointer]
+              - generic [ref=e655] [cursor=pointer]
+              - generic [ref=e656] [cursor=pointer]
+              - generic [ref=e657] [cursor=pointer]
+              - generic [ref=e658] [cursor=pointer]
+              - generic [ref=e659] [cursor=pointer]
+              - generic [ref=e660] [cursor=pointer]
+              - generic [ref=e661] [cursor=pointer]
+              - generic [ref=e662] [cursor=pointer]
+              - generic [ref=e663] [cursor=pointer]
+              - generic [ref=e664] [cursor=pointer]
+              - generic [ref=e665] [cursor=pointer]
+              - generic [ref=e666] [cursor=pointer]
+              - generic [ref=e667] [cursor=pointer]
+              - generic [ref=e668] [cursor=pointer]
+              - generic [ref=e669] [cursor=pointer]
+              - generic [ref=e670] [cursor=pointer]
+              - generic [ref=e671] [cursor=pointer]
+              - generic [ref=e672] [cursor=pointer]
+              - generic [ref=e673] [cursor=pointer]
+              - generic [ref=e674] [cursor=pointer]
+              - generic [ref=e675] [cursor=pointer]
+              - generic [ref=e676] [cursor=pointer]
+              - generic [ref=e677] [cursor=pointer]
+              - generic [ref=e678] [cursor=pointer]
+              - generic [ref=e679] [cursor=pointer]
+              - generic [ref=e680] [cursor=pointer]
+              - generic [ref=e681] [cursor=pointer]
+              - generic [ref=e682] [cursor=pointer]
+              - generic [ref=e683] [cursor=pointer]
+              - generic [ref=e684] [cursor=pointer]
+              - generic [ref=e685] [cursor=pointer]
+              - generic [ref=e686] [cursor=pointer]
+              - generic [ref=e687] [cursor=pointer]
+              - generic [ref=e688] [cursor=pointer]
+              - generic [ref=e689] [cursor=pointer]
+              - generic [ref=e690] [cursor=pointer]
+              - generic [ref=e691] [cursor=pointer]
+              - generic [ref=e692] [cursor=pointer]
+              - generic [ref=e693] [cursor=pointer]
+              - generic [ref=e694] [cursor=pointer]
+              - generic [ref=e695] [cursor=pointer]
+              - generic [ref=e696] [cursor=pointer]
+              - generic [ref=e697] [cursor=pointer]
+              - generic [ref=e698] [cursor=pointer]
+              - generic [ref=e699] [cursor=pointer]
+              - generic [ref=e700] [cursor=pointer]
+              - generic [ref=e701] [cursor=pointer]
+              - generic [ref=e702] [cursor=pointer]
+              - generic [ref=e703] [cursor=pointer]
+              - generic [ref=e704] [cursor=pointer]
+              - generic [ref=e705] [cursor=pointer]
+              - generic [ref=e706] [cursor=pointer]
+              - generic [ref=e707] [cursor=pointer]
+              - generic [ref=e708] [cursor=pointer]
+              - generic [ref=e709] [cursor=pointer]
+              - generic [ref=e710] [cursor=pointer]
+              - generic [ref=e711] [cursor=pointer]
+              - generic [ref=e712] [cursor=pointer]
+              - generic [ref=e713] [cursor=pointer]
+              - generic [ref=e714] [cursor=pointer]
+              - generic [ref=e715] [cursor=pointer]
+              - generic [ref=e716] [cursor=pointer]
+              - generic [ref=e717] [cursor=pointer]
+              - generic [ref=e718] [cursor=pointer]
+              - generic [ref=e719] [cursor=pointer]
+              - generic [ref=e720] [cursor=pointer]
+              - generic [ref=e721] [cursor=pointer]
+              - generic [ref=e722] [cursor=pointer]
+              - generic [ref=e723] [cursor=pointer]
+              - generic [ref=e724] [cursor=pointer]
+              - generic [ref=e725] [cursor=pointer]
+              - generic [ref=e726] [cursor=pointer]
+              - generic [ref=e727] [cursor=pointer]
+              - generic [ref=e728] [cursor=pointer]
+              - generic [ref=e729] [cursor=pointer]
+              - generic [ref=e730] [cursor=pointer]
+              - generic [ref=e731] [cursor=pointer]
+              - generic [ref=e732] [cursor=pointer]
+              - generic [ref=e733] [cursor=pointer]
+              - generic [ref=e734] [cursor=pointer]
+              - generic [ref=e735] [cursor=pointer]
+              - generic [ref=e736] [cursor=pointer]
+              - generic [ref=e737] [cursor=pointer]
+              - generic [ref=e738] [cursor=pointer]
+              - generic [ref=e739] [cursor=pointer]
+              - generic [ref=e740] [cursor=pointer]
+              - generic [ref=e741] [cursor=pointer]
+              - generic [ref=e742] [cursor=pointer]
+              - generic [ref=e743] [cursor=pointer]
+              - generic [ref=e744] [cursor=pointer]
+              - generic [ref=e745] [cursor=pointer]
+              - generic [ref=e746] [cursor=pointer]
+              - generic [ref=e747] [cursor=pointer]
+              - generic [ref=e748] [cursor=pointer]
+              - generic [ref=e749] [cursor=pointer]
+              - generic [ref=e750] [cursor=pointer]
+              - generic [ref=e751] [cursor=pointer]
+              - generic [ref=e752] [cursor=pointer]
+              - generic [ref=e753] [cursor=pointer]
+              - generic [ref=e754] [cursor=pointer]
+              - generic [ref=e755] [cursor=pointer]
+              - generic [ref=e756] [cursor=pointer]
+              - generic [ref=e757] [cursor=pointer]
+              - generic [ref=e758] [cursor=pointer]
+              - generic [ref=e759] [cursor=pointer]
+              - generic [ref=e760] [cursor=pointer]
+              - generic [ref=e761] [cursor=pointer]
+              - generic [ref=e762] [cursor=pointer]
+              - generic [ref=e763] [cursor=pointer]
+              - generic [ref=e764] [cursor=pointer]
+              - generic [ref=e765] [cursor=pointer]
+              - generic [ref=e766] [cursor=pointer]
+              - generic [ref=e767] [cursor=pointer]
+              - generic [ref=e768] [cursor=pointer]
+              - generic [ref=e769] [cursor=pointer]
+              - generic [ref=e770] [cursor=pointer]
+          - link "MapTiler" [ref=e771] [cursor=pointer]:
+            - /url: https://www.maptiler.com/
+            - img "MapTiler logo" [ref=e772]
+        - generic "Υπόμνημα Copernicus EFFIS" [ref=e773]:
+          - 'button "Απόκρυψη: Πυρκαγιές Copernicus EFFIS" [pressed] [ref=e774] [cursor=pointer]':
+            - generic [ref=e776]: Καμένη έκταση Copernicus EFFIS
+    - generic [ref=e82]:
+      - generic [ref=e84]:
+        - generic [ref=e85]: Εκτίμηση δαπανών δημοσιων συμβασεων για προληψη και αντιμετωπιση δασικων πυρκαγιων
+        - generic [ref=e87]:
+          - img "Σωρευτική πορεία δαπανών ανά έτος" [ref=e88]
+          - generic [aria-hidden]:
+            - generic: 0 €
+            - generic: 159.0M €
+            - generic: 317.9M €
+          - generic [aria-hidden]:
+            - generic: 01 Ιαν
+            - generic: 01 Μαϊ
+            - generic: 01 Αυγ
+            - generic: 31 Δεκ
+        - generic [ref=e89]:
+          - generic [ref=e90]: "2026"
+          - generic [ref=e92]: "2025"
+          - generic [ref=e94]: "2024"
+      - generic [ref=e97]:
+        - generic [ref=e98]: Δαπάνες από 01/01/2026 έως 03/12/2026
+        - generic [ref=e99]: 146.8M €
+        - generic [ref=e100]:
+          - generic [ref=e101]:
+            - generic [ref=e102]: Σύγκριση με 2025
+            - strong [ref=e103]:
+              - text: "-52.2%"
+              - generic [ref=e780]: (307.1M €)
+          - generic [ref=e104]:
+            - generic [ref=e105]: Σύγκριση με 2024
+            - strong [ref=e106]:
+              - text: "-51.7%"
+              - generic [ref=e781]: (303.8M €)
+          - generic [ref=e107]:
+            - generic [ref=e108]: Συχνότερη διαδικασία ανάθεσης
+            - strong [ref=e109]:
+              - text: 1779 συμβάσεις έγιναν με Απευθείας ανάθεση | +7.3% σε σύγκριση με πέρυσι
+              - generic [ref=e782]: σε σύγκριση με 2025
+          - generic [ref=e110]:
+            - generic [ref=e111]: Συχνότερες Εργασίες
+            - strong [ref=e112]:
+              - text: Σε 619* συμβάσεις έχουν ως περιγραφή «Υπηρεσίες εκκαθάρισης από αγριόχορτα» |
+              - generic [ref=e783]: +16.8%
+              - text: σε σύγκριση με πέρυσι
+              - generic [ref=e784]: "* Ορισμένες συμβάσεις έχουν περισσότερες της μίας περιγραφές"
+    - region "Τελευταία ρεπορτάζ" [ref=e113]:
+      - generic [ref=e114]:
+        - generic [ref=e115]: τελευταία
+        - strong [ref=e116]:
+          - text: Οι πιο πρόσφατες συμβάσεις (
+          - link "Kεντρικό Ηλεκτρονικό Μητρώο Δημοσίων Συμβάσεων" [ref=e117] [cursor=pointer]:
+            - /url: https://portal.eprocurement.gov.gr/webcenter/portal/TestPortal
+          - text: ) και αποφάσεις (
+          - link "Διαύγεια" [ref=e118] [cursor=pointer]:
+            - /url: https://diavgeia.gov.gr/
+          - text: ) Δήμων, Υπουργείων και άλλων φορέων που αφορούν στην πρόληψη και αντιμετώπιση δασικών πυρκαγιών.
+        - link "Δες όλες τις συμβάσεις" [ref=e119] [cursor=pointer]:
+          - /url: /contracts
+        - link "Δες όλες τις αποφάσεις" [ref=e120] [cursor=pointer]:
+          - /url: /diavgeia
+        - generic "Πλοήγηση πρόσφατων συμβάσεων και αποφάσεων Διαύγειας" [ref=e121]:
+          - button "Προηγούμενη σύμβαση ή απόφαση Διαύγειας" [ref=e786] [cursor=pointer]: ‹
+          - button "Επόμενη σύμβαση ή απόφαση Διαύγειας" [ref=e787] [cursor=pointer]: ›
+      - generic [ref=e122]:
+        - button "Διαύγεια 03 Δεκ 2026 Στατιστικό δελτίο πορείας εκτέλεσης του προϋπολογισμού Δήμου Αλεξανδρούπολης Ιανουαρίου-Νοεμβρίου 2026 ΔΗΜΟΣ · ΑΛΕΞΑΝΔΡΟΥΠΟΛΗΣ Ψ5ΑΜΩΨΟ-0ΑΓ ΙΣΟΛΟΓΙΣΜΟΣ – ΑΠΟΛΟΓΙΣΜΟΣ Άνοιγμα απόφασης" [ref=e788] [cursor=pointer]:
+          - generic [ref=e789]:
+            - generic [ref=e790]: Διαύγεια
+            - generic [ref=e791]: 03 Δεκ 2026
+          - heading "Στατιστικό δελτίο πορείας εκτέλεσης του προϋπολογισμού Δήμου Αλεξανδρούπολης Ιανουαρίου-Νοεμβρίου 2026" [level=2] [ref=e792]
+          - paragraph [ref=e794]:
+            - link "ΔΗΜΟΣ · ΑΛΕΞΑΝΔΡΟΥΠΟΛΗΣ" [ref=e795]:
+              - /url: /municipalities?municipality=9006
+          - generic [ref=e796]:
+            - paragraph [ref=e797]: Ψ5ΑΜΩΨΟ-0ΑΓ
+            - paragraph [ref=e798]: ΙΣΟΛΟΓΙΣΜΟΣ – ΑΠΟΛΟΓΙΣΜΟΣ
+          - paragraph [ref=e799]:
+            - link "Άνοιγμα απόφασης" [ref=e800]:
+              - /url: https://diavgeia.gov.gr/doc/Ψ5ΑΜΩΨΟ-0ΑΓ
+        - button "Διαύγεια 03 Δεκ 2026 Υπηρεσία πολιτικής προστασίας στο Δήμο Καλαβρύτων, στις Δημοτικές Ενότητες Αροανίας, Κλειτορίας και Παΐων ΔΗΜΟΣ · ΚΑΛΑΒΡΥΤΩΝ 9Ξ4ΓΩΕ9-ΞΜ8 ΟΡΙΣΤΙΚΟΠΟΙΗΣΗ ΠΛΗΡΩΜΗΣ 1.602 € Άνοιγμα απόφασης" [ref=e801] [cursor=pointer]:
+          - generic [ref=e802]:
+            - generic [ref=e803]: Διαύγεια
+            - generic [ref=e804]: 03 Δεκ 2026
+          - heading "Υπηρεσία πολιτικής προστασίας στο Δήμο Καλαβρύτων, στις Δημοτικές Ενότητες Αροανίας, Κλειτορίας και Παΐων" [level=2] [ref=e805]
+          - paragraph [ref=e807]:
+            - link "ΔΗΜΟΣ · ΚΑΛΑΒΡΥΤΩΝ" [ref=e808]:
+              - /url: /municipalities?municipality=9133
+          - generic [ref=e809]:
+            - paragraph [ref=e810]: 9Ξ4ΓΩΕ9-ΞΜ8
+            - paragraph [ref=e811]: ΟΡΙΣΤΙΚΟΠΟΙΗΣΗ ΠΛΗΡΩΜΗΣ
+            - paragraph [ref=e812]: 1.602 €
+          - paragraph [ref=e813]:
+            - link "Άνοιγμα απόφασης" [ref=e814]:
+              - /url: https://diavgeia.gov.gr/doc/9Ξ4ΓΩΕ9-ΞΜ8
+        - button "Διαύγεια 03 Δεκ 2026 (ΠΥΡΟΠΡΟΣΤΑΣΙΑ) ΠΡΟΜΗΘΕΙΑ ΠΕΤΡΕΛΑΙΟΥ ΓΙΑ ΤΟ ΦΟΡΤΗΓΟ ΜΕ ΑΡΙΘ ΚΥΚΛ ΚΗΙ 4469 , ΚΗΗ 8178, ΦΟΡΤΩΤΗΣ ΜΕ 52931, ΓΚΡΕΙΤΕΡ ΜΕ 62947 , ΤΣΑΠΑΚΙ ΜΕ 142034 ΤΟΥ ΔΗΜΟΥ ΜΥΛΟΠΟΤΑΜΟΥ ΓΙΑ ΤΟΝ ΜΗΝΑ ΟΚΤΩΒΡΙ... ΔΗΜΟΣ · ΜΥΛΟΠΟΤΑΜΟΥ 6ΔΨ8ΩΚΞ-ΡΦΣ ΟΡΙΣΤΙΚΟΠΟΙΗΣΗ ΠΛΗΡΩΜΗΣ 8.032 € Άνοιγμα απόφασης" [ref=e815] [cursor=pointer]:
+          - generic [ref=e816]:
+            - generic [ref=e817]: Διαύγεια
+            - generic [ref=e818]: 03 Δεκ 2026
+          - heading "(ΠΥΡΟΠΡΟΣΤΑΣΙΑ) ΠΡΟΜΗΘΕΙΑ ΠΕΤΡΕΛΑΙΟΥ ΓΙΑ ΤΟ ΦΟΡΤΗΓΟ ΜΕ ΑΡΙΘ ΚΥΚΛ ΚΗΙ 4469 , ΚΗΗ 8178, ΦΟΡΤΩΤΗΣ ΜΕ 52931, ΓΚΡΕΙΤΕΡ ΜΕ 62947 , ΤΣΑΠΑΚΙ ΜΕ 142034 ΤΟΥ ΔΗΜΟΥ ΜΥΛΟΠΟΤΑΜΟΥ ΓΙΑ ΤΟΝ ΜΗΝΑ ΟΚΤΩΒΡΙ..." [level=2] [ref=e819]
+          - paragraph [ref=e821]:
+            - link "ΔΗΜΟΣ · ΜΥΛΟΠΟΤΑΜΟΥ" [ref=e822]:
+              - /url: /municipalities?municipality=9317
+          - generic [ref=e823]:
+            - paragraph [ref=e824]: 6ΔΨ8ΩΚΞ-ΡΦΣ
+            - paragraph [ref=e825]: ΟΡΙΣΤΙΚΟΠΟΙΗΣΗ ΠΛΗΡΩΜΗΣ
+            - paragraph [ref=e826]: 8.032 €
+          - paragraph [ref=e827]:
+            - link "Άνοιγμα απόφασης" [ref=e828]:
+              - /url: https://diavgeia.gov.gr/doc/6ΔΨ8ΩΚΞ-ΡΦΣ
+        - button "Διαύγεια 03 Δεκ 2026 (ΠΥΡΟΠΡΟΣΤΑΣΙΑ) ΠΡΟΜΗΘΕΙΑ ΑΜΟΛΥΒΔΗΣ ΒΕΝΖ ΓΙΑ ΤΟ ΟΧΗΜΑ ΜΕ ΑΡΙΘ ΚΥΚΛ ΚΗΗ 4941, KHY 4475, KTY 5576 ΦΟΡΤΗΓΟ , ΚΗΗ 8176, ΚΤΥ 3597 ΦΟΡΤΗΓΟ 4Χ4 ΤΟΥ ΔΗΜΟΥ ΜΥΛΟΠΟΤΑΜΟΥ ΓΙΑ ΤΟΝ ΜΗΝΑ ΟΚΤΩΒΡΙΟΥ 2026. Α... ΔΗΜΟΣ · ΜΥΛΟΠΟΤΑΜΟΥ Ψ4ΥΞΩΚΞ-ΤΤ3 ΟΡΙΣΤΙΚΟΠΟΙΗΣΗ ΠΛΗΡΩΜΗΣ 1.634 € Άνοιγμα απόφασης" [ref=e829] [cursor=pointer]:
+          - generic [ref=e830]:
+            - generic [ref=e831]: Διαύγεια
+            - generic [ref=e832]: 03 Δεκ 2026
+          - heading "(ΠΥΡΟΠΡΟΣΤΑΣΙΑ) ΠΡΟΜΗΘΕΙΑ ΑΜΟΛΥΒΔΗΣ ΒΕΝΖ ΓΙΑ ΤΟ ΟΧΗΜΑ ΜΕ ΑΡΙΘ ΚΥΚΛ ΚΗΗ 4941, KHY 4475, KTY 5576 ΦΟΡΤΗΓΟ , ΚΗΗ 8176, ΚΤΥ 3597 ΦΟΡΤΗΓΟ 4Χ4 ΤΟΥ ΔΗΜΟΥ ΜΥΛΟΠΟΤΑΜΟΥ ΓΙΑ ΤΟΝ ΜΗΝΑ ΟΚΤΩΒΡΙΟΥ 2026. Α..." [level=2] [ref=e833]
+          - paragraph [ref=e835]:
+            - link "ΔΗΜΟΣ · ΜΥΛΟΠΟΤΑΜΟΥ" [ref=e836]:
+              - /url: /municipalities?municipality=9317
+          - generic [ref=e837]:
+            - paragraph [ref=e838]: Ψ4ΥΞΩΚΞ-ΤΤ3
+            - paragraph [ref=e839]: ΟΡΙΣΤΙΚΟΠΟΙΗΣΗ ΠΛΗΡΩΜΗΣ
+            - paragraph [ref=e840]: 1.634 €
+          - paragraph [ref=e841]:
+            - link "Άνοιγμα απόφασης" [ref=e842]:
+              - /url: https://diavgeia.gov.gr/doc/Ψ4ΥΞΩΚΞ-ΤΤ3
+        - button "Διαύγεια 03 Δεκ 2026 ΑΝΑΜΟΡΦΩΣΗ ΠΡΟΫΠΟΛΟΓΙΣΜΟΥ ΟΙΚΟΝΟΜΙΚΟΥ ΕΤΟΥΣ 2026 ΤΟΥ ΔΗΜΟΥ ΜΑΚΡΑΚΩΜΗΣ. ΔΗΜΟΣ · ΜΑΚΡΑΚΩΜΗΣ 622ΩΩΛ2-Υ97 ΚΑΝΟΝΙΣΤΙΚΗ ΠΡΑΞΗ Άνοιγμα απόφασης" [ref=e843] [cursor=pointer]:
+          - generic [ref=e844]:
+            - generic [ref=e845]: Διαύγεια
+            - generic [ref=e846]: 03 Δεκ 2026
+          - heading "ΑΝΑΜΟΡΦΩΣΗ ΠΡΟΫΠΟΛΟΓΙΣΜΟΥ ΟΙΚΟΝΟΜΙΚΟΥ ΕΤΟΥΣ 2026 ΤΟΥ ΔΗΜΟΥ ΜΑΚΡΑΚΩΜΗΣ." [level=2] [ref=e847]
+          - paragraph [ref=e849]:
+            - link "ΔΗΜΟΣ · ΜΑΚΡΑΚΩΜΗΣ" [ref=e850]:
+              - /url: /municipalities?municipality=9162
+          - generic [ref=e851]:
+            - paragraph [ref=e852]: 622ΩΩΛ2-Υ97
+            - paragraph [ref=e853]: ΚΑΝΟΝΙΣΤΙΚΗ ΠΡΑΞΗ
+          - paragraph [ref=e854]:
+            - link "Άνοιγμα απόφασης" [ref=e855]:
+              - /url: https://diavgeia.gov.gr/doc/622ΩΩΛ2-Υ97
+        - button "Διαύγεια 03 Δεκ 2026 ΠΡΟΜΗΘΕΙΑ ΚΑΙ ΤΟΠΟΘΕΤΗΣΗ ΥΛΙΚΩΝ ΕΝΕΡΓΗΤΙΚΗΣ ΠΥΡΟΠΡΟΣΤΑΣΙΑΣ ΔΗΜΟΣ · ΝΑΥΠΑΚΤΙΑΣ ΨΤ8ΠΩΚΓ-6Θ7 ΑΝΑΘΕΣΗ ΕΡΓΩΝ / ΠΡΟΜΗΘΕΙΩΝ / ΥΠΗΡΕΣΙΩΝ / ΜΕΛΕΤΩΝ 4.603 € Άνοιγμα απόφασης" [ref=e856] [cursor=pointer]:
+          - generic [ref=e857]:
+            - generic [ref=e858]: Διαύγεια
+            - generic [ref=e859]: 03 Δεκ 2026
+          - heading "ΠΡΟΜΗΘΕΙΑ ΚΑΙ ΤΟΠΟΘΕΤΗΣΗ ΥΛΙΚΩΝ ΕΝΕΡΓΗΤΙΚΗΣ ΠΥΡΟΠΡΟΣΤΑΣΙΑΣ" [level=2] [ref=e860]
+          - paragraph [ref=e862]:
+            - link "ΔΗΜΟΣ · ΝΑΥΠΑΚΤΙΑΣ" [ref=e863]:
+              - /url: /municipalities?municipality=9128
+          - generic [ref=e864]:
+            - paragraph [ref=e865]: ΨΤ8ΠΩΚΓ-6Θ7
+            - paragraph [ref=e866]: ΑΝΑΘΕΣΗ ΕΡΓΩΝ / ΠΡΟΜΗΘΕΙΩΝ / ΥΠΗΡΕΣΙΩΝ / ΜΕΛΕΤΩΝ
+            - paragraph [ref=e867]: 4.603 €
+          - paragraph [ref=e868]:
+            - link "Άνοιγμα απόφασης" [ref=e869]:
+              - /url: https://diavgeia.gov.gr/doc/ΨΤ8ΠΩΚΓ-6Θ7
+        - button "Διαύγεια 03 Δεκ 2026 ΜΕΤΑΦΟΡΑ ΥΔΑΤΟΣ-ΧΡΗΣΗΜΟΠΟΙΗΣΗ ΕΚΣΚΑΦΕΩΝ ΓΙΑ ΤΗΝ ΚΑΤΑΣΒΕΣΗ,ΑΝΑΜΟΧΛΕΥΣΗ ΥΛΙΚΩΝ,ΔΙΑΝΟΙΞΗ ΔΡΟΜΩΝ ΚΑΙ ΑΝΤΙΠΥΡΙΚΩΝ ΖΩΝΩΝ ΤΗΣ ΔΑΣΙΚΗΣ ΠΥΡΚΑΓΙΑΣ ΠΟΥ ΕΚΔΗΛΩΘΗΚΕ ΣΤΙΣ 16-09-2026 ΣΤΗΝ ΠΕΡΙΟΧΗ ΞΥΓΚΙΑ ΖΑΚΥΝΘΟΥ. ΔΗΜΟΣ · ΖΑΚΥΝΘΟΥ Ρ7ΚΕΩΡ1-ΧΒΖ ΕΓΚΡΙΣΗ ΔΑΠΑΝΗΣ 367 € Άνοιγμα απόφασης" [ref=e870] [cursor=pointer]:
+          - generic [ref=e871]:
+            - generic [ref=e872]: Διαύγεια
+            - generic [ref=e873]: 03 Δεκ 2026
+          - heading "ΜΕΤΑΦΟΡΑ ΥΔΑΤΟΣ-ΧΡΗΣΗΜΟΠΟΙΗΣΗ ΕΚΣΚΑΦΕΩΝ ΓΙΑ ΤΗΝ ΚΑΤΑΣΒΕΣΗ,ΑΝΑΜΟΧΛΕΥΣΗ ΥΛΙΚΩΝ,ΔΙΑΝΟΙΞΗ ΔΡΟΜΩΝ ΚΑΙ ΑΝΤΙΠΥΡΙΚΩΝ ΖΩΝΩΝ ΤΗΣ ΔΑΣΙΚΗΣ ΠΥΡΚΑΓΙΑΣ ΠΟΥ ΕΚΔΗΛΩΘΗΚΕ ΣΤΙΣ 16-09-2026 ΣΤΗΝ ΠΕΡΙΟΧΗ ΞΥΓΚΙΑ ΖΑΚΥΝΘΟΥ." [level=2] [ref=e874]
+          - paragraph [ref=e876]:
+            - link "ΔΗΜΟΣ · ΖΑΚΥΝΘΟΥ" [ref=e877]:
+              - /url: /municipalities?municipality=9116
+          - generic [ref=e878]:
+            - paragraph [ref=e879]: Ρ7ΚΕΩΡ1-ΧΒΖ
+            - paragraph [ref=e880]: ΕΓΚΡΙΣΗ ΔΑΠΑΝΗΣ
+            - paragraph [ref=e881]: 367 €
+          - paragraph [ref=e882]:
+            - link "Άνοιγμα απόφασης" [ref=e883]:
+              - /url: https://diavgeia.gov.gr/doc/Ρ7ΚΕΩΡ1-ΧΒΖ
+        - button "Διαύγεια 03 Δεκ 2026 ΜΕΤΑΦΟΡΑ ΥΔΑΤΟΣ-ΧΡΗΣΗΜΟΠΟΙΗΣΗ ΕΚΣΚΑΦΕΩΝ ΓΙΑ ΤΗΝ ΚΑΤΑΣΒΕΣΗ,ΑΝΑΜΟΧΛΕΥΣΗ ΥΛΙΚΩΝ,ΔΙΑΝΟΙΞΗ ΔΡΟΜΩΝ ΚΑΙ ΑΝΤΙΠΥΡΙΚΩΝ ΖΩΝΩΝ ΤΗΣ ΔΑΣΙΚΗΣ ΠΥΡΚΑΓΙΑΣ ΠΟΥ ΕΚΔΗΛΩΘΗΚΕ ΣΤΙΣ 16-09-2026 ΣΤΗΝ ΠΕΡΙΟΧΗ ΞΥΓΚΙΑ ΖΑΚΥΝΘΟΥ. ΔΗΜΟΣ · ΖΑΚΥΝΘΟΥ 91ΠΠΩΡ1-ΓΓ7 ΕΓΚΡΙΣΗ ΔΑΠΑΝΗΣ 367 € Άνοιγμα απόφασης" [ref=e884] [cursor=pointer]:
+          - generic [ref=e885]:
+            - generic [ref=e886]: Διαύγεια
+            - generic [ref=e887]: 03 Δεκ 2026
+          - heading "ΜΕΤΑΦΟΡΑ ΥΔΑΤΟΣ-ΧΡΗΣΗΜΟΠΟΙΗΣΗ ΕΚΣΚΑΦΕΩΝ ΓΙΑ ΤΗΝ ΚΑΤΑΣΒΕΣΗ,ΑΝΑΜΟΧΛΕΥΣΗ ΥΛΙΚΩΝ,ΔΙΑΝΟΙΞΗ ΔΡΟΜΩΝ ΚΑΙ ΑΝΤΙΠΥΡΙΚΩΝ ΖΩΝΩΝ ΤΗΣ ΔΑΣΙΚΗΣ ΠΥΡΚΑΓΙΑΣ ΠΟΥ ΕΚΔΗΛΩΘΗΚΕ ΣΤΙΣ 16-09-2026 ΣΤΗΝ ΠΕΡΙΟΧΗ ΞΥΓΚΙΑ ΖΑΚΥΝΘΟΥ." [level=2] [ref=e888]
+          - paragraph [ref=e890]:
+            - link "ΔΗΜΟΣ · ΖΑΚΥΝΘΟΥ" [ref=e891]:
+              - /url: /municipalities?municipality=9116
+          - generic [ref=e892]:
+            - paragraph [ref=e893]: 91ΠΠΩΡ1-ΓΓ7
+            - paragraph [ref=e894]: ΕΓΚΡΙΣΗ ΔΑΠΑΝΗΣ
+            - paragraph [ref=e895]: 367 €
+          - paragraph [ref=e896]:
+            - link "Άνοιγμα απόφασης" [ref=e897]:
+              - /url: https://diavgeia.gov.gr/doc/91ΠΠΩΡ1-ΓΓ7
+        - button "Διαύγεια 03 Δεκ 2026 ΜΕΤΑΦΟΡΑ ΥΔΑΤΟΣ-ΧΡΗΣΗΜΟΠΟΙΗΣΗ ΕΚΣΚΑΦΕΩΝ ΓΙΑ ΤΗΝ ΚΑΤΑΣΒΕΣΗ,ΑΝΑΜΟΧΛΕΥΣΗ ΥΛΙΚΩΝ,ΔΙΑΝΟΙΞΗ ΔΡΟΜΩΝ ΚΑΙ ΑΝΤΙΠΥΡΙΚΩΝ ΖΩΝΩΝ ΤΗΣ ΔΑΣΙΚΗΣ ΠΥΡΚΑΓΙΑΣ ΠΟΥ ΕΚΔΗΛΩΘΗΚΕ ΣΤΙΣ 11-08-2026 ΣΤΙΣ ΠΕΡΙΟΧΕΣ ΒΟΛΙΜΕΣ ΚΑΙ ΚΕΡΙ ΖΑΚΥΝΘΟΥ. ΔΗΜΟΣ · ΖΑΚΥΝΘΟΥ Ψ739ΩΡ1-Φ75 ΕΓΚΡΙΣΗ ΔΑΠΑΝΗΣ 403 € Άνοιγμα απόφασης" [ref=e898] [cursor=pointer]:
+          - generic [ref=e899]:
+            - generic [ref=e900]: Διαύγεια
+            - generic [ref=e901]: 03 Δεκ 2026
+          - heading "ΜΕΤΑΦΟΡΑ ΥΔΑΤΟΣ-ΧΡΗΣΗΜΟΠΟΙΗΣΗ ΕΚΣΚΑΦΕΩΝ ΓΙΑ ΤΗΝ ΚΑΤΑΣΒΕΣΗ,ΑΝΑΜΟΧΛΕΥΣΗ ΥΛΙΚΩΝ,ΔΙΑΝΟΙΞΗ ΔΡΟΜΩΝ ΚΑΙ ΑΝΤΙΠΥΡΙΚΩΝ ΖΩΝΩΝ ΤΗΣ ΔΑΣΙΚΗΣ ΠΥΡΚΑΓΙΑΣ ΠΟΥ ΕΚΔΗΛΩΘΗΚΕ ΣΤΙΣ 11-08-2026 ΣΤΙΣ ΠΕΡΙΟΧΕΣ ΒΟΛΙΜΕΣ ΚΑΙ ΚΕΡΙ ΖΑΚΥΝΘΟΥ." [level=2] [ref=e902]
+          - paragraph [ref=e904]:
+            - link "ΔΗΜΟΣ · ΖΑΚΥΝΘΟΥ" [ref=e905]:
+              - /url: /municipalities?municipality=9116
+          - generic [ref=e906]:
+            - paragraph [ref=e907]: Ψ739ΩΡ1-Φ75
+            - paragraph [ref=e908]: ΕΓΚΡΙΣΗ ΔΑΠΑΝΗΣ
+            - paragraph [ref=e909]: 403 €
+          - paragraph [ref=e910]:
+            - link "Άνοιγμα απόφασης" [ref=e911]:
+              - /url: https://diavgeia.gov.gr/doc/Ψ739ΩΡ1-Φ75
+        - button "Διαύγεια 03 Δεκ 2026 ΜΕΤΑΦΟΡΑ ΥΔΑΤΟΣ-ΧΡΗΣΗΜΟΠΟΙΗΣΗ ΕΚΣΚΑΦΕΩΝ ΓΙΑ ΤΗΝ ΚΑΤΑΣΒΕΣΗ,ΑΝΑΜΟΧΛΕΥΣΗ ΥΛΙΚΩΝ,ΔΙΑΝΟΙΞΗ ΔΡΟΜΩΝ ΚΑΙ ΑΝΤΙΠΥΡΙΚΩΝ ΖΩΝΩΝ ΤΗΣ ΔΑΣΙΚΗΣ ΠΥΡΚΑΓΙΑΣ ΠΟΥ ΕΚΔΗΛΩΘΗΚΕ ΣΤΙΣ 11-08-2026 ΣΤΙΣ ΠΕΡΙΟΧΕΣ ΒΟΛΙΜΕΣ ΚΑΙ ΚΕΡΙ ΖΑΚΥΝΘΟΥ. ΔΗΜΟΣ · ΖΑΚΥΝΘΟΥ 9ΑΔΦΩΡ1-0ΔΜ ΕΓΚΡΙΣΗ ΔΑΠΑΝΗΣ 514 € Άνοιγμα απόφασης" [ref=e912] [cursor=pointer]:
+          - generic [ref=e913]:
+            - generic [ref=e914]: Διαύγεια
+            - generic [ref=e915]: 03 Δεκ 2026
+          - heading "ΜΕΤΑΦΟΡΑ ΥΔΑΤΟΣ-ΧΡΗΣΗΜΟΠΟΙΗΣΗ ΕΚΣΚΑΦΕΩΝ ΓΙΑ ΤΗΝ ΚΑΤΑΣΒΕΣΗ,ΑΝΑΜΟΧΛΕΥΣΗ ΥΛΙΚΩΝ,ΔΙΑΝΟΙΞΗ ΔΡΟΜΩΝ ΚΑΙ ΑΝΤΙΠΥΡΙΚΩΝ ΖΩΝΩΝ ΤΗΣ ΔΑΣΙΚΗΣ ΠΥΡΚΑΓΙΑΣ ΠΟΥ ΕΚΔΗΛΩΘΗΚΕ ΣΤΙΣ 11-08-2026 ΣΤΙΣ ΠΕΡΙΟΧΕΣ ΒΟΛΙΜΕΣ ΚΑΙ ΚΕΡΙ ΖΑΚΥΝΘΟΥ." [level=2] [ref=e916]
+          - paragraph [ref=e918]:
+            - link "ΔΗΜΟΣ · ΖΑΚΥΝΘΟΥ" [ref=e919]:
+              - /url: /municipalities?municipality=9116
+          - generic [ref=e920]:
+            - paragraph [ref=e921]: 9ΑΔΦΩΡ1-0ΔΜ
+            - paragraph [ref=e922]: ΕΓΚΡΙΣΗ ΔΑΠΑΝΗΣ
+            - paragraph [ref=e923]: 514 €
+          - paragraph [ref=e924]:
+            - link "Άνοιγμα απόφασης" [ref=e925]:
+              - /url: https://diavgeia.gov.gr/doc/9ΑΔΦΩΡ1-0ΔΜ
+        - button "Διαύγεια 03 Δεκ 2026 ΜΕΤΑΦΟΡΑ ΥΔΑΤΟΣ-ΧΡΗΣΗΜΟΠΟΙΗΣΗ ΕΚΣΚΑΦΕΩΝ ΓΙΑ ΤΗΝ ΚΑΤΑΣΒΕΣΗ,ΑΝΑΜΟΧΛΕΥΣΗ ΥΛΙΚΩΝ,ΔΙΑΝΟΙΞΗ ΔΡΟΜΩΝ ΚΑΙ ΑΝΤΙΠΥΡΙΚΩΝ ΖΩΝΩΝ ΤΗΣ ΔΑΣΙΚΗΣ ΠΥΡΚΑΓΙΑΣ ΠΟΥ ΕΚΔΗΛΩΘΗΚΕ ΣΤΙΣ 16-09-2026 ΣΤΗΝ ΠΕΡΙΟΧΗ ΞΥΓΚΙΑ ΖΑΚΥΝΘΟΥ. ΔΗΜΟΣ · ΖΑΚΥΝΘΟΥ Ψ8ΜΜΩΡ1-Ω18 ΕΓΚΡΙΣΗ ΔΑΠΑΝΗΣ 403 € Άνοιγμα απόφασης" [ref=e926] [cursor=pointer]:
+          - generic [ref=e927]:
+            - generic [ref=e928]: Διαύγεια
+            - generic [ref=e929]: 03 Δεκ 2026
+          - heading "ΜΕΤΑΦΟΡΑ ΥΔΑΤΟΣ-ΧΡΗΣΗΜΟΠΟΙΗΣΗ ΕΚΣΚΑΦΕΩΝ ΓΙΑ ΤΗΝ ΚΑΤΑΣΒΕΣΗ,ΑΝΑΜΟΧΛΕΥΣΗ ΥΛΙΚΩΝ,ΔΙΑΝΟΙΞΗ ΔΡΟΜΩΝ ΚΑΙ ΑΝΤΙΠΥΡΙΚΩΝ ΖΩΝΩΝ ΤΗΣ ΔΑΣΙΚΗΣ ΠΥΡΚΑΓΙΑΣ ΠΟΥ ΕΚΔΗΛΩΘΗΚΕ ΣΤΙΣ 16-09-2026 ΣΤΗΝ ΠΕΡΙΟΧΗ ΞΥΓΚΙΑ ΖΑΚΥΝΘΟΥ." [level=2] [ref=e930]
+          - paragraph [ref=e932]:
+            - link "ΔΗΜΟΣ · ΖΑΚΥΝΘΟΥ" [ref=e933]:
+              - /url: /municipalities?municipality=9116
+          - generic [ref=e934]:
+            - paragraph [ref=e935]: Ψ8ΜΜΩΡ1-Ω18
+            - paragraph [ref=e936]: ΕΓΚΡΙΣΗ ΔΑΠΑΝΗΣ
+            - paragraph [ref=e937]: 403 €
+          - paragraph [ref=e938]:
+            - link "Άνοιγμα απόφασης" [ref=e939]:
+              - /url: https://diavgeia.gov.gr/doc/Ψ8ΜΜΩΡ1-Ω18
+        - button "Διαύγεια 03 Δεκ 2026 ΜΕΤΑΦΟΡΑ ΥΔΑΤΟΣ-ΧΡΗΣΗΜΟΠΟΙΗΣΗ ΕΚΣΚΑΦΕΩΝ ΓΙΑ ΤΗΝ ΚΑΤΑΣΒΕΣΗ,ΑΝΑΜΟΧΛΕΥΣΗ ΥΛΙΚΩΝ,ΔΙΑΝΟΙΞΗ ΔΡΟΜΩΝ ΚΑΙ ΑΝΤΙΠΥΡΙΚΩΝ ΖΩΝΩΝ ΤΗΣ ΔΑΣΙΚΗΣ ΠΥΡΚΑΓΙΑΣ ΠΟΥ ΕΚΔΗΛΩΘΗΚΕ ΣΤΙΣ 16-09-2026 ΣΤΗΝ ΠΕΡΙΟΧΗ ΞΥΓΚΙΑ ΖΑΚΥΝΘΟΥ. ΔΗΜΟΣ · ΖΑΚΥΝΘΟΥ ΨΤ77ΩΡ1-ΩΔ6 ΕΓΚΡΙΣΗ ΔΑΠΑΝΗΣ 403 € Άνοιγμα απόφασης" [ref=e940] [cursor=pointer]:
+          - generic [ref=e941]:
+            - generic [ref=e942]: Διαύγεια
+            - generic [ref=e943]: 03 Δεκ 2026
+          - heading "ΜΕΤΑΦΟΡΑ ΥΔΑΤΟΣ-ΧΡΗΣΗΜΟΠΟΙΗΣΗ ΕΚΣΚΑΦΕΩΝ ΓΙΑ ΤΗΝ ΚΑΤΑΣΒΕΣΗ,ΑΝΑΜΟΧΛΕΥΣΗ ΥΛΙΚΩΝ,ΔΙΑΝΟΙΞΗ ΔΡΟΜΩΝ ΚΑΙ ΑΝΤΙΠΥΡΙΚΩΝ ΖΩΝΩΝ ΤΗΣ ΔΑΣΙΚΗΣ ΠΥΡΚΑΓΙΑΣ ΠΟΥ ΕΚΔΗΛΩΘΗΚΕ ΣΤΙΣ 16-09-2026 ΣΤΗΝ ΠΕΡΙΟΧΗ ΞΥΓΚΙΑ ΖΑΚΥΝΘΟΥ." [level=2] [ref=e944]
+          - paragraph [ref=e946]:
+            - link "ΔΗΜΟΣ · ΖΑΚΥΝΘΟΥ" [ref=e947]:
+              - /url: /municipalities?municipality=9116
+          - generic [ref=e948]:
+            - paragraph [ref=e949]: ΨΤ77ΩΡ1-ΩΔ6
+            - paragraph [ref=e950]: ΕΓΚΡΙΣΗ ΔΑΠΑΝΗΣ
+            - paragraph [ref=e951]: 403 €
+          - paragraph [ref=e952]:
+            - link "Άνοιγμα απόφασης" [ref=e953]:
+              - /url: https://diavgeia.gov.gr/doc/ΨΤ77ΩΡ1-ΩΔ6
+        - button "Διαύγεια 03 Δεκ 2026 Χρηματικό Ενταλμα Πληρωμής Β-375 για :ΜΙΣΘΟΔΟΣΙΑ ΥΠΑΛ. ΠΥΡΟΠΡΟΣΤΑΣΙΑΣ Ο.Χ. 11/2026 ΔΗΜΟΣ · ΦΙΛΙΑΤΩΝ 9ΣΖΖΩΗΦ-Ε4Τ ΟΡΙΣΤΙΚΟΠΟΙΗΣΗ ΠΛΗΡΩΜΗΣ 8.369 € Άνοιγμα απόφασης" [ref=e954] [cursor=pointer]:
+          - generic [ref=e955]:
+            - generic [ref=e956]: Διαύγεια
+            - generic [ref=e957]: 03 Δεκ 2026
+          - heading "Χρηματικό Ενταλμα Πληρωμής Β-375 για :ΜΙΣΘΟΔΟΣΙΑ ΥΠΑΛ. ΠΥΡΟΠΡΟΣΤΑΣΙΑΣ Ο.Χ. 11/2026" [level=2] [ref=e958]
+          - paragraph [ref=e960]:
+            - link "ΔΗΜΟΣ · ΦΙΛΙΑΤΩΝ" [ref=e961]:
+              - /url: /municipalities?municipality=9079
+          - generic [ref=e962]:
+            - paragraph [ref=e963]: 9ΣΖΖΩΗΦ-Ε4Τ
+            - paragraph [ref=e964]: ΟΡΙΣΤΙΚΟΠΟΙΗΣΗ ΠΛΗΡΩΜΗΣ
+            - paragraph [ref=e965]: 8.369 €
+          - paragraph [ref=e966]:
+            - link "Άνοιγμα απόφασης" [ref=e967]:
+              - /url: https://diavgeia.gov.gr/doc/9ΣΖΖΩΗΦ-Ε4Τ
+        - button "Διαύγεια 03 Δεκ 2026 ΧΕ1623 Μίσθωση μηχανημάτων για την πολιτική προστασία ΔΕ Καρπάθου» με χρηματοδότηση ΚΑΠ Πυροπροστασίας έτους 2026 ΔΗΜΟΣ · ΚΑΡΠΑΘΟΥ Ψ60ΚΩΕ0-Μ6Ν ΟΡΙΣΤΙΚΟΠΟΙΗΣΗ ΠΛΗΡΩΜΗΣ 34.988 € Άνοιγμα απόφασης" [ref=e968] [cursor=pointer]:
+          - generic [ref=e969]:
+            - generic [ref=e970]: Διαύγεια
+            - generic [ref=e971]: 03 Δεκ 2026
+          - heading "ΧΕ1623 Μίσθωση μηχανημάτων για την πολιτική προστασία ΔΕ Καρπάθου» με χρηματοδότηση ΚΑΠ Πυροπροστασίας έτους 2026" [level=2] [ref=e972]
+          - paragraph [ref=e974]:
+            - link "ΔΗΜΟΣ · ΚΑΡΠΑΘΟΥ" [ref=e975]:
+              - /url: /municipalities?municipality=9280
+          - generic [ref=e976]:
+            - paragraph [ref=e977]: Ψ60ΚΩΕ0-Μ6Ν
+            - paragraph [ref=e978]: ΟΡΙΣΤΙΚΟΠΟΙΗΣΗ ΠΛΗΡΩΜΗΣ
+            - paragraph [ref=e979]: 34.988 €
+          - paragraph [ref=e980]:
+            - link "Άνοιγμα απόφασης" [ref=e981]:
+              - /url: https://diavgeia.gov.gr/doc/Ψ60ΚΩΕ0-Μ6Ν
+        - button "Διαύγεια 03 Δεκ 2026 ΠΡΑΞΗ ΑΝΑΘΕΣΗΣ ΕΤΗΣΙΑΣ ΣΥΝΤΗΡΗΣΗΣ ΣΥΣΤΗΜΑΤΩΝ ΕΝΕΡΓΗΤΙΚΗΣ ΠΥΡΟΠΡΟΣΤΑΣΙΑΣ ΠΥΡΑΝΙΧΝΕΥΣΗΣ ΓΙΑ ΤΙΣ ΑΝΑΓΚΕΣ ΤΟΥ ΔΙΚ. ΜΕΓΑΡΟΥ ΒΟΛΟΥ ΑΛΛΟΣ ΦΟΡΕΑΣ · ΠΡΩΤΟΔΙΚΕΙΟ ΒΟΛΟΥ ΨΖ604Χ1-ΑΥΖ ΑΝΑΘΕΣΗ ΕΡΓΩΝ / ΠΡΟΜΗΘΕΙΩΝ / ΥΠΗΡΕΣΙΩΝ / ΜΕΛΕΤΩΝ 2.282 € Άνοιγμα απόφασης" [ref=e982] [cursor=pointer]:
+          - generic [ref=e983]:
+            - generic [ref=e984]: Διαύγεια
+            - generic [ref=e985]: 03 Δεκ 2026
+          - heading "ΠΡΑΞΗ ΑΝΑΘΕΣΗΣ ΕΤΗΣΙΑΣ ΣΥΝΤΗΡΗΣΗΣ ΣΥΣΤΗΜΑΤΩΝ ΕΝΕΡΓΗΤΙΚΗΣ ΠΥΡΟΠΡΟΣΤΑΣΙΑΣ ΠΥΡΑΝΙΧΝΕΥΣΗΣ ΓΙΑ ΤΙΣ ΑΝΑΓΚΕΣ ΤΟΥ ΔΙΚ. ΜΕΓΑΡΟΥ ΒΟΛΟΥ" [level=2] [ref=e986]
+          - paragraph [ref=e988]: ΑΛΛΟΣ ΦΟΡΕΑΣ · ΠΡΩΤΟΔΙΚΕΙΟ ΒΟΛΟΥ
+          - generic [ref=e989]:
+            - paragraph [ref=e990]: ΨΖ604Χ1-ΑΥΖ
+            - paragraph [ref=e991]: ΑΝΑΘΕΣΗ ΕΡΓΩΝ / ΠΡΟΜΗΘΕΙΩΝ / ΥΠΗΡΕΣΙΩΝ / ΜΕΛΕΤΩΝ
+            - paragraph [ref=e992]: 2.282 €
+          - paragraph [ref=e993]:
+            - link "Άνοιγμα απόφασης" [ref=e994]:
+              - /url: https://diavgeia.gov.gr/doc/ΨΖ604Χ1-ΑΥΖ
+    - region "Φόρτωση χρηματοδότησης" [ref=e131]:
+      - status [ref=e132]:
+        - generic [ref=e137]:
+          - strong [ref=e138]: Φόρτωση δεδομένων
+          - paragraph [ref=e139]: Φόρτωση χρηματοδότησης
+    - region "Φόρτωση featured records" [ref=e140]:
+      - status [ref=e141]:
+        - generic [ref=e146]:
+          - strong [ref=e147]: Φόρτωση δεδομένων
+          - paragraph [ref=e148]: Φόρτωση featured records
+    - region "Φόρτωση οργανισμών" [ref=e149]:
+      - status [ref=e150]:
+        - generic [ref=e155]:
+          - strong [ref=e156]: Φόρτωση δεδομένων
+          - paragraph [ref=e157]: Φόρτωση οργανισμών
+    - region "Φόρτωση περιφέρειας" [ref=e158]:
+      - status [ref=e159]:
+        - generic [ref=e164]:
+          - strong [ref=e165]: Φόρτωση δεδομένων
+          - paragraph [ref=e166]: Φόρτωση περιφέρειας
+    - generic [ref=e167]:
+      - generic [ref=e168]:
+        - generic [ref=e169]: Σχετικά με το FireWatch
+        - heading "Παρατηρητήριο για τις δασικές πυρκαγιές" [level=2] [ref=e170]
+        - paragraph [ref=e171]: Ανεξάρτητη πλατφόρμα που στοχεύει αφενός στην καταγραφή των δημοσίων συμβάσεων που σχετίζονται με την πρόληψη και αντιμετώπιση δασικών πυρκαγιών και αφετέρου στην παρακολούθηση των πυρκαγιών στην Ελλάδα.
+        - paragraph [ref=e172]: Η ενημέρωση των δεδομένων γίνεται αυτοματοποιημένα, επομένως ενδέχεται να υπάρχουν λάθη ή παραλείψεις. Εάν εντοπίσετε κάποιο πρόβλημα με τα δεδομένα, στείλτε ένα μέιλ στο troboukis[at]gmail[dot]com
+        - generic [ref=e173]:
+          - generic [ref=e174]:
+            - heading "Ευχαριστίες" [level=3] [ref=e175]
+            - link "MapTiler" [ref=e176] [cursor=pointer]:
+              - /url: https://www.maptiler.com/
+              - img "MapTiler logo" [ref=e177]
+          - paragraph [ref=e178]:
+            - text: Η
+            - link "MapTiler" [ref=e179] [cursor=pointer]:
+              - /url: https://www.maptiler.com/
+            - text: υποστηρίζει ευγενικά το FireWatch, επιτρέποντάς μας να χρησιμοποιούμε στους χάρτες την υπηρεσία hillshade χωρίς κόστος. Η υποστήριξη αυτή είναι ιδιαίτερα πολύτιμη για πρωτοβουλίες που προωθούν τη διαφάνεια, τη λογοδοσία και τη δημοσιογραφία προς όφελος του δημοσίου συμφέροντος.
+      - generic [ref=e180]:
+        - figure "Εικόνα από Nano Banana 2" [ref=e181]:
+          - img "FireWatch cover" [ref=e182]
+        - generic [ref=e184]:
+          - generic [ref=e185]:
+            - generic [ref=e186]: ΠΟΙΟΣ
+            - strong [ref=e187]:
+              - link "Θανάσης Τρομπούκης" [ref=e188] [cursor=pointer]:
+                - /url: https://troboukis.gr
+            - generic [ref=e189]: Δημοσιογράφος
+          - generic [ref=e190]:
+            - generic [ref=e191]: ΠΩΣ
+            - strong [ref=e192]: Διαβάστε το σκεπτικό συλλογής και επεξεργασίας των δεδομένων καθώς και τον κώδικα ανάπτυξής της εφαρμογής
+            - link "Μεθοδολογία" [ref=e194] [cursor=pointer]:
+              - /url: https://github.com/troboukis/2026_fire_protection/blob/main/Methodology.md
+            - link "Github repository" [ref=e196] [cursor=pointer]:
+              - /url: https://github.com/troboukis/2026_fire_protection
+            - link "Ανοιχτά δεδομένα (CSV)" [ref=e198] [cursor=pointer]:
+              - /url: https://github.com/troboukis/2026_fire_protection/tree/main/data/open_data
+          - generic [ref=e199]:
+            - generic [ref=e200]: ΓΙΑΤΙ
+            - strong [ref=e201]: Διότι η λογοδοσία είναι θεμέλιο της δημοκρατίας
+          - strong [ref=e203]: Η παρούσα εφαρμογή είναι προϊόν συνεργασίας ανθρώπινης και τεχνητής νοημοσύνης
+          - generic [ref=e204]:
+            - generic [ref=e205]: ΔΗΜΟΣΙΕΥΜΑΤΑ
+            - strong [ref=e206]: Το FireWatch στα μέσα ενημέρωσης
+            - link "Άρθρα, συνεντεύξεις και εμφανίσεις →" [ref=e208] [cursor=pointer]:
+              - /url: /media
+  - contentinfo [ref=e209]:
+    - text: © 2026 FireWatch ·
+    - link "Thanasis Troboukis" [ref=e210] [cursor=pointer]:
+      - /url: https://troboukis.gr/
+    - text: ·
+    - link "Όροι χρήσης" [ref=e211] [cursor=pointer]:
+      - /url: /terms
+    - text: ·
+    - link "Απόρρητο & cookies" [ref=e212] [cursor=pointer]:
+      - /url: /privacy
+    - text: ·
+    - button "Ρυθμίσεις cookies" [ref=e213] [cursor=pointer]

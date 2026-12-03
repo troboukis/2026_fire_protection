@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter, defaultdict
+from copy import deepcopy
 from datetime import date, datetime
 from decimal import Decimal
 import hashlib
@@ -269,12 +270,144 @@ def analyse(data, year, minimum, maximum, reviews, previous, annotations=(), ide
             'all_in_amount_band': eligible}
 
 
+def apply_case_reviews(data, review):
+    """Apply explicit case decisions after screening, preserving original IDs."""
+    if not review:
+        return data
+    if review['year'] != data['criteria']['year'] or data.get('case_reviews_applied'):
+        raise ValueError('Ο έλεγχος περιπτώσεων δεν αντιστοιχεί στο έτος ή έχει ήδη εφαρμοστεί')
+    data = deepcopy(data)
+    data['automatic_screen_counts'] = dict(data['counts'])
+    data['automatic_groups'] = deepcopy(data['groups'])
+    catalogue = {(r['authority_identity'], r['contractor_vat']): r for r in review['catalogue']}
+    by_id = {}
+    for group in data['groups']:
+        original = catalogue.get((group['authority_identity'], group['contractor_vat']))
+        if original is None:
+            raise ValueError('Νέα περίπτωση χωρίς σταθερό αριθμό· απαιτείται επέκταση καταλόγου')
+        if set(original['references']) != {r['reference_number'] for r in group['rows']}:
+            raise ValueError('Άλλαξαν οι συμβάσεις της αξιολογημένης περίπτωσης')
+        group['group_id'] = original['group_id']
+        group['review_status'] = 'unreviewed'
+        by_id[group['group_id']] = group
+    exclusions, applied, corrections = [], [], []
+    for decision in review['decisions']:
+        group = by_id.get(decision['group_id'])
+        if group is None:
+            continue
+        current = {r['reference_number'] for r in group['rows']}
+        if current != set(decision['expected_references']):
+            raise ValueError('Η απόφαση περίπτωσης αφορά διαφορετικά ΑΔΑΜ από τα τρέχοντα')
+        retained = set(decision.get('retained_references', []))
+        if decision['action'] not in ('retain', 'exclude', 'pending') or not retained <= current:
+            raise ValueError('Μη έγκυρη απόφαση περίπτωσης')
+        if decision['action'] in ('retain', 'pending') and len(retained) < 2:
+            raise ValueError('Η διατηρούμενη περίπτωση πρέπει να περιέχει τουλάχιστον δύο συμβάσεις')
+        if group.get('user_retained') and not set(group['user_retained']) <= retained:
+            raise ValueError('Η απόφαση αναιρεί συμβάσεις που κράτησε ρητά ο χρήστης')
+        for document in decision.get('documents', []):
+            if hashlib.sha256((ROOT / document['path']).read_bytes()).hexdigest() != document['sha256']:
+                raise ValueError('Άλλαξε συμφωνητικό στο οποίο βασίστηκε η αξιολόγηση')
+        for correction in decision.get('field_corrections', []):
+            if correction['field'] != 'amount_without_vat' or correction['reference'] not in current:
+                raise ValueError('Μη επιτρεπτή διόρθωση από συμφωνητικό')
+            evidence = next((d for d in decision.get('documents', []) if d['reference'] == correction['reference']), None)
+            if evidence is None or correction['source_page'] not in evidence['pages']:
+                raise ValueError('Η διόρθωση αξίας δεν συνδέεται με ελεγμένη σελίδα συμφωνητικού')
+            row = next(r for r in group['rows'] if r['reference_number'] == correction['reference'])
+            if Decimal(str(row['amount_without_vat'])) != Decimal(correction['before']):
+                raise ValueError('Άλλαξε η αξία που καλύπτει η διόρθωση από συμφωνητικό')
+            corrected = Decimal(correction['after'])
+            if not Decimal(str(data['criteria']['minimum_without_vat'])) <= corrected <= Decimal(str(data['criteria']['maximum_without_vat'])):
+                raise ValueError('Η επιβεβαιωμένη αξία είναι εκτός των ορίων της έρευνας')
+            row['database_amount_without_vat'] = row['amount_without_vat']
+            row['amount_without_vat'] = corrected
+            corrections.append(correction)
+        for row in group['rows']:
+            if row['reference_number'] not in retained:
+                exclusions.append({'group_id': group['group_id'], 'reference': row['reference_number'],
+                                   'reviewer': decision['reviewer'],
+                                   'reason': decision.get('excluded_reasons', {}).get(row['reference_number'], decision['reason']), 'row': row})
+        applied.append(decision)
+        if decision['action'] == 'exclude':
+            del by_id[group['group_id']]
+            continue
+        if decision['reviewer'] == 'user':
+            group['user_retained'] = sorted(retained)
+        group['rows'] = [r for r in group['rows'] if r['reference_number'] in retained]
+        group['count'] = len(group['rows'])
+        group['total_without_vat'] = sum((Decimal(str(r['amount_without_vat'])) for r in group['rows']), Decimal(0))
+        group['first_signed'] = group['rows'][0]['contract_signed_date']
+        group['last_signed'] = group['rows'][-1]['contract_signed_date']
+        group['pairs'] = [p for p in group['pairs'] if p['first'] in retained and p['second'] in retained]
+        group['min_gap_days'] = min(p['gap_days'] for p in group['pairs'])
+        group['same_day_pairs'] = sum(p['gap_days'] == 0 for p in group['pairs'])
+        group['same_day_common_cpv_pairs'] = sum(p['gap_days'] == 0 and bool(p['common_cpvs']) for p in group['pairs'])
+        group['review_status'] = 'pending' if decision['action'] == 'pending' else decision['reviewer'] + '_retained'
+        group['note'] = decision.get('note', decision['reason'])
+        group['case_review'] = decision
+        if decision.get('subcases'):
+            all_refs = [ref for subcase in decision['subcases'] for ref in subcase['references']]
+            if set(all_refs) != retained or len(all_refs) != len(retained):
+                raise ValueError('Τα επιμέρους αντικείμενα δεν διαχωρίζουν σωστά τις συμβάσεις')
+            group['subcases'] = [{**s, 'total_without_vat': sum((Decimal(str(r['amount_without_vat']))
+                                  for r in group['rows'] if r['reference_number'] in s['references']), Decimal(0))}
+                                 for s in decision['subcases']]
+    data['groups'] = sorted((g for g in by_id.values() if g['review_status'] != 'pending'), key=lambda g: g['group_id'])
+    data['pending_groups'] = sorted((g for g in by_id.values() if g['review_status'] == 'pending'), key=lambda g: g['group_id'])
+    data['case_review_exclusions'] = exclusions
+    data['case_reviews_applied'] = applied
+    data['document_value_corrections'] = corrections
+    document_reviews = [d for d in applied if d.get('document_reviewer', d['reviewer']) == 'assistant']
+    examined = {document['reference'] for decision in document_reviews
+                for document in decision.get('documents', [])}
+    data['counts'].update(qualifying_groups=len(data['groups']),
+                          grouped_contracts=sum(g['count'] for g in data['groups']),
+                          same_day_groups=sum(g['same_day_pairs'] > 0 for g in data['groups']),
+                          reviewed_groups=sum(g['review_status'] != 'unreviewed' for g in data['groups']),
+                          unreviewed_groups=sum(g['review_status'] == 'unreviewed' for g in data['groups']),
+                          pending_groups=len(data['pending_groups']),
+                          pending_contracts=sum(g['count'] for g in data['pending_groups']),
+                          object_reviewed_contracts=len(examined),
+                          object_reviewed_cases=len({d['group_id'] for d in document_reviews}))
+    return data
+
+
 def euros(value):
     return f'{Decimal(value):,.2f}'.replace(',', '\0').replace('.', ',').replace('\0', '.') + ' €'
 
 
 def cell(value):
     return str(value or '—').replace('|', '\\|').replace('\n', ' ')
+
+
+def grouped_exclusions(data, reviewer):
+    """Restore case context for exclusions, keeping each reviewer's choices separate."""
+    originals = {row['reference_number']: group for group in data.get('automatic_groups', [])
+                 for row in group['rows']}
+    remaining = {g['group_id']: g for g in [*data['groups'], *data.get('pending_groups', [])]}
+    documents = {(decision['group_id'], document['reference']): document
+                 for decision in data.get('case_reviews_applied', []) if decision['reviewer'] == reviewer
+                 for document in decision.get('documents', [])}
+    cases = {}
+    for exclusion in data.get('case_review_exclusions', []):
+        if exclusion['reviewer'] != reviewer:
+            continue
+        gid, reference = exclusion['group_id'], exclusion['reference']
+        original = originals.get(reference)
+        if original is None:
+            raise ValueError('Λείπουν τα στοιχεία φορέα–αναδόχου αποκλεισμένης σύμβασης')
+        case = cases.setdefault(gid, {
+            'group_id': gid, 'authority_display': original['authority_display'],
+            'contractor_display': original['contractor_display'], 'contractor_vat': original['contractor_vat'],
+            'original_count': len(original['rows']), 'exclusions': [], 'remaining': remaining.get(gid),
+        })
+        case['exclusions'].append({**exclusion, 'document': documents.get((gid, reference))})
+    for case in cases.values():
+        case['exclusions'].sort(key=lambda e: (str(e['row']['contract_signed_date'] or ''), e['reference']))
+        case['reasons'] = list(dict.fromkeys(e['reason'] for e in case['exclusions']))
+        case['whole_case'] = len(case['exclusions']) == case['original_count']
+    return [cases[gid] for gid in sorted(cases)]
 
 
 def markdown(data, command):
@@ -297,6 +430,43 @@ def markdown(data, command):
                  '|---|---|---:|---|---|---|---|---|']
         for r in g['rows']:
             text.append(f'| [{r["reference_number"]}]({r["source_url"]}) | {r["contract_signed_date"]} | {euros(r["amount_without_vat"])} | {cell(r.get("short_descriptions") or r["title"])} | {cell(", ".join(r["cpv_codes"]))} | {cell(r["auction_ref_no"])} | {cell(r["contract_number"])} | {cell(r["units_operator"])} |')
+        for subcase in g.get('subcases', []):
+            text += ['', f'- {subcase["label"]}: {", ".join(subcase["references"])} · {euros(subcase["total_without_vat"])} χωρίς ΦΠΑ.']
+        documents = g.get('case_review', {}).get('documents', [])
+        retained = {r['reference_number'] for r in g['rows']}
+        if documents:
+            text += ['', 'Τεκμηρίωση αντικειμένου: ' + '; '.join(d['reference'] + ', σελ. ' + ', '.join(map(str, d['pages'])) for d in documents if d['reference'] in retained) + '.']
+    if data.get('pending_groups'):
+        text += ['', '## Προς τεχνική διασταύρωση — εκτός κύριας λίστας', '']
+        for g in data['pending_groups']:
+            text += [f'### Αρχική περίπτωση {g["group_id"]}: {g["authority_display"]} / {g["contractor_display"]}', '', g['note'], '']
+            for r in g['rows']:
+                text.append(f'- [{r["reference_number"]}]({r["source_url"]}): {euros(r["amount_without_vat"])} χωρίς ΦΠΑ.')
+    if data.get('document_value_corrections'):
+        text += ['', '## Διαφορές ποσού από συμφωνητικό', '']
+        for r in data['document_value_corrections']:
+            text.append(f'- {r["reference"]}, σελ. {r["source_page"]}: {r["reason"]} Η αρχική τιμή διατηρείται στο database_amount_without_vat και η διόρθωση εφαρμόζεται μόνο στην έρευνα.')
+    for reviewer, heading in [('assistant', 'Αποκλεισμοί που αποφάσισα εγώ'), ('user', 'Αποκλεισμοί που ζήτησες εσύ')]:
+        cases = grouped_exclusions(data, reviewer)
+        if not cases:
+            continue
+        text += ['', f'## {heading}', '',
+                 f'{sum(len(c["exclusions"]) for c in cases)} συμβάσεις από {len(cases)} αρχικές περιπτώσεις.', '']
+        for case in cases:
+            scope = 'Ολόκληρη η περίπτωση' if case['whole_case'] else 'Μέρος της περίπτωσης'
+            text += [f'### {case["group_id"]}. {case["authority_display"]} → {case["contractor_display"]}', '',
+                     f'{scope} · ΑΦΜ αναδόχου: {case["contractor_vat"]}.', '']
+            if len(case['reasons']) == 1:
+                text += [case['reasons'][0], '']
+            if case['remaining']:
+                text += ['Παρέμειναν στην έρευνα: ' + ', '.join(r['reference_number'] for r in case['remaining']['rows']) + '.', '']
+            text += ['| ΑΔΑΜ / συμφωνητικό | Υπογραφή | Αξία χωρίς ΦΠΑ | Πρωτότυπος τίτλος | Περιγραφή πηγής | Υπηρεσιακή μονάδα | Λόγος αποκλεισμού | Σελίδες τεκμηρίωσης |',
+                     '|---|---|---:|---|---|---|---|---|']
+            for exclusion in case['exclusions']:
+                row = exclusion['row']
+                pages = ', '.join(map(str, (exclusion['document'] or {}).get('pages', []))) or '—'
+                reason = cell(exclusion['reason']) if len(case['reasons']) > 1 else 'Βλ. αιτιολογία περίπτωσης.'
+                text.append(f'| [{exclusion["reference"]}]({row["source_url"]}) | {row["contract_signed_date"]} | {euros(row["amount_without_vat"])} | {cell(row["title"])} | {cell(row.get("short_descriptions"))} | {cell(row["units_operator"])} | {reason} | {pages} |')
     text += ['', '## Διασταύρωση ΑΦΜ στα συμφωνητικά', '', '| ΑΔΑΜ | ΑΦΜ στη βάση | ΑΦΜ στο συμφωνητικό |', '|---|---|---|']
     for r in data['identity_review_decisions']:
         text.append(f'| {r["reference"]} | {cell(r["expected"]["beneficiary_vat_number"])} | {r["contractor_vat"]} |')
@@ -333,21 +503,66 @@ def html_report(data):
         url = 'https://cerpp.eprocurement.gov.gr/khmdhs-opendata/contract/attachment/' + reference
         return f'<a href="{url}">{esc(reference)}</a>'
 
-    summary, details = [], []
-    for group in data['groups']:
+    def exclusions_report(reviewer, heading):
+        cases = grouped_exclusions(data, reviewer)
+        if not cases:
+            return ''
+        navigation, blocks = [], []
+        for case in cases:
+            gid = case['group_id']
+            anchor = f'excluded-{reviewer}-{gid}'
+            search_text = ' '.join([case['authority_display'], case['contractor_display'], case['contractor_vat'],
+                                    *case['reasons'], *[str(e['row'].get(field) or '') for e in case['exclusions']
+                                    for field in ('reference_number', 'title', 'short_descriptions', 'units_operator')]])
+            attrs = f'data-exclusion-case="{gid}" data-reviewer="{reviewer}" data-search="{esc(search_text)}"'
+            scope = 'Ολόκληρη η περίπτωση' if case['whole_case'] else 'Μέρος της περίπτωσης'
+            navigation.append(f'<tr {attrs}><td><a href="#{anchor}">{gid}</a></td><td>{esc(case["authority_display"])}</td><td>{esc(case["contractor_display"])}</td><td>{len(case["exclusions"])}</td><td>{scope}</td></tr>')
+            common_reason = len(case['reasons']) == 1
+            reason = f'<p><strong>Λόγος αποκλεισμού:</strong> {esc(case["reasons"][0])}</p>' if common_reason else ''
+            remaining = ''
+            if case['remaining']:
+                kept = case['remaining']
+                status = 'προς τεχνική διασταύρωση' if kept.get('review_status') == 'pending' else 'ως ενδείξεις κατάτμησης'
+                remaining = f'<p><strong>Παρέμειναν {status}:</strong> {", ".join(source(r["reference_number"]) for r in kept["rows"])}. <a href="#group-{gid}">Δες το σκεπτικό της διατήρησής τους.</a></p>'
+            rows = []
+            for exclusion in case['exclusions']:
+                row = exclusion['row']
+                pages = (exclusion['document'] or {}).get('pages', [])
+                evidence = f'<br><span class="small">Τεκμηρίωση: σελ. {", ".join(map(str, pages))}</span>' if pages else ''
+                row_reason = '' if common_reason else f'<td class="exclusion-reason">{esc(exclusion["reason"])}</td>'
+                rows.append(f'<tr data-excluded-reference="{esc(exclusion["reference"])}"><td>{source(exclusion["reference"])}{evidence}</td><td>{day(row["contract_signed_date"])}</td><td class="number">{euros(row["amount_without_vat"])}</td><td>{esc(row["title"])}</td><td>{esc(row.get("short_descriptions"))}</td><td>{esc(", ".join(row["cpv_codes"]))}</td><td>{esc(row["contract_number"])}</td><td>{esc(row["units_operator"])}</td>{row_reason}</tr>')
+            reason_header = '' if common_reason else '<th>Λόγος αποκλεισμού</th>'
+            blocks.append(f'<section class="group" id="{anchor}" {attrs}><p class="status">{scope} · Αποκλεισμένες συμβάσεις: {len(case["exclusions"])} από {case["original_count"]}</p><h2>{gid}. {esc(case["authority_display"])} → {esc(case["contractor_display"])}</h2><p>ΑΦΜ αναδόχου: <strong>{esc(case["contractor_vat"])}</strong></p>{reason}{remaining}<div class="scroll"><table><thead><tr><th>Σύμβαση / πηγή ΚΗΜΔΗΣ</th><th>Υπογραφή (ΚΗΜΔΗΣ)</th><th>Αξία χωρίς ΦΠΑ</th><th>Πρωτότυπος τίτλος</th><th>Πρωτότυπη περιγραφή</th><th>CPV</th><th>Αρ. σύμβασης</th><th>Υπηρεσιακή μονάδα</th>{reason_header}</tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>')
+        count = sum(len(c['exclusions']) for c in cases)
+        explanation = 'Παρακάτω φαίνονται μόνο οι δικές μου αποφάσεις, ανά φορέα και ανάδοχο. Σε κάθε αρχική περίπτωση αναγράφονται οι συγκεκριμένες συμβάσεις που απέκλεισα και η αιτιολογία.' if reviewer == 'assistant' else 'Εδώ καταγράφονται χωριστά οι αποκλεισμοί που ζήτησες εσύ.'
+        intro = f'<section class="group" id="{reviewer}-exclusions"><h2>{heading}</h2><p>{explanation}</p><p><strong>{count} συμβάσεις από {len(cases)} αρχικές περιπτώσεις.</strong> Διακρίνεται αν αποκλείστηκε ολόκληρη η περίπτωση ή συγκεκριμένες συμβάσεις της.</p><div class="scroll"><table><thead><tr><th>Αρχική περίπτωση</th><th>Φορέας</th><th>Ανάδοχος</th><th>Αποκλεισμένες συμβάσεις</th><th>Αποκλεισμός</th></tr></thead><tbody>{"".join(navigation)}</tbody></table></div></section>'
+        return intro + '\n' + '\n'.join(blocks)
+
+    summary, details, pending_details = [], [], []
+    for group in [*data['groups'], *data.get('pending_groups', [])]:
         gid = group['group_id']
         search_text = ' '.join([group['authority_display'], group['contractor_display'], group['contractor_vat'],
                                *[str(row.get(field) or '') for row in group['rows']
                                  for field in ('reference_number', 'title', 'short_descriptions', 'units_operator')]])
         attrs = f'data-group="{gid}" data-search="{esc(search_text)}"'
-        summary.append(f'<tr {attrs}><td><a href="#group-{gid}">{gid}</a></td><td>{esc(group["authority_display"])}</td><td>{esc(group["contractor_display"])}</td><td>{group["count"]}</td><td class="number">{euros(group["total_without_vat"])}</td><td>{group["min_gap_days"]}</td></tr>')
+        if group.get('review_status') != 'pending':
+            summary.append(f'<tr {attrs}><td><a href="#group-{gid}">{gid}</a></td><td>{esc(group["authority_display"])}</td><td>{esc(group["contractor_display"])}</td><td>{group["count"]}</td><td class="number">{euros(group["total_without_vat"])}</td><td>{group["min_gap_days"]}</td></tr>')
         rows = []
         for row in group['rows']:
             rows.append(f'<tr><td>{source(row["reference_number"])}</td><td>{day(row["contract_signed_date"])}</td><td class="number">{euros(row["amount_without_vat"])}</td><td>{esc(row["title"])}</td><td>{esc(row.get("short_descriptions"))}</td><td>{esc(", ".join(row["cpv_codes"]))}</td><td>{esc(row["contract_number"])}</td><td>{esc(row["units_operator"])}</td></tr>')
-        details.append(f'<section class="group" id="group-{gid}" {attrs}><p class="status">{group["count"]} συμβάσεις · ελάχιστη απόσταση {group["min_gap_days"]} ημέρες</p><h2>{gid}. {esc(group["authority_display"])} → {esc(group["contractor_display"])}</h2><p>ΑΦΜ αναδόχου: <strong>{esc(group["contractor_vat"])}</strong> · σύνολο χωρίς ΦΠΑ: <strong>{euros(group["total_without_vat"])}</strong></p><p>{esc(group.get("note"))}</p><div class="scroll"><table><thead><tr><th>Σύμβαση / πηγή ΚΗΜΔΗΣ</th><th>Υπογραφή</th><th>Αξία χωρίς ΦΠΑ</th><th>Πρωτότυπος τίτλος</th><th>Πρωτότυπη περιγραφή</th><th>CPV</th><th>Αρ. σύμβασης</th><th>Υπηρεσιακή μονάδα</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>')
+        subcases = ''.join(f'<p><strong>{esc(s["label"])}</strong>: {", ".join(source(r) for r in s["references"])} · {euros(s["total_without_vat"])} χωρίς ΦΠΑ.</p>' for s in group.get('subcases', []))
+        retained = {r['reference_number'] for r in group['rows']}
+        evidence = ' · '.join(f'{source(d["reference"])}: σελ. {", ".join(map(str,d["pages"]))}' for d in group.get('case_review', {}).get('documents', []) if d['reference'] in retained)
+        evidence = f'<p class="small">Τεκμηρίωση αντικειμένου: {evidence}</p>' if evidence else ''
+        if group.get('case_review', {}).get('presentation') == 'authority_contractor':
+            label = 'Συμβάσεις του Υπουργείου ανά ανάδοχο'
+        else:
+            label = 'Απαιτείται τεχνική διασταύρωση' if group.get('review_status') == 'pending' else ('Ένδειξη από έλεγχο συμφωνητικών' if group.get('review_status') == 'assistant_retained' else 'Αρχικό φίλτρο')
+        block = f'<section class="group" id="group-{gid}" {attrs}><p class="status">{label} · {group["count"]} συμβάσεις · ελάχιστη απόσταση {group["min_gap_days"]} ημέρες</p><h2>{gid}. {esc(group["authority_display"])} → {esc(group["contractor_display"])}</h2><p>ΑΦΜ αναδόχου: <strong>{esc(group["contractor_vat"])}</strong> · σύνολο των παρακάτω συμβάσεων χωρίς ΦΠΑ: <strong>{euros(group["total_without_vat"])}</strong></p><p>{esc(group.get("note"))}</p>{subcases}{evidence}<div class="scroll"><table><thead><tr><th>Σύμβαση / πηγή ΚΗΜΔΗΣ</th><th>Υπογραφή (ΚΗΜΔΗΣ)</th><th>Αξία χωρίς ΦΠΑ</th><th>Πρωτότυπος τίτλος</th><th>Πρωτότυπη περιγραφή</th><th>CPV</th><th>Αρ. σύμβασης</th><th>Υπηρεσιακή μονάδα</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>'
+        (pending_details if group.get('review_status') == 'pending' else details).append(block)
 
     # Original report styling, including its responsive and print behaviour.
-    css = '''*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#202625;background:#fff;margin:0;padding:36px 5%;line-height:1.55}h1{font-size:30px;max-width:950px;line-height:1.2}h2{font-size:21px;line-height:1.35}p{max-width:1100px}a{color:#145c85}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}th,td{padding:10px 12px;border-bottom:1px solid #dfe5e2;vertical-align:top}th{background:#edf3ef;color:#173b2d}td.number{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.scroll{overflow-x:auto;margin:18px 0}.group{border-top:2px solid #c9d7cd;margin-top:45px;padding-top:22px;scroll-margin-top:15px}.group table{min-width:1200px}.group td:nth-child(4),.group td:nth-child(5){min-width:250px;max-width:450px;overflow-wrap:anywhere}.status{font-size:13px;font-weight:bold;color:#356148;text-transform:uppercase;letter-spacing:.03em}input{width:min(700px,100%);padding:12px;border:1px solid #9cafa2;font-size:16px;margin-bottom:12px}.small{color:#58635d;font-size:14px}summary{cursor:pointer;font-size:19px;font-weight:bold;padding:10px 0}footer{margin-top:42px;border-top:1px solid #ddd;padding-top:15px}@media print{input,.search-label{display:none}body{padding:12px}.group{break-before:page}.scroll{overflow:visible}.group table{min-width:0;font-size:10px}.group td:nth-child(4),.group td:nth-child(5){min-width:0}a{color:#202625}}'''
+    css = '''*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#202625;background:#fff;margin:0;padding:36px 5%;line-height:1.55}h1{font-size:30px;max-width:950px;line-height:1.2}h2{font-size:21px;line-height:1.35}p{max-width:1100px}a{color:#145c85}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}th,td{padding:10px 12px;border-bottom:1px solid #dfe5e2;vertical-align:top}th{background:#edf3ef;color:#173b2d}td.number{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.scroll{overflow-x:auto;margin:18px 0}.group{border-top:2px solid #c9d7cd;margin-top:45px;padding-top:22px;scroll-margin-top:15px}.group table{min-width:1200px}.group td:nth-child(4),.group td:nth-child(5),.exclusion-reason{min-width:250px;max-width:450px;overflow-wrap:anywhere}.status{font-size:13px;font-weight:bold;color:#356148;text-transform:uppercase;letter-spacing:.03em}input{width:min(700px,100%);padding:12px;border:1px solid #9cafa2;font-size:16px;margin-bottom:12px}.small{color:#58635d;font-size:14px}summary{cursor:pointer;font-size:19px;font-weight:bold;padding:10px 0}footer{margin-top:42px;border-top:1px solid #ddd;padding-top:15px}@media print{input,.search-label{display:none}body{padding:12px}.group{break-before:page}.scroll{overflow:visible}.group table{min-width:0;font-size:10px}.group td:nth-child(4),.group td:nth-child(5),.exclusion-reason{min-width:0}a{color:#202625}}'''
     snapshot = datetime.fromisoformat(str(data['meta']['snapshot_at'])).astimezone(TZ).strftime('%d/%m/%Y %H:%M')
     document = [f'<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Πιθανές κατατμήσεις συμβάσεων — {criteria["year"]}</title><style>{css}</style></head><body>',
                 f'<h1>Πιθανές κατατμήσεις συμβάσεων<br>Ενημερωμένος έλεγχος {criteria["year"]}</h1>',
@@ -358,6 +573,26 @@ def html_report(data):
                 '<label class="search-label" for="search">Αναζήτηση στις περιπτώσεις</label><br><input id="search" type="search" placeholder="Φορέας, ανάδοχος, ΑΦΜ, ΑΔΑΜ ή αντικείμενο">',
                 '<div class="scroll"><table><thead><tr><th>Περίπτωση</th><th>Φορέας</th><th>Ανάδοχος</th><th>Συμβάσεις</th><th>Σύνολο χωρίς ΦΠΑ</th><th>Ελάχιστη απόσταση ημερών</th></tr></thead><tbody>' + ''.join(summary) + '</tbody></table></div>',
                 ''.join(details)]
+    if data.get('case_reviews_applied'):
+        if counts.get('object_reviewed_contracts'):
+            document.insert(5, f'<p class="small">Ελέγχθηκαν το αντικείμενο και τα σχετικά στοιχεία {counts["object_reviewed_contracts"]} συμφωνητικών στις {counts["object_reviewed_cases"]} περιπτώσεις που απέμειναν μετά τις δικές σου κρίσεις. Η κύρια λίστα περιλαμβάνει τις περιπτώσεις που διατηρούνται για έρευνα. Οι περιπτώσεις που χρειάζονται τεχνική διασταύρωση και οι λόγοι αποκλεισμού των υπολοίπων εμφανίζονται παρακάτω. Η αρχική αρίθμηση διατηρείται.</p>')
+        else:
+            document.insert(5, f'<p class="small">Η αρχική αρίθμηση διατηρείται. Αξιολογημένες από τις παραπάνω περιπτώσεις: {counts["reviewed_groups"]}. Υπόλοιπες προς αξιολόγηση: {counts["unreviewed_groups"]}.</p>')
+    exclusion_links = [f'<a href="#{reviewer}-exclusions">{label}</a>' for reviewer, label in
+                       [('assistant', 'Δες τους αποκλεισμούς που αποφάσισα εγώ'), ('user', 'Δες τους αποκλεισμούς που ζήτησες εσύ')]
+                       if any(e['reviewer'] == reviewer for e in data.get('case_review_exclusions', []))]
+    if exclusion_links:
+        document.insert(-2, '<p>' + ' · '.join(exclusion_links) + '</p>')
+    if pending_details:
+        document.append('<section class="group"><h2>Περιπτώσεις που χρειάζονται τεχνική διασταύρωση</h2><p>Οι παρακάτω περιπτώσεις δεν προσμετρώνται στην κύρια λίστα.</p></section>')
+        document.extend(pending_details)
+    if data.get('document_value_corrections'):
+        document.append('<section class="group"><h2>Διαφορά ποσού από το συμφωνητικό</h2><p>Η παρακάτω αξία χρησιμοποιείται μόνο στην έρευνα. Διατηρείται η αρχική τιμή της βάσης.</p><div class="scroll"><table><thead><tr><th>ΑΔΑΜ</th><th>Τιμή στη βάση</th><th>Χωρίς ΦΠΑ στο συμφωνητικό</th><th>Τεκμήριο</th></tr></thead><tbody>')
+        for correction in data['document_value_corrections']:
+            document.append(f'<tr><td>{source(correction["reference"])}</td><td>{euros(correction["before"])}</td><td>{euros(correction["after"])}</td><td>Σελ. {correction["source_page"]}: {esc(correction["reason"])}</td></tr>')
+        document.append('</tbody></table></div></section>')
+    document.append(exclusions_report('assistant', 'Αποκλεισμοί που αποφάσισα εγώ'))
+    document.append(exclusions_report('user', 'Αποκλεισμοί που ζήτησες εσύ'))
     document.append('<section class="group"><h2>Διασταύρωση ΑΦΜ στα συμφωνητικά</h2><div class="scroll"><table><thead><tr><th>ΑΔΑΜ</th><th>ΑΦΜ στη βάση</th><th>ΑΦΜ στο συμφωνητικό</th></tr></thead><tbody>')
     for identity in data['identity_review_decisions']:
         document.append(f'<tr><td>{source(identity["reference"])}</td><td>{esc(identity["expected"]["beneficiary_vat_number"])}</td><td>{esc(identity["contractor_vat"])}</td></tr>')
@@ -375,7 +610,7 @@ def html_report(data):
         document.append(f'<tr><td>{source(row["reference_number"])}</td><td>{esc(row["beneficiary_name"])}</td><td>{esc(row["beneficiary_vat_number"])}</td></tr>')
     document.append('</tbody></table></div></section>')
     document.append('<footer class="small">Η λίστα αφορά τις συλλεγμένες συμβάσεις που πληρούν το φίλτρο έρευνας. Δεν συνιστά διαπίστωση παράβασης. Τα ΑΔΑΜ ανοίγουν τα πρωτότυπα συμφωνητικά στο ΚΗΜΔΗΣ.</footer>')
-    document.append(r'''<script>const normalize=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("el").replaceAll("ς","σ");document.querySelector("#search").addEventListener("input",e=>{const q=normalize(e.target.value.trim());document.querySelectorAll("[data-group]").forEach(s=>s.hidden=!normalize(s.dataset.search).includes(q));});</script></body></html>''')
+    document.append(r'''<script>const normalize=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("el").replaceAll("ς","σ");document.querySelector("#search").addEventListener("input",e=>{const q=normalize(e.target.value.trim());document.querySelectorAll("[data-search]").forEach(s=>s.hidden=!normalize(s.dataset.search).includes(q));});</script></body></html>''')
     return '\n'.join(document) + '\n'
 
 
@@ -399,6 +634,7 @@ def main():
     identities = reviewed.get('identity_reviews', []) if isinstance(reviewed, dict) else []
     previous = json.loads(args.previous_file.read_text()) if args.previous_file.exists() else {}
     data = analyse(hydrated(raw), args.year, Decimal('20000'), Decimal('40000'), reviews, previous, annotations, identities)
+    data = apply_case_reviews(data, reviewed.get('case_reviews') if isinstance(reviewed, dict) else None)
     data['meta']['script_sha256'] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     write_json(output / 'results.json', data)
     command = ['.fireprotection/bin/python', 'scripts/research_contract_splitting.py', '--year', str(args.year),

@@ -108,6 +108,29 @@ describe('reviewed overview and municipality copy', () => {
     expect(html).toContain('KAP')
     expect(fundingSummary).toEqual(original)
   })
+
+  it('shows spending above the funding in both languages', () => {
+    const original = structuredClone(fundingSummary)
+    try {
+      fundingSummary.currentSpendAmount = 53_500_000
+      fundingSummary.currentTotal = 50_000_000
+      const el = render('el', createElement(Funding, { currentYear: 2026 }))
+      const en = render('en', createElement(Funding, { currentYear: 2026 }))
+      expect(el).toContain('53.5Μ €')
+      expect(en).toContain('53.5M €')
+      for (const html of [el, en]) {
+        expect(html).toContain('funding-hero__progress-marker')
+        expect(html).toContain(`width:${50 / 53.5 * 100}%`)
+      }
+
+      fundingSummary.currentSpendAmount = 40_000_000
+      const under = render('en', createElement(Funding, { currentYear: 2026 }))
+      expect(under).not.toContain('funding-hero__progress-marker')
+      expect(under).toContain('width:80%')
+    } finally {
+      Object.assign(fundingSummary, original)
+    }
+  })
 })
 
 describe('map display state while switching language', () => {

@@ -1,0 +1,442 @@
+- generic [ref=f1e3]:
+  - 'button "DEV: OFF" [ref=f1e4] [cursor=pointer]'
+  - banner [ref=f1e5]:
+    - generic [ref=f1e7]:
+      - link [ref=f1e8] [cursor=pointer]:
+        - /url: /en/
+        - heading [level=1] [ref=f1e9]:
+          - img "FireWatch — forest fire observatory" [ref=f1e10]
+      - generic [ref=f1e11]:
+        - text: Last updated / 02 Dec 2026, 16:43
+        - group "Language" [ref=f1e12]:
+          - link "Ελληνικά" [ref=f1e13] [cursor=pointer]:
+            - /url: /
+          - link "English" [ref=f1e14] [cursor=pointer]:
+            - /url: /en/
+    - navigation "Main navigation" [ref=f1e15]:
+      - link "Home" [ref=f1e16] [cursor=pointer]:
+        - /url: /en/
+      - link "Map" [ref=f1e17] [cursor=pointer]:
+        - /url: /en/maps
+      - link "Municipalities" [ref=f1e18] [cursor=pointer]:
+        - /url: /en/municipalities
+      - link "Environment ministry" [ref=f1e19] [cursor=pointer]:
+        - /url: /en/environment-ministry
+      - link "Contracts" [ref=f1e20] [cursor=pointer]:
+        - /url: /en/contracts
+      - link "Diavgeia" [ref=f1e21] [cursor=pointer]:
+        - /url: /en/diavgeia
+      - link "Analysis New" [ref=f1e22] [cursor=pointer]:
+        - /url: /en/analysis
+        - text: Analysis
+        - generic [ref=f1e23]: New
+      - button "About" [ref=f1e24] [cursor=pointer]
+  - main [ref=f1e25]:
+    - region "Suggested analyses" [ref=f1e26]:
+      - generic [ref=f1e27]:
+        - generic [ref=f1e28]: Analyses
+        - link "All analyses" [ref=f1e29] [cursor=pointer]:
+          - /url: /en/analysis
+          - generic [aria-hidden] [ref=f1e31]: →
+      - generic [ref=f1e32]:
+        - link "21 Nov 2026 FireWatch Annual Report 2026 Direct awards, the issue of contract splitting and delays in planning prevention works. Read the report" [ref=f1e33] [cursor=pointer]:
+          - /url: /en/analysis/yearly_report
+          - time [ref=f1e35]: 21 Nov 2026
+          - heading "FireWatch Annual Report 2026" [level=2] [ref=f1e36]
+          - paragraph [ref=f1e37]: Direct awards, the issue of contract splitting and delays in planning prevention works.
+          - generic [ref=f1e38]:
+            - generic [ref=f1e39]: Read the report
+            - generic [aria-hidden] [ref=f1e40]: ↗
+        - list [ref=f1e41]:
+          - listitem [ref=f1e42]:
+            - link "WWF, Flame, FireWatch PDF 2026 Fire Season Review" [ref=f1e43] [cursor=pointer]:
+              - /url: https://wwfeu.awsassets.panda.org/downloads/anaskopisi2026f2.pdf
+              - generic [ref=f1e44]:
+                - generic [ref=f1e45]: WWF, Flame, FireWatch
+                - generic [ref=f1e46]: PDF
+              - heading "2026 Fire Season Review" [level=3] [ref=f1e47]
+              - generic [aria-hidden] [ref=f1e48]: ↗
+          - listitem [ref=f1e49]:
+            - link "West Attica Explore the AntiNERO project contract network" [ref=f1e50] [cursor=pointer]:
+              - /url: /en/analysis/antinero-west-attica
+              - generic [ref=f1e51]: West Attica
+              - heading "Explore the AntiNERO project contract network" [level=3] [ref=f1e53]
+              - generic [aria-hidden] [ref=f1e54]: ↗
+          - listitem [ref=f1e55]:
+            - link "AntiNERO How did AntiNERO projects affect the major fire in West Attica in 2026?" [ref=f1e56] [cursor=pointer]:
+              - /url: /en/analysis/west-attica-fire-2026/
+              - generic [ref=f1e57]: AntiNERO
+              - heading "How did AntiNERO projects affect the major fire in West Attica in 2026?" [level=3] [ref=f1e59]
+              - generic [aria-hidden] [ref=f1e60]: ↗
+    - region "Loading burnt-area map" [ref=f1e61]:
+      - generic [ref=f1e62]:
+        - generic [ref=f1e63]: Map
+        - heading "Burnt areas in Greece from the start of the year to date." [level=2] [ref=f1e64]
+        - paragraph [ref=f1e65]:
+          - text: The map shows the burnt areas within the country as recorded by the European agency
+          - link "Copernicus EFFIS" [ref=f1e66] [cursor=pointer]:
+            - /url: https://forest-fire.emergency.copernicus.eu/
+          - text: .
+      - generic [ref=f1e67]:
+        - status [ref=f1e68]:
+          - generic [ref=f1e73]:
+            - strong [ref=f1e74]: Loading data
+            - paragraph [ref=f1e75]: Retrieving the latest records and preparing the map.
+        - generic [ref=f1e77]: Copernicus EFFIS burnt area
+    - generic [ref=f1e80]:
+      - generic [ref=f1e82]:
+        - generic [ref=f1e83]: Estimated public contract spending for wildfire prevention and response
+        - generic [ref=f1e85]:
+          - img "Cumulative expenditure by year" [ref=f1e86]
+          - generic [aria-hidden]:
+            - generic: €0
+            - generic: 159.0M €
+            - generic: 317.9M €
+          - generic [aria-hidden]:
+            - generic: 01 Jan
+            - generic: 01 May
+            - generic: 01 Aug
+            - generic: 31 Dec
+        - generic [ref=f1e90]:
+          - generic [ref=f1e91]: "2026"
+          - generic [ref=f1e93]: "2025"
+          - generic [ref=f1e95]: "2024"
+      - generic [ref=f1e98]:
+        - generic [ref=f1e99]: Expenditure from 01/01/2026 to 03/12/2026
+        - generic [ref=f1e100]: 146.8M €
+        - generic [ref=f1e101]:
+          - generic [ref=f1e102]:
+            - generic [ref=f1e103]: Comparison with 2025
+            - strong [ref=f1e104]:
+              - text: "-52.2%"
+              - generic [ref=f1e105]: (307.1M €)
+          - generic [ref=f1e106]:
+            - generic [ref=f1e107]: Comparison with 2024
+            - strong [ref=f1e108]:
+              - text: "-51.7%"
+              - generic [ref=f1e109]: (303.8M €)
+          - generic [ref=f1e110]:
+            - generic [ref=f1e111]: Most common award procedure
+            - strong [ref=f1e112]:
+              - text: 1779 contracts used Direct award | +7.3% compared with last year
+              - generic [ref=f1e113]: compared with 2025
+          - generic [ref=f1e114]:
+            - generic [ref=f1e115]: Most common work categories
+            - strong [ref=f1e116]:
+              - text: In 619* contracts, the description is «Weed-clearance services» |
+              - generic [ref=f1e117]: +16.8%
+              - text: compared with last year
+              - generic [ref=f1e118]: "* Some contracts have more than one description"
+    - region "Latest reports" [ref=f1e120]:
+      - generic [ref=f1e121]:
+        - generic [ref=f1e122]: latest
+        - strong [ref=f1e123]:
+          - text: The most recent contracts (
+          - link "KIMDIS" [ref=f1e124] [cursor=pointer]:
+            - /url: https://portal.eprocurement.gov.gr/webcenter/portal/TestPortal
+          - text: ) and decisions (
+          - link "Diavgeia" [ref=f1e125] [cursor=pointer]:
+            - /url: https://diavgeia.gov.gr/
+          - text: ) from municipalities, ministries and other authorities relating to wildfire prevention and response.
+        - link "View all contracts" [ref=f1e126] [cursor=pointer]:
+          - /url: /en/contracts
+        - link "View all decisions" [ref=f1e127] [cursor=pointer]:
+          - /url: /en/diavgeia
+      - generic [ref=f1e128]:
+        - button "Diavgeia 03 Dec 2026 Στατιστικό δελτίο πορείας εκτέλεσης του προϋπολογισμού Δήμου Αλεξανδρούπολης Ιανουαρίου-Νοεμβρίου 2026 Municipality · Alexandroupolis Ψ5ΑΜΩΨΟ-0ΑΓ Balance sheet – accounts Open decision" [ref=f1e129] [cursor=pointer]:
+          - generic [ref=f1e130]:
+            - generic [ref=f1e131]: Diavgeia
+            - generic [ref=f1e132]: 03 Dec 2026
+          - heading "Στατιστικό δελτίο πορείας εκτέλεσης του προϋπολογισμού Δήμου Αλεξανδρούπολης Ιανουαρίου-Νοεμβρίου 2026" [level=2] [ref=f1e133]
+          - paragraph [ref=f1e135]:
+            - link "Municipality · Alexandroupolis" [ref=f1e136]:
+              - /url: /en/municipalities?municipality=9006
+          - generic [ref=f1e137]:
+            - paragraph [ref=f1e138]: Ψ5ΑΜΩΨΟ-0ΑΓ
+            - paragraph [ref=f1e139]: Balance sheet – accounts
+          - paragraph [ref=f1e140]:
+            - link "Open decision" [ref=f1e141]:
+              - /url: https://diavgeia.gov.gr/doc/Ψ5ΑΜΩΨΟ-0ΑΓ
+        - button "Diavgeia 03 Dec 2026 Υπηρεσία πολιτικής προστασίας στο Δήμο Καλαβρύτων, στις Δημοτικές Ενότητες Αροανίας, Κλειτορίας και Παΐων Municipality · Kalavryta 9Ξ4ΓΩΕ9-ΞΜ8 Payment finalisation €1,602 Open decision" [ref=f1e142] [cursor=pointer]:
+          - generic [ref=f1e143]:
+            - generic [ref=f1e144]: Diavgeia
+            - generic [ref=f1e145]: 03 Dec 2026
+          - heading "Υπηρεσία πολιτικής προστασίας στο Δήμο Καλαβρύτων, στις Δημοτικές Ενότητες Αροανίας, Κλειτορίας και Παΐων" [level=2] [ref=f1e146]
+          - paragraph [ref=f1e148]:
+            - link "Municipality · Kalavryta" [ref=f1e149]:
+              - /url: /en/municipalities?municipality=9133
+          - generic [ref=f1e150]:
+            - paragraph [ref=f1e151]: 9Ξ4ΓΩΕ9-ΞΜ8
+            - paragraph [ref=f1e152]: Payment finalisation
+            - paragraph [ref=f1e153]: €1,602
+          - paragraph [ref=f1e154]:
+            - link "Open decision" [ref=f1e155]:
+              - /url: https://diavgeia.gov.gr/doc/9Ξ4ΓΩΕ9-ΞΜ8
+        - button "Diavgeia 03 Dec 2026 (ΠΥΡΟΠΡΟΣΤΑΣΙΑ) ΠΡΟΜΗΘΕΙΑ ΠΕΤΡΕΛΑΙΟΥ ΓΙΑ ΤΟ ΦΟΡΤΗΓΟ ΜΕ ΑΡΙΘ ΚΥΚΛ ΚΗΙ 4469 , ΚΗΗ 8178, ΦΟΡΤΩΤΗΣ ΜΕ 52931, ΓΚΡΕΙΤΕΡ ΜΕ 62947 , ΤΣΑΠΑΚΙ ΜΕ 142034 ΤΟΥ ΔΗΜΟΥ ΜΥΛΟΠΟΤΑΜΟΥ ΓΙΑ ΤΟΝ ΜΗΝΑ ΟΚΤΩΒΡΙ... Municipality · Mylopotamos 6ΔΨ8ΩΚΞ-ΡΦΣ Payment finalisation €8,032 Open decision" [ref=f1e156] [cursor=pointer]:
+          - generic [ref=f1e157]:
+            - generic [ref=f1e158]: Diavgeia
+            - generic [ref=f1e159]: 03 Dec 2026
+          - heading "(ΠΥΡΟΠΡΟΣΤΑΣΙΑ) ΠΡΟΜΗΘΕΙΑ ΠΕΤΡΕΛΑΙΟΥ ΓΙΑ ΤΟ ΦΟΡΤΗΓΟ ΜΕ ΑΡΙΘ ΚΥΚΛ ΚΗΙ 4469 , ΚΗΗ 8178, ΦΟΡΤΩΤΗΣ ΜΕ 52931, ΓΚΡΕΙΤΕΡ ΜΕ 62947 , ΤΣΑΠΑΚΙ ΜΕ 142034 ΤΟΥ ΔΗΜΟΥ ΜΥΛΟΠΟΤΑΜΟΥ ΓΙΑ ΤΟΝ ΜΗΝΑ ΟΚΤΩΒΡΙ..." [level=2] [ref=f1e160]
+          - paragraph [ref=f1e162]:
+            - link "Municipality · Mylopotamos" [ref=f1e163]:
+              - /url: /en/municipalities?municipality=9317
+          - generic [ref=f1e164]:
+            - paragraph [ref=f1e165]: 6ΔΨ8ΩΚΞ-ΡΦΣ
+            - paragraph [ref=f1e166]: Payment finalisation
+            - paragraph [ref=f1e167]: €8,032
+          - paragraph [ref=f1e168]:
+            - link "Open decision" [ref=f1e169]:
+              - /url: https://diavgeia.gov.gr/doc/6ΔΨ8ΩΚΞ-ΡΦΣ
+        - button "Diavgeia 03 Dec 2026 (ΠΥΡΟΠΡΟΣΤΑΣΙΑ) ΠΡΟΜΗΘΕΙΑ ΑΜΟΛΥΒΔΗΣ ΒΕΝΖ ΓΙΑ ΤΟ ΟΧΗΜΑ ΜΕ ΑΡΙΘ ΚΥΚΛ ΚΗΗ 4941, KHY 4475, KTY 5576 ΦΟΡΤΗΓΟ , ΚΗΗ 8176, ΚΤΥ 3597 ΦΟΡΤΗΓΟ 4Χ4 ΤΟΥ ΔΗΜΟΥ ΜΥΛΟΠΟΤΑΜΟΥ ΓΙΑ ΤΟΝ ΜΗΝΑ ΟΚΤΩΒΡΙΟΥ 2026. Α... Municipality · Mylopotamos Ψ4ΥΞΩΚΞ-ΤΤ3 Payment finalisation €1,634 Open decision" [ref=f1e170] [cursor=pointer]:
+          - generic [ref=f1e171]:
+            - generic [ref=f1e172]: Diavgeia
+            - generic [ref=f1e173]: 03 Dec 2026
+          - heading "(ΠΥΡΟΠΡΟΣΤΑΣΙΑ) ΠΡΟΜΗΘΕΙΑ ΑΜΟΛΥΒΔΗΣ ΒΕΝΖ ΓΙΑ ΤΟ ΟΧΗΜΑ ΜΕ ΑΡΙΘ ΚΥΚΛ ΚΗΗ 4941, KHY 4475, KTY 5576 ΦΟΡΤΗΓΟ , ΚΗΗ 8176, ΚΤΥ 3597 ΦΟΡΤΗΓΟ 4Χ4 ΤΟΥ ΔΗΜΟΥ ΜΥΛΟΠΟΤΑΜΟΥ ΓΙΑ ΤΟΝ ΜΗΝΑ ΟΚΤΩΒΡΙΟΥ 2026. Α..." [level=2] [ref=f1e174]
+          - paragraph [ref=f1e176]:
+            - link "Municipality · Mylopotamos" [ref=f1e177]:
+              - /url: /en/municipalities?municipality=9317
+          - generic [ref=f1e178]:
+            - paragraph [ref=f1e179]: Ψ4ΥΞΩΚΞ-ΤΤ3
+            - paragraph [ref=f1e180]: Payment finalisation
+            - paragraph [ref=f1e181]: €1,634
+          - paragraph [ref=f1e182]:
+            - link "Open decision" [ref=f1e183]:
+              - /url: https://diavgeia.gov.gr/doc/Ψ4ΥΞΩΚΞ-ΤΤ3
+        - button "Diavgeia 03 Dec 2026 ΑΝΑΜΟΡΦΩΣΗ ΠΡΟΫΠΟΛΟΓΙΣΜΟΥ ΟΙΚΟΝΟΜΙΚΟΥ ΕΤΟΥΣ 2026 ΤΟΥ ΔΗΜΟΥ ΜΑΚΡΑΚΩΜΗΣ. Municipality · Makrakomi 622ΩΩΛ2-Υ97 Regulatory act Open decision" [ref=f1e184] [cursor=pointer]:
+          - generic [ref=f1e185]:
+            - generic [ref=f1e186]: Diavgeia
+            - generic [ref=f1e187]: 03 Dec 2026
+          - heading "ΑΝΑΜΟΡΦΩΣΗ ΠΡΟΫΠΟΛΟΓΙΣΜΟΥ ΟΙΚΟΝΟΜΙΚΟΥ ΕΤΟΥΣ 2026 ΤΟΥ ΔΗΜΟΥ ΜΑΚΡΑΚΩΜΗΣ." [level=2] [ref=f1e188]
+          - paragraph [ref=f1e190]:
+            - link "Municipality · Makrakomi" [ref=f1e191]:
+              - /url: /en/municipalities?municipality=9162
+          - generic [ref=f1e192]:
+            - paragraph [ref=f1e193]: 622ΩΩΛ2-Υ97
+            - paragraph [ref=f1e194]: Regulatory act
+          - paragraph [ref=f1e195]:
+            - link "Open decision" [ref=f1e196]:
+              - /url: https://diavgeia.gov.gr/doc/622ΩΩΛ2-Υ97
+        - button "Diavgeia 03 Dec 2026 ΠΡΟΜΗΘΕΙΑ ΚΑΙ ΤΟΠΟΘΕΤΗΣΗ ΥΛΙΚΩΝ ΕΝΕΡΓΗΤΙΚΗΣ ΠΥΡΟΠΡΟΣΤΑΣΙΑΣ Municipality · Nafpaktia ΨΤ8ΠΩΚΓ-6Θ7 Award of works / supplies / services / studies €4,603 Open decision" [ref=f1e197] [cursor=pointer]:
+          - generic [ref=f1e198]:
+            - generic [ref=f1e199]: Diavgeia
+            - generic [ref=f1e200]: 03 Dec 2026
+          - heading "ΠΡΟΜΗΘΕΙΑ ΚΑΙ ΤΟΠΟΘΕΤΗΣΗ ΥΛΙΚΩΝ ΕΝΕΡΓΗΤΙΚΗΣ ΠΥΡΟΠΡΟΣΤΑΣΙΑΣ" [level=2] [ref=f1e201]
+          - paragraph [ref=f1e203]:
+            - link "Municipality · Nafpaktia" [ref=f1e204]:
+              - /url: /en/municipalities?municipality=9128
+          - generic [ref=f1e205]:
+            - paragraph [ref=f1e206]: ΨΤ8ΠΩΚΓ-6Θ7
+            - paragraph [ref=f1e207]: Award of works / supplies / services / studies
+            - paragraph [ref=f1e208]: €4,603
+          - paragraph [ref=f1e209]:
+            - link "Open decision" [ref=f1e210]:
+              - /url: https://diavgeia.gov.gr/doc/ΨΤ8ΠΩΚΓ-6Θ7
+        - button "Diavgeia 03 Dec 2026 ΜΕΤΑΦΟΡΑ ΥΔΑΤΟΣ-ΧΡΗΣΗΜΟΠΟΙΗΣΗ ΕΚΣΚΑΦΕΩΝ ΓΙΑ ΤΗΝ ΚΑΤΑΣΒΕΣΗ,ΑΝΑΜΟΧΛΕΥΣΗ ΥΛΙΚΩΝ,ΔΙΑΝΟΙΞΗ ΔΡΟΜΩΝ ΚΑΙ ΑΝΤΙΠΥΡΙΚΩΝ ΖΩΝΩΝ ΤΗΣ ΔΑΣΙΚΗΣ ΠΥΡΚΑΓΙΑΣ ΠΟΥ ΕΚΔΗΛΩΘΗΚΕ ΣΤΙΣ 16-09-2026 ΣΤΗΝ ΠΕΡΙΟΧΗ ΞΥΓΚΙΑ ΖΑΚΥΝΘΟΥ. Municipality · Zakynthos Ρ7ΚΕΩΡ1-ΧΒΖ Expenditure approval €367 Open decision" [ref=f1e211] [cursor=pointer]:
+          - generic [ref=f1e212]:
+            - generic [ref=f1e213]: Diavgeia
+            - generic [ref=f1e214]: 03 Dec 2026
+          - heading "ΜΕΤΑΦΟΡΑ ΥΔΑΤΟΣ-ΧΡΗΣΗΜΟΠΟΙΗΣΗ ΕΚΣΚΑΦΕΩΝ ΓΙΑ ΤΗΝ ΚΑΤΑΣΒΕΣΗ,ΑΝΑΜΟΧΛΕΥΣΗ ΥΛΙΚΩΝ,ΔΙΑΝΟΙΞΗ ΔΡΟΜΩΝ ΚΑΙ ΑΝΤΙΠΥΡΙΚΩΝ ΖΩΝΩΝ ΤΗΣ ΔΑΣΙΚΗΣ ΠΥΡΚΑΓΙΑΣ ΠΟΥ ΕΚΔΗΛΩΘΗΚΕ ΣΤΙΣ 16-09-2026 ΣΤΗΝ ΠΕΡΙΟΧΗ ΞΥΓΚΙΑ ΖΑΚΥΝΘΟΥ." [level=2] [ref=f1e215]
+          - paragraph [ref=f1e217]:
+            - link "Municipality · Zakynthos" [ref=f1e218]:
+              - /url: /en/municipalities?municipality=9116
+          - generic [ref=f1e219]:
+            - paragraph [ref=f1e220]: Ρ7ΚΕΩΡ1-ΧΒΖ
+            - paragraph [ref=f1e221]: Expenditure approval
+            - paragraph [ref=f1e222]: €367
+          - paragraph [ref=f1e223]:
+            - link "Open decision" [ref=f1e224]:
+              - /url: https://diavgeia.gov.gr/doc/Ρ7ΚΕΩΡ1-ΧΒΖ
+        - button "Diavgeia 03 Dec 2026 ΜΕΤΑΦΟΡΑ ΥΔΑΤΟΣ-ΧΡΗΣΗΜΟΠΟΙΗΣΗ ΕΚΣΚΑΦΕΩΝ ΓΙΑ ΤΗΝ ΚΑΤΑΣΒΕΣΗ,ΑΝΑΜΟΧΛΕΥΣΗ ΥΛΙΚΩΝ,ΔΙΑΝΟΙΞΗ ΔΡΟΜΩΝ ΚΑΙ ΑΝΤΙΠΥΡΙΚΩΝ ΖΩΝΩΝ ΤΗΣ ΔΑΣΙΚΗΣ ΠΥΡΚΑΓΙΑΣ ΠΟΥ ΕΚΔΗΛΩΘΗΚΕ ΣΤΙΣ 16-09-2026 ΣΤΗΝ ΠΕΡΙΟΧΗ ΞΥΓΚΙΑ ΖΑΚΥΝΘΟΥ. Municipality · Zakynthos 91ΠΠΩΡ1-ΓΓ7 Expenditure approval €367 Open decision" [ref=f1e225] [cursor=pointer]:
+          - generic [ref=f1e226]:
+            - generic [ref=f1e227]: Diavgeia
+            - generic [ref=f1e228]: 03 Dec 2026
+          - heading "ΜΕΤΑΦΟΡΑ ΥΔΑΤΟΣ-ΧΡΗΣΗΜΟΠΟΙΗΣΗ ΕΚΣΚΑΦΕΩΝ ΓΙΑ ΤΗΝ ΚΑΤΑΣΒΕΣΗ,ΑΝΑΜΟΧΛΕΥΣΗ ΥΛΙΚΩΝ,ΔΙΑΝΟΙΞΗ ΔΡΟΜΩΝ ΚΑΙ ΑΝΤΙΠΥΡΙΚΩΝ ΖΩΝΩΝ ΤΗΣ ΔΑΣΙΚΗΣ ΠΥΡΚΑΓΙΑΣ ΠΟΥ ΕΚΔΗΛΩΘΗΚΕ ΣΤΙΣ 16-09-2026 ΣΤΗΝ ΠΕΡΙΟΧΗ ΞΥΓΚΙΑ ΖΑΚΥΝΘΟΥ." [level=2] [ref=f1e229]
+          - paragraph [ref=f1e231]:
+            - link "Municipality · Zakynthos" [ref=f1e232]:
+              - /url: /en/municipalities?municipality=9116
+          - generic [ref=f1e233]:
+            - paragraph [ref=f1e234]: 91ΠΠΩΡ1-ΓΓ7
+            - paragraph [ref=f1e235]: Expenditure approval
+            - paragraph [ref=f1e236]: €367
+          - paragraph [ref=f1e237]:
+            - link "Open decision" [ref=f1e238]:
+              - /url: https://diavgeia.gov.gr/doc/91ΠΠΩΡ1-ΓΓ7
+        - button "Diavgeia 03 Dec 2026 ΜΕΤΑΦΟΡΑ ΥΔΑΤΟΣ-ΧΡΗΣΗΜΟΠΟΙΗΣΗ ΕΚΣΚΑΦΕΩΝ ΓΙΑ ΤΗΝ ΚΑΤΑΣΒΕΣΗ,ΑΝΑΜΟΧΛΕΥΣΗ ΥΛΙΚΩΝ,ΔΙΑΝΟΙΞΗ ΔΡΟΜΩΝ ΚΑΙ ΑΝΤΙΠΥΡΙΚΩΝ ΖΩΝΩΝ ΤΗΣ ΔΑΣΙΚΗΣ ΠΥΡΚΑΓΙΑΣ ΠΟΥ ΕΚΔΗΛΩΘΗΚΕ ΣΤΙΣ 11-08-2026 ΣΤΙΣ ΠΕΡΙΟΧΕΣ ΒΟΛΙΜΕΣ ΚΑΙ ΚΕΡΙ ΖΑΚΥΝΘΟΥ. Municipality · Zakynthos Ψ739ΩΡ1-Φ75 Expenditure approval €403 Open decision" [ref=f1e239] [cursor=pointer]:
+          - generic [ref=f1e240]:
+            - generic [ref=f1e241]: Diavgeia
+            - generic [ref=f1e242]: 03 Dec 2026
+          - heading "ΜΕΤΑΦΟΡΑ ΥΔΑΤΟΣ-ΧΡΗΣΗΜΟΠΟΙΗΣΗ ΕΚΣΚΑΦΕΩΝ ΓΙΑ ΤΗΝ ΚΑΤΑΣΒΕΣΗ,ΑΝΑΜΟΧΛΕΥΣΗ ΥΛΙΚΩΝ,ΔΙΑΝΟΙΞΗ ΔΡΟΜΩΝ ΚΑΙ ΑΝΤΙΠΥΡΙΚΩΝ ΖΩΝΩΝ ΤΗΣ ΔΑΣΙΚΗΣ ΠΥΡΚΑΓΙΑΣ ΠΟΥ ΕΚΔΗΛΩΘΗΚΕ ΣΤΙΣ 11-08-2026 ΣΤΙΣ ΠΕΡΙΟΧΕΣ ΒΟΛΙΜΕΣ ΚΑΙ ΚΕΡΙ ΖΑΚΥΝΘΟΥ." [level=2] [ref=f1e243]
+          - paragraph [ref=f1e245]:
+            - link "Municipality · Zakynthos" [ref=f1e246]:
+              - /url: /en/municipalities?municipality=9116
+          - generic [ref=f1e247]:
+            - paragraph [ref=f1e248]: Ψ739ΩΡ1-Φ75
+            - paragraph [ref=f1e249]: Expenditure approval
+            - paragraph [ref=f1e250]: €403
+          - paragraph [ref=f1e251]:
+            - link "Open decision" [ref=f1e252]:
+              - /url: https://diavgeia.gov.gr/doc/Ψ739ΩΡ1-Φ75
+        - button "Diavgeia 03 Dec 2026 ΜΕΤΑΦΟΡΑ ΥΔΑΤΟΣ-ΧΡΗΣΗΜΟΠΟΙΗΣΗ ΕΚΣΚΑΦΕΩΝ ΓΙΑ ΤΗΝ ΚΑΤΑΣΒΕΣΗ,ΑΝΑΜΟΧΛΕΥΣΗ ΥΛΙΚΩΝ,ΔΙΑΝΟΙΞΗ ΔΡΟΜΩΝ ΚΑΙ ΑΝΤΙΠΥΡΙΚΩΝ ΖΩΝΩΝ ΤΗΣ ΔΑΣΙΚΗΣ ΠΥΡΚΑΓΙΑΣ ΠΟΥ ΕΚΔΗΛΩΘΗΚΕ ΣΤΙΣ 11-08-2026 ΣΤΙΣ ΠΕΡΙΟΧΕΣ ΒΟΛΙΜΕΣ ΚΑΙ ΚΕΡΙ ΖΑΚΥΝΘΟΥ. Municipality · Zakynthos 9ΑΔΦΩΡ1-0ΔΜ Expenditure approval €514 Open decision" [ref=f1e253] [cursor=pointer]:
+          - generic [ref=f1e254]:
+            - generic [ref=f1e255]: Diavgeia
+            - generic [ref=f1e256]: 03 Dec 2026
+          - heading "ΜΕΤΑΦΟΡΑ ΥΔΑΤΟΣ-ΧΡΗΣΗΜΟΠΟΙΗΣΗ ΕΚΣΚΑΦΕΩΝ ΓΙΑ ΤΗΝ ΚΑΤΑΣΒΕΣΗ,ΑΝΑΜΟΧΛΕΥΣΗ ΥΛΙΚΩΝ,ΔΙΑΝΟΙΞΗ ΔΡΟΜΩΝ ΚΑΙ ΑΝΤΙΠΥΡΙΚΩΝ ΖΩΝΩΝ ΤΗΣ ΔΑΣΙΚΗΣ ΠΥΡΚΑΓΙΑΣ ΠΟΥ ΕΚΔΗΛΩΘΗΚΕ ΣΤΙΣ 11-08-2026 ΣΤΙΣ ΠΕΡΙΟΧΕΣ ΒΟΛΙΜΕΣ ΚΑΙ ΚΕΡΙ ΖΑΚΥΝΘΟΥ." [level=2] [ref=f1e257]
+          - paragraph [ref=f1e259]:
+            - link "Municipality · Zakynthos" [ref=f1e260]:
+              - /url: /en/municipalities?municipality=9116
+          - generic [ref=f1e261]:
+            - paragraph [ref=f1e262]: 9ΑΔΦΩΡ1-0ΔΜ
+            - paragraph [ref=f1e263]: Expenditure approval
+            - paragraph [ref=f1e264]: €514
+          - paragraph [ref=f1e265]:
+            - link "Open decision" [ref=f1e266]:
+              - /url: https://diavgeia.gov.gr/doc/9ΑΔΦΩΡ1-0ΔΜ
+        - button "Diavgeia 03 Dec 2026 ΜΕΤΑΦΟΡΑ ΥΔΑΤΟΣ-ΧΡΗΣΗΜΟΠΟΙΗΣΗ ΕΚΣΚΑΦΕΩΝ ΓΙΑ ΤΗΝ ΚΑΤΑΣΒΕΣΗ,ΑΝΑΜΟΧΛΕΥΣΗ ΥΛΙΚΩΝ,ΔΙΑΝΟΙΞΗ ΔΡΟΜΩΝ ΚΑΙ ΑΝΤΙΠΥΡΙΚΩΝ ΖΩΝΩΝ ΤΗΣ ΔΑΣΙΚΗΣ ΠΥΡΚΑΓΙΑΣ ΠΟΥ ΕΚΔΗΛΩΘΗΚΕ ΣΤΙΣ 16-09-2026 ΣΤΗΝ ΠΕΡΙΟΧΗ ΞΥΓΚΙΑ ΖΑΚΥΝΘΟΥ. Municipality · Zakynthos Ψ8ΜΜΩΡ1-Ω18 Expenditure approval €403 Open decision" [ref=f1e267] [cursor=pointer]:
+          - generic [ref=f1e268]:
+            - generic [ref=f1e269]: Diavgeia
+            - generic [ref=f1e270]: 03 Dec 2026
+          - heading "ΜΕΤΑΦΟΡΑ ΥΔΑΤΟΣ-ΧΡΗΣΗΜΟΠΟΙΗΣΗ ΕΚΣΚΑΦΕΩΝ ΓΙΑ ΤΗΝ ΚΑΤΑΣΒΕΣΗ,ΑΝΑΜΟΧΛΕΥΣΗ ΥΛΙΚΩΝ,ΔΙΑΝΟΙΞΗ ΔΡΟΜΩΝ ΚΑΙ ΑΝΤΙΠΥΡΙΚΩΝ ΖΩΝΩΝ ΤΗΣ ΔΑΣΙΚΗΣ ΠΥΡΚΑΓΙΑΣ ΠΟΥ ΕΚΔΗΛΩΘΗΚΕ ΣΤΙΣ 16-09-2026 ΣΤΗΝ ΠΕΡΙΟΧΗ ΞΥΓΚΙΑ ΖΑΚΥΝΘΟΥ." [level=2] [ref=f1e271]
+          - paragraph [ref=f1e273]:
+            - link "Municipality · Zakynthos" [ref=f1e274]:
+              - /url: /en/municipalities?municipality=9116
+          - generic [ref=f1e275]:
+            - paragraph [ref=f1e276]: Ψ8ΜΜΩΡ1-Ω18
+            - paragraph [ref=f1e277]: Expenditure approval
+            - paragraph [ref=f1e278]: €403
+          - paragraph [ref=f1e279]:
+            - link "Open decision" [ref=f1e280]:
+              - /url: https://diavgeia.gov.gr/doc/Ψ8ΜΜΩΡ1-Ω18
+        - button "Diavgeia 03 Dec 2026 ΜΕΤΑΦΟΡΑ ΥΔΑΤΟΣ-ΧΡΗΣΗΜΟΠΟΙΗΣΗ ΕΚΣΚΑΦΕΩΝ ΓΙΑ ΤΗΝ ΚΑΤΑΣΒΕΣΗ,ΑΝΑΜΟΧΛΕΥΣΗ ΥΛΙΚΩΝ,ΔΙΑΝΟΙΞΗ ΔΡΟΜΩΝ ΚΑΙ ΑΝΤΙΠΥΡΙΚΩΝ ΖΩΝΩΝ ΤΗΣ ΔΑΣΙΚΗΣ ΠΥΡΚΑΓΙΑΣ ΠΟΥ ΕΚΔΗΛΩΘΗΚΕ ΣΤΙΣ 16-09-2026 ΣΤΗΝ ΠΕΡΙΟΧΗ ΞΥΓΚΙΑ ΖΑΚΥΝΘΟΥ. Municipality · Zakynthos ΨΤ77ΩΡ1-ΩΔ6 Expenditure approval €403 Open decision" [ref=f1e281] [cursor=pointer]:
+          - generic [ref=f1e282]:
+            - generic [ref=f1e283]: Diavgeia
+            - generic [ref=f1e284]: 03 Dec 2026
+          - heading "ΜΕΤΑΦΟΡΑ ΥΔΑΤΟΣ-ΧΡΗΣΗΜΟΠΟΙΗΣΗ ΕΚΣΚΑΦΕΩΝ ΓΙΑ ΤΗΝ ΚΑΤΑΣΒΕΣΗ,ΑΝΑΜΟΧΛΕΥΣΗ ΥΛΙΚΩΝ,ΔΙΑΝΟΙΞΗ ΔΡΟΜΩΝ ΚΑΙ ΑΝΤΙΠΥΡΙΚΩΝ ΖΩΝΩΝ ΤΗΣ ΔΑΣΙΚΗΣ ΠΥΡΚΑΓΙΑΣ ΠΟΥ ΕΚΔΗΛΩΘΗΚΕ ΣΤΙΣ 16-09-2026 ΣΤΗΝ ΠΕΡΙΟΧΗ ΞΥΓΚΙΑ ΖΑΚΥΝΘΟΥ." [level=2] [ref=f1e285]
+          - paragraph [ref=f1e287]:
+            - link "Municipality · Zakynthos" [ref=f1e288]:
+              - /url: /en/municipalities?municipality=9116
+          - generic [ref=f1e289]:
+            - paragraph [ref=f1e290]: ΨΤ77ΩΡ1-ΩΔ6
+            - paragraph [ref=f1e291]: Expenditure approval
+            - paragraph [ref=f1e292]: €403
+          - paragraph [ref=f1e293]:
+            - link "Open decision" [ref=f1e294]:
+              - /url: https://diavgeia.gov.gr/doc/ΨΤ77ΩΡ1-ΩΔ6
+        - button "Diavgeia 03 Dec 2026 Χρηματικό Ενταλμα Πληρωμής Β-375 για :ΜΙΣΘΟΔΟΣΙΑ ΥΠΑΛ. ΠΥΡΟΠΡΟΣΤΑΣΙΑΣ Ο.Χ. 11/2026 Municipality · Filiates 9ΣΖΖΩΗΦ-Ε4Τ Payment finalisation €8,369 Open decision" [ref=f1e295] [cursor=pointer]:
+          - generic [ref=f1e296]:
+            - generic [ref=f1e297]: Diavgeia
+            - generic [ref=f1e298]: 03 Dec 2026
+          - heading "Χρηματικό Ενταλμα Πληρωμής Β-375 για :ΜΙΣΘΟΔΟΣΙΑ ΥΠΑΛ. ΠΥΡΟΠΡΟΣΤΑΣΙΑΣ Ο.Χ. 11/2026" [level=2] [ref=f1e299]
+          - paragraph [ref=f1e301]:
+            - link "Municipality · Filiates" [ref=f1e302]:
+              - /url: /en/municipalities?municipality=9079
+          - generic [ref=f1e303]:
+            - paragraph [ref=f1e304]: 9ΣΖΖΩΗΦ-Ε4Τ
+            - paragraph [ref=f1e305]: Payment finalisation
+            - paragraph [ref=f1e306]: €8,369
+          - paragraph [ref=f1e307]:
+            - link "Open decision" [ref=f1e308]:
+              - /url: https://diavgeia.gov.gr/doc/9ΣΖΖΩΗΦ-Ε4Τ
+        - button "Diavgeia 03 Dec 2026 ΧΕ1623 Μίσθωση μηχανημάτων για την πολιτική προστασία ΔΕ Καρπάθου» με χρηματοδότηση ΚΑΠ Πυροπροστασίας έτους 2026 Municipality · Karpathos Ψ60ΚΩΕ0-Μ6Ν Payment finalisation €34,988 Open decision" [ref=f1e309] [cursor=pointer]:
+          - generic [ref=f1e310]:
+            - generic [ref=f1e311]: Diavgeia
+            - generic [ref=f1e312]: 03 Dec 2026
+          - heading "ΧΕ1623 Μίσθωση μηχανημάτων για την πολιτική προστασία ΔΕ Καρπάθου» με χρηματοδότηση ΚΑΠ Πυροπροστασίας έτους 2026" [level=2] [ref=f1e313]
+          - paragraph [ref=f1e315]:
+            - link "Municipality · Karpathos" [ref=f1e316]:
+              - /url: /en/municipalities?municipality=9280
+          - generic [ref=f1e317]:
+            - paragraph [ref=f1e318]: Ψ60ΚΩΕ0-Μ6Ν
+            - paragraph [ref=f1e319]: Payment finalisation
+            - paragraph [ref=f1e320]: €34,988
+          - paragraph [ref=f1e321]:
+            - link "Open decision" [ref=f1e322]:
+              - /url: https://diavgeia.gov.gr/doc/Ψ60ΚΩΕ0-Μ6Ν
+        - button "Diavgeia 03 Dec 2026 ΠΡΑΞΗ ΑΝΑΘΕΣΗΣ ΕΤΗΣΙΑΣ ΣΥΝΤΗΡΗΣΗΣ ΣΥΣΤΗΜΑΤΩΝ ΕΝΕΡΓΗΤΙΚΗΣ ΠΥΡΟΠΡΟΣΤΑΣΙΑΣ ΠΥΡΑΝΙΧΝΕΥΣΗΣ ΓΙΑ ΤΙΣ ΑΝΑΓΚΕΣ ΤΟΥ ΔΙΚ. ΜΕΓΑΡΟΥ ΒΟΛΟΥ Other body · Volos Court of First Instance ΨΖ604Χ1-ΑΥΖ Award of works / supplies / services / studies €2,282 Open decision" [ref=f1e323] [cursor=pointer]:
+          - generic [ref=f1e324]:
+            - generic [ref=f1e325]: Diavgeia
+            - generic [ref=f1e326]: 03 Dec 2026
+          - heading "ΠΡΑΞΗ ΑΝΑΘΕΣΗΣ ΕΤΗΣΙΑΣ ΣΥΝΤΗΡΗΣΗΣ ΣΥΣΤΗΜΑΤΩΝ ΕΝΕΡΓΗΤΙΚΗΣ ΠΥΡΟΠΡΟΣΤΑΣΙΑΣ ΠΥΡΑΝΙΧΝΕΥΣΗΣ ΓΙΑ ΤΙΣ ΑΝΑΓΚΕΣ ΤΟΥ ΔΙΚ. ΜΕΓΑΡΟΥ ΒΟΛΟΥ" [level=2] [ref=f1e327]
+          - paragraph [ref=f1e329]: Other body · Volos Court of First Instance
+          - generic [ref=f1e330]:
+            - paragraph [ref=f1e331]: ΨΖ604Χ1-ΑΥΖ
+            - paragraph [ref=f1e332]: Award of works / supplies / services / studies
+            - paragraph [ref=f1e333]: €2,282
+          - paragraph [ref=f1e334]:
+            - link "Open decision" [ref=f1e335]:
+              - /url: https://diavgeia.gov.gr/doc/ΨΖ604Χ1-ΑΥΖ
+    - region "Loading funding" [ref=f1e336]:
+      - status [ref=f1e337]:
+        - generic [ref=f1e342]:
+          - strong [ref=f1e343]: Loading data
+          - paragraph [ref=f1e344]: Loading funding
+    - region "Loading featured beneficiaries" [ref=f1e345]:
+      - status [ref=f1e346]:
+        - generic [ref=f1e351]:
+          - strong [ref=f1e352]: Loading data
+          - paragraph [ref=f1e353]: Loading featured beneficiaries
+    - region "Loading organisations" [ref=f1e354]:
+      - status [ref=f1e355]:
+        - generic [ref=f1e360]:
+          - strong [ref=f1e361]: Loading data
+          - paragraph [ref=f1e362]: Loading organisations
+    - region "Loading region" [ref=f1e363]:
+      - status [ref=f1e364]:
+        - generic [ref=f1e369]:
+          - strong [ref=f1e370]: Loading data
+          - paragraph [ref=f1e371]: Loading region
+    - generic [ref=f1e372]:
+      - generic [ref=f1e373]:
+        - generic [ref=f1e374]: About FireWatch
+        - heading "Forest fire observatory" [level=2] [ref=f1e375]
+        - paragraph [ref=f1e376]: An independent platform that records public contracts relating to wildfire prevention and response, and monitors fires in Greece.
+        - paragraph [ref=f1e377]: Data updates are automated; therefore, there may be errors or omissions. If you spot any issues with the data, please send an email to troboukis[at]gmail[dot]com
+        - generic [ref=f1e378]:
+          - generic [ref=f1e379]:
+            - heading "Acknowledgements" [level=3] [ref=f1e380]
+            - link "MapTiler" [ref=f1e381] [cursor=pointer]:
+              - /url: https://www.maptiler.com/
+              - img "MapTiler logo" [ref=f1e382]
+          - paragraph [ref=f1e383]:
+            - link "MapTiler" [ref=f1e384] [cursor=pointer]:
+              - /url: https://www.maptiler.com/
+            - text: kindly supports FireWatch by providing its hillshade map service free of charge. This support is especially valuable for initiatives that promote transparency, accountability and journalism in the public interest.
+      - generic [ref=f1e385]:
+        - figure "Image created with Nano Banana 2" [ref=f1e386]:
+          - img "FireWatch cover" [ref=f1e387]
+        - generic [ref=f1e389]:
+          - generic [ref=f1e390]:
+            - generic [ref=f1e391]: WHO
+            - strong [ref=f1e392]:
+              - link "Thanasis Troboukis" [ref=f1e393] [cursor=pointer]:
+                - /url: https://troboukis.gr
+            - generic [ref=f1e394]: Journalist
+          - generic [ref=f1e395]:
+            - generic [ref=f1e396]: HOW
+            - strong [ref=f1e397]: Read the rationale behind the collection and processing of the data, as well as the application’s source code
+            - link "Methodology" [ref=f1e399] [cursor=pointer]:
+              - /url: https://github.com/troboukis/2026_fire_protection/blob/main/Methodology.md
+            - link "Github repository" [ref=f1e401] [cursor=pointer]:
+              - /url: https://github.com/troboukis/2026_fire_protection
+            - link "Open data (CSV)" [ref=f1e403] [cursor=pointer]:
+              - /url: https://github.com/troboukis/2026_fire_protection/tree/main/data/open_data
+          - generic [ref=f1e404]:
+            - generic [ref=f1e405]: WHY
+            - strong [ref=f1e406]: Because accountability is the cornerstone of democracy
+          - strong [ref=f1e408]: This application is the result of collaboration between human and artificial intelligence
+          - generic [ref=f1e409]:
+            - generic [ref=f1e410]: IN THE MEDIA
+            - strong [ref=f1e411]: FireWatch in the media
+            - link "Articles, interviews and appearances →" [ref=f1e413] [cursor=pointer]:
+              - /url: /en/media
+  - contentinfo [ref=f1e414]:
+    - text: © 2026 FireWatch ·
+    - link "Thanasis Troboukis" [ref=f1e415] [cursor=pointer]:
+      - /url: https://troboukis.gr/
+    - text: ·
+    - link "Terms of use" [ref=f1e416] [cursor=pointer]:
+      - /url: /en/terms
+    - text: ·
+    - link "Privacy & cookies" [ref=f1e417] [cursor=pointer]:
+      - /url: /en/privacy
+    - text: ·
+    - button "Cookie settings" [ref=f1e418] [cursor=pointer]

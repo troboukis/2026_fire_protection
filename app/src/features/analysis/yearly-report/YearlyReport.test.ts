@@ -35,7 +35,10 @@ describe('yearly report page', () => {
     const fundingHtml = renderToStaticMarkup(createElement(Funding, { currentYear: REPORT_YEAR }))
     const compactTotal = `${Number((expectedTotal / 1_000_000).toFixed(1))}Μ €`
     expect(fundingHtml).toContain(`Εκτίμηση δαπανών Δήμων μέχρι σήμερα: ${compactTotal}`)
-    const progress = Math.max(0, Math.min(100, expectedTotal / fundingSummary.currentTotal * 100))
+    // Above the funding the scale ends at the spending, so the fill stops at the funding marker.
+    const funding = fundingSummary.currentTotal
+    const progress = expectedTotal <= funding ? expectedTotal / funding * 100 : funding / expectedTotal * 100
     expect(fundingHtml).toContain(`width:${progress}%`)
+    expect(fundingHtml.includes('funding-hero__progress-marker')).toBe(expectedTotal > funding)
   })
 })

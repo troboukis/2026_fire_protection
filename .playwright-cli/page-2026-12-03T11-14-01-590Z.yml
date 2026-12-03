@@ -1,0 +1,222 @@
+- generic [ref=e3]:
+  - 'button "DEV: OFF" [ref=e4] [cursor=pointer]'
+  - banner [ref=e5]:
+    - generic [ref=e7]:
+      - link [ref=e8] [cursor=pointer]:
+        - /url: /en/
+        - heading [level=1] [ref=e9]:
+          - img "FireWatch — forest fire observatory" [ref=e10]
+      - generic [ref=e11]:
+        - text: Last updated / 02 Dec 2026, 16:43
+        - group "Language" [ref=e12]:
+          - link "Ελληνικά" [ref=e13] [cursor=pointer]:
+            - /url: /
+          - link "English" [ref=e14] [cursor=pointer]:
+            - /url: /en/
+    - navigation "Main navigation" [ref=e15]:
+      - link "Home" [ref=e16] [cursor=pointer]:
+        - /url: /en/
+      - link "Map" [ref=e17] [cursor=pointer]:
+        - /url: /en/maps
+      - link "Municipalities" [ref=e18] [cursor=pointer]:
+        - /url: /en/municipalities
+      - link "Environment ministry" [ref=e19] [cursor=pointer]:
+        - /url: /en/environment-ministry
+      - link "Contracts" [ref=e20] [cursor=pointer]:
+        - /url: /en/contracts
+      - link "Diavgeia" [ref=e21] [cursor=pointer]:
+        - /url: /en/diavgeia
+      - link "Analysis New" [ref=e22] [cursor=pointer]:
+        - /url: /en/analysis
+        - text: Analysis
+        - generic [ref=e23]: New
+      - button "About" [ref=e24] [cursor=pointer]
+  - main [ref=e25]:
+    - region "Suggested analyses" [ref=e26]:
+      - generic [ref=e27]:
+        - generic [ref=e28]: Analyses
+        - link "All analyses" [ref=e29] [cursor=pointer]:
+          - /url: /en/analysis
+          - generic [aria-hidden] [ref=e31]: →
+      - generic [ref=e32]:
+        - link "21 Nov 2026 FireWatch Annual Report 2026 Direct awards, the issue of contract splitting and delays in planning prevention works. Read the report" [ref=e33] [cursor=pointer]:
+          - /url: /en/analysis/yearly_report
+          - time [ref=e35]: 21 Nov 2026
+          - heading "FireWatch Annual Report 2026" [level=2] [ref=e36]
+          - paragraph [ref=e37]: Direct awards, the issue of contract splitting and delays in planning prevention works.
+          - generic [ref=e38]:
+            - generic [ref=e39]: Read the report
+            - generic [aria-hidden] [ref=e40]: ↗
+        - list [ref=e41]:
+          - listitem [ref=e42]:
+            - link "WWF, Flame, FireWatch 03 Nov 2026 PDF 2026 Fire Season Review" [ref=e43] [cursor=pointer]:
+              - /url: https://wwfeu.awsassets.panda.org/downloads/anaskopisi2026f2.pdf
+              - generic [ref=e44]:
+                - generic [ref=e45]: WWF, Flame, FireWatch
+                - time [ref=e46]: 03 Nov 2026
+                - generic [ref=e47]: PDF
+              - heading "2026 Fire Season Review" [level=3] [ref=e48]
+              - generic [aria-hidden] [ref=e49]: ↗
+          - listitem [ref=e50]:
+            - link "West Attica 12 Sept 2026 Explore the AntiNERO project contract network" [ref=e51] [cursor=pointer]:
+              - /url: /en/analysis/antinero-west-attica
+              - generic [ref=e52]:
+                - generic [ref=e53]: West Attica
+                - time [ref=e54]: 12 Sept 2026
+              - heading "Explore the AntiNERO project contract network" [level=3] [ref=e55]
+              - generic [aria-hidden] [ref=e56]: ↗
+          - listitem [ref=e57]:
+            - link "AntiNERO 14 Sept 2026 How did AntiNERO projects affect the major fire in West Attica in 2026?" [ref=e58] [cursor=pointer]:
+              - /url: /en/analysis/west-attica-fire-2026/
+              - generic [ref=e59]:
+                - generic [ref=e60]: AntiNERO
+                - time [ref=e61]: 14 Sept 2026
+              - heading "How did AntiNERO projects affect the major fire in West Attica in 2026?" [level=3] [ref=e62]
+              - generic [aria-hidden] [ref=e63]: ↗
+    - region "Loading burnt-area map" [ref=e64]:
+      - generic [ref=e65]:
+        - generic [ref=e66]: Map
+        - heading "Burnt areas in Greece from the start of the year to date." [level=2] [ref=e67]
+        - paragraph [ref=e68]:
+          - text: The map shows the burnt areas within the country as recorded by the European agency
+          - link "Copernicus EFFIS" [ref=e69] [cursor=pointer]:
+            - /url: https://forest-fire.emergency.copernicus.eu/
+          - text: .
+      - generic [ref=e70]:
+        - status [ref=e71]:
+          - generic [ref=e76]:
+            - strong [ref=e77]: Loading data
+            - paragraph [ref=e78]: Retrieving the latest records and preparing the map.
+        - generic [ref=e80]: Copernicus EFFIS burnt area
+    - generic [ref=e83]:
+      - generic [ref=e85]:
+        - generic [ref=e86]: Estimated public contract spending for wildfire prevention and response
+        - generic [ref=e88]:
+          - img "Cumulative expenditure by year" [ref=e89]
+          - generic [aria-hidden]:
+            - generic: €0
+            - generic: €1
+            - generic: €1
+          - generic [aria-hidden]:
+            - generic: 01 Jan
+            - generic: 01 May
+            - generic: 01 Aug
+            - generic: 31 Dec
+        - generic [ref=e90]:
+          - generic [ref=e91]: "2026"
+          - generic [ref=e93]: "2025"
+          - generic [ref=e95]: "2024"
+      - generic [ref=e98]:
+        - generic [ref=e99]: Expenditure
+        - generic [ref=e100]: …
+        - generic [ref=e101]:
+          - generic [ref=e102]:
+            - generic [ref=e103]: Comparison with 2025
+            - strong [ref=e104]: …
+          - generic [ref=e105]:
+            - generic [ref=e106]: Comparison with 2024
+            - strong [ref=e107]: …
+          - generic [ref=e108]:
+            - generic [ref=e109]: Most common award procedure
+            - strong [ref=e110]: …
+          - generic [ref=e111]:
+            - generic [ref=e112]: Most common work categories
+            - strong [ref=e113]: …
+    - region "Latest reports" [ref=e114]:
+      - generic [ref=e115]:
+        - generic [ref=e116]: latest
+        - strong [ref=e117]:
+          - text: The most recent contracts (
+          - link "KIMDIS" [ref=e118] [cursor=pointer]:
+            - /url: https://portal.eprocurement.gov.gr/webcenter/portal/TestPortal
+          - text: ) and decisions (
+          - link "Diavgeia" [ref=e119] [cursor=pointer]:
+            - /url: https://diavgeia.gov.gr/
+          - text: ) from municipalities, ministries and other authorities relating to wildfire prevention and response.
+        - link "View all contracts" [ref=e120] [cursor=pointer]:
+          - /url: /en/contracts
+        - link "View all decisions" [ref=e121] [cursor=pointer]:
+          - /url: /en/diavgeia
+        - generic "Browse recent contracts and Diavgeia decisions" [ref=e122]:
+          - button "Previous contract or Diavgeia decision" [disabled]: ‹
+          - button "Next contract or Diavgeia decision" [disabled]: ›
+      - status [ref=e124]:
+        - generic [ref=e129]:
+          - strong [ref=e130]: Loading data
+          - paragraph [ref=e131]: Retrieving the most recent contracts and Diavgeia decisions.
+    - region "Loading funding" [ref=e132]:
+      - status [ref=e133]:
+        - generic [ref=e138]:
+          - strong [ref=e139]: Loading data
+          - paragraph [ref=e140]: Loading funding
+    - region "Loading featured beneficiaries" [ref=e141]:
+      - status [ref=e142]:
+        - generic [ref=e147]:
+          - strong [ref=e148]: Loading data
+          - paragraph [ref=e149]: Loading featured beneficiaries
+    - region "Loading organisations" [ref=e150]:
+      - status [ref=e151]:
+        - generic [ref=e156]:
+          - strong [ref=e157]: Loading data
+          - paragraph [ref=e158]: Loading organisations
+    - region "Loading region" [ref=e159]:
+      - status [ref=e160]:
+        - generic [ref=e165]:
+          - strong [ref=e166]: Loading data
+          - paragraph [ref=e167]: Loading region
+    - generic [ref=e168]:
+      - generic [ref=e169]:
+        - generic [ref=e170]: About FireWatch
+        - heading "Forest fire observatory" [level=2] [ref=e171]
+        - paragraph [ref=e172]: An independent platform that records public contracts relating to wildfire prevention and response, and monitors fires in Greece.
+        - paragraph [ref=e173]: Data updates are automated; therefore, there may be errors or omissions. If you spot any issues with the data, please send an email to troboukis[at]gmail[dot]com
+        - generic [ref=e174]:
+          - generic [ref=e175]:
+            - heading "Acknowledgements" [level=3] [ref=e176]
+            - link "MapTiler" [ref=e177] [cursor=pointer]:
+              - /url: https://www.maptiler.com/
+              - img "MapTiler logo" [ref=e178]
+          - paragraph [ref=e179]:
+            - link "MapTiler" [ref=e180] [cursor=pointer]:
+              - /url: https://www.maptiler.com/
+            - text: kindly supports FireWatch by providing its hillshade map service free of charge. This support is especially valuable for initiatives that promote transparency, accountability and journalism in the public interest.
+      - generic [ref=e181]:
+        - figure "Image created with Nano Banana 2" [ref=e182]:
+          - img "FireWatch cover" [ref=e183]
+        - generic [ref=e185]:
+          - generic [ref=e186]:
+            - generic [ref=e187]: WHO
+            - strong [ref=e188]:
+              - link "Thanasis Troboukis" [ref=e189] [cursor=pointer]:
+                - /url: https://troboukis.gr
+            - generic [ref=e190]: Journalist
+          - generic [ref=e191]:
+            - generic [ref=e192]: HOW
+            - strong [ref=e193]: Read the rationale behind the collection and processing of the data, as well as the application’s source code
+            - link "Methodology" [ref=e195] [cursor=pointer]:
+              - /url: https://github.com/troboukis/2026_fire_protection/blob/main/Methodology.md
+            - link "Github repository" [ref=e197] [cursor=pointer]:
+              - /url: https://github.com/troboukis/2026_fire_protection
+            - link "Open data (CSV)" [ref=e199] [cursor=pointer]:
+              - /url: https://github.com/troboukis/2026_fire_protection/tree/main/data/open_data
+          - generic [ref=e200]:
+            - generic [ref=e201]: WHY
+            - strong [ref=e202]: Because accountability is the cornerstone of democracy
+          - strong [ref=e204]: This application is the result of collaboration between human and artificial intelligence
+          - generic [ref=e205]:
+            - generic [ref=e206]: IN THE MEDIA
+            - strong [ref=e207]: FireWatch in the media
+            - link "Articles, interviews and appearances →" [ref=e209] [cursor=pointer]:
+              - /url: /en/media
+  - contentinfo [ref=e210]:
+    - text: © 2026 FireWatch ·
+    - link "Thanasis Troboukis" [ref=e211] [cursor=pointer]:
+      - /url: https://troboukis.gr/
+    - text: ·
+    - link "Terms of use" [ref=e212] [cursor=pointer]:
+      - /url: /en/terms
+    - text: ·
+    - link "Privacy & cookies" [ref=e213] [cursor=pointer]:
+      - /url: /en/privacy
+    - text: ·
+    - button "Cookie settings" [ref=e214] [cursor=pointer]

@@ -510,6 +510,25 @@
   white-space: nowrap;
 }
 
+.yr-contract-incidents th {
+  font-weight: 700;
+}
+
+.yr-contract-entry {
+  display: inline-block;
+  margin-bottom: 0.25rem;
+  white-space: nowrap;
+}
+
+.yr-contract-tooltip {
+  position: fixed;
+  z-index: 1000;
+  min-width: 0;
+  max-width: min(28rem, calc(100vw - 24px));
+  transform: none;
+  overflow-wrap: anywhere;
+}
+
 .yr-table--open {
   margin-top: 1.2rem;
   max-width: 56rem;

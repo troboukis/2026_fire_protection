@@ -1,0 +1,223 @@
+- generic [ref=e3]:
+  - 'button "DEV: OFF" [ref=e4] [cursor=pointer]'
+  - banner [ref=e5]:
+    - generic [ref=e7]:
+      - link [ref=e8] [cursor=pointer]:
+        - /url: /
+        - heading [level=1] [ref=e9]:
+          - img "FireWatch — παρατηρητήριο για τις δασικές πυρκαγιές" [ref=e10]
+      - generic [ref=e11]:
+        - text: Τελευταία ενημέρωση / 02 Δεκ 2026, 04:43 μ.μ.
+        - group "Γλώσσα" [ref=e12]:
+          - link "Ελληνικά" [ref=e13] [cursor=pointer]:
+            - /url: /
+          - link "English" [ref=e14] [cursor=pointer]:
+            - /url: /en/
+    - navigation "Κύρια πλοήγηση" [ref=e15]:
+      - link "Αρχική" [ref=e16] [cursor=pointer]:
+        - /url: /
+      - link "Χάρτης" [ref=e17] [cursor=pointer]:
+        - /url: /maps
+      - link "Δήμοι" [ref=e18] [cursor=pointer]:
+        - /url: /municipalities
+      - link "Υπ. Περιβάλλοντος" [ref=e19] [cursor=pointer]:
+        - /url: /environment-ministry
+      - link "Συμβάσεις" [ref=e20] [cursor=pointer]:
+        - /url: /contracts
+      - link "Διαύγεια" [ref=e21] [cursor=pointer]:
+        - /url: /diavgeia
+      - link "Ανάλυση New" [ref=e22] [cursor=pointer]:
+        - /url: /analysis
+        - text: Ανάλυση
+        - generic [ref=e23]: New
+      - button "Σχετικά" [ref=e24] [cursor=pointer]
+  - main [ref=e25]:
+    - region "Προτεινόμενες αναλύσεις" [ref=e26]:
+      - generic [ref=e27]:
+        - generic [ref=e28]: Αναλύσεις
+        - link "Όλες οι αναλύσεις" [ref=e29] [cursor=pointer]:
+          - /url: /analysis
+          - generic [aria-hidden] [ref=e31]: →
+      - generic [ref=e32]:
+        - link "21 Οκτ 2026 Ετήσια αναφορά FireWatch 2026 Οι απευθείας αναθέσεις, το ζήτημα με τις κατατμήσεις συμβάσεων, η καθυστέρηση στον προγραμματισμό των προληπτικών έργων. Διαβάστε την αναφορά" [ref=e33] [cursor=pointer]:
+          - /url: /analysis/yearly_report
+          - time [ref=e35]: 21 Οκτ 2026
+          - heading "Ετήσια αναφορά FireWatch 2026" [level=2] [ref=e36]
+          - paragraph [ref=e37]: Οι απευθείας αναθέσεις, το ζήτημα με τις κατατμήσεις συμβάσεων, η καθυστέρηση στον προγραμματισμό των προληπτικών έργων.
+          - generic [ref=e38]:
+            - generic [ref=e39]: Διαβάστε την αναφορά
+            - generic [aria-hidden] [ref=e40]: ↗
+        - list [ref=e41]:
+          - listitem [ref=e42]:
+            - link "Αντιπυρική περίοδος 2026 03 Νοε 2026 PDF Ανασκόπηση Αντιπυρικής Περιόδου 2026" [ref=e43] [cursor=pointer]:
+              - /url: https://wwfeu.awsassets.panda.org/downloads/anaskopisi2026f2.pdf
+              - generic [ref=e44]:
+                - generic [ref=e45]: Αντιπυρική περίοδος 2026
+                - time [ref=e46]: 03 Νοε 2026
+                - generic [ref=e47]: PDF
+              - heading "Ανασκόπηση Αντιπυρικής Περιόδου 2026" [level=3] [ref=e48]
+              - generic [aria-hidden] [ref=e49]: ↗
+          - listitem [ref=e50]:
+            - link "Δυτική Αττική 12 Σεπ 2026 Εξερευνήστε το δίκτυο συμβάσεων έργων AntiNERO" [ref=e51] [cursor=pointer]:
+              - /url: /analysis/antinero-west-attica
+              - generic [ref=e52]:
+                - generic [ref=e53]: Δυτική Αττική
+                - time [ref=e54]: 12 Σεπ 2026
+              - heading "Εξερευνήστε το δίκτυο συμβάσεων έργων AntiNERO" [level=3] [ref=e55]
+              - generic [aria-hidden] [ref=e56]: ↗
+          - listitem [ref=e57]:
+            - link "AntiNERO / Δυτική Αττική 14 Σεπ 2026 Πώς επηρέασαν τα AntiNERO έργα τη μεγάλη πυρκαγιά της Δυτικής Αττικής το 2026;" [ref=e58] [cursor=pointer]:
+              - /url: /analysis/west-attica-fire-2026/
+              - generic [ref=e59]:
+                - generic [ref=e60]: AntiNERO / Δυτική Αττική
+                - time [ref=e61]: 14 Σεπ 2026
+              - heading "Πώς επηρέασαν τα AntiNERO έργα τη μεγάλη πυρκαγιά της Δυτικής Αττικής το 2026;" [level=3] [ref=e62]
+              - generic [aria-hidden] [ref=e63]: ↗
+    - region "Φόρτωση χάρτη καμμένων εκτάσεων" [ref=e64]:
+      - generic [ref=e65]:
+        - generic [ref=e66]: Χάρτης
+        - heading "Οι καμμένες εκτάσεις στην Ελλάδα από την αρχή του έτους μέχρι σήμερα." [level=2] [ref=e67]
+        - paragraph [ref=e68]:
+          - text: Ο χάρτης απεικονίζει τις καμμένες εκτάσεις στην επικράτεια όπως αυτές καταγράφονται από την ευρωπαίκή υπηρεσία
+          - link "Copernicus EFFIS" [ref=e69] [cursor=pointer]:
+            - /url: https://forest-fire.emergency.copernicus.eu/
+          - text: .
+      - generic [ref=e70]:
+        - status [ref=e71]:
+          - generic [ref=e76]:
+            - strong [ref=e77]: Φόρτωση δεδομένων
+            - paragraph [ref=e78]: Ανακτώνται οι νεότερες εγγραφές και προετοιμάζεται ο χάρτης.
+        - generic [ref=e80]: Καμένη έκταση Copernicus EFFIS
+    - generic [ref=e83]:
+      - generic [ref=e85]:
+        - generic [ref=e86]: Εκτίμηση δαπανών δημοσιων συμβασεων για προληψη και αντιμετωπιση δασικων πυρκαγιων
+        - generic [ref=e88]:
+          - img "Σωρευτική πορεία δαπανών ανά έτος" [ref=e89]
+          - generic [aria-hidden]:
+            - generic: 0 €
+            - generic: 1 €
+            - generic: 1 €
+          - generic [aria-hidden]:
+            - generic: 01 Ιαν
+            - generic: 01 Μαϊ
+            - generic: 01 Αυγ
+            - generic: 31 Δεκ
+        - generic [ref=e90]:
+          - generic [ref=e91]: "2026"
+          - generic [ref=e93]: "2025"
+          - generic [ref=e95]: "2024"
+      - generic [ref=e98]:
+        - generic [ref=e99]: Δαπάνες
+        - generic [ref=e100]: …
+        - generic [ref=e101]:
+          - generic [ref=e102]:
+            - generic [ref=e103]: Σύγκριση με 2025
+            - strong [ref=e104]: …
+          - generic [ref=e105]:
+            - generic [ref=e106]: Σύγκριση με 2024
+            - strong [ref=e107]: …
+          - generic [ref=e108]:
+            - generic [ref=e109]: Συχνότερη διαδικασία ανάθεσης
+            - strong [ref=e110]: …
+          - generic [ref=e111]:
+            - generic [ref=e112]: Συχνότερες Εργασίες
+            - strong [ref=e113]: …
+    - region "Τελευταία ρεπορτάζ" [ref=e114]:
+      - generic [ref=e115]:
+        - generic [ref=e116]: τελευταία
+        - strong [ref=e117]:
+          - text: Οι πιο πρόσφατες συμβάσεις (
+          - link "Kεντρικό Ηλεκτρονικό Μητρώο Δημοσίων Συμβάσεων" [ref=e118] [cursor=pointer]:
+            - /url: https://portal.eprocurement.gov.gr/webcenter/portal/TestPortal
+          - text: ) και αποφάσεις (
+          - link "Διαύγεια" [ref=e119] [cursor=pointer]:
+            - /url: https://diavgeia.gov.gr/
+          - text: ) Δήμων, Υπουργείων και άλλων φορέων που αφορούν στην πρόληψη και αντιμετώπιση δασικών πυρκαγιών.
+        - link "Δες όλες τις συμβάσεις" [ref=e120] [cursor=pointer]:
+          - /url: /contracts
+        - link "Δες όλες τις αποφάσεις" [ref=e121] [cursor=pointer]:
+          - /url: /diavgeia
+        - generic "Πλοήγηση πρόσφατων συμβάσεων και αποφάσεων Διαύγειας" [ref=e122]:
+          - button "Προηγούμενη σύμβαση ή απόφαση Διαύγειας" [disabled]: ‹
+          - button "Επόμενη σύμβαση ή απόφαση Διαύγειας" [disabled]: ›
+      - status [ref=e124]:
+        - generic [ref=e129]:
+          - strong [ref=e130]: Φόρτωση δεδομένων
+          - paragraph [ref=e131]: Ανακτώνται οι πιο πρόσφατες συμβάσεις και αποφάσεις Διαύγειας.
+    - region "Φόρτωση χρηματοδότησης" [ref=e132]:
+      - status [ref=e133]:
+        - generic [ref=e138]:
+          - strong [ref=e139]: Φόρτωση δεδομένων
+          - paragraph [ref=e140]: Φόρτωση χρηματοδότησης
+    - region "Φόρτωση featured records" [ref=e141]:
+      - status [ref=e142]:
+        - generic [ref=e147]:
+          - strong [ref=e148]: Φόρτωση δεδομένων
+          - paragraph [ref=e149]: Φόρτωση featured records
+    - region "Φόρτωση οργανισμών" [ref=e150]:
+      - status [ref=e151]:
+        - generic [ref=e156]:
+          - strong [ref=e157]: Φόρτωση δεδομένων
+          - paragraph [ref=e158]: Φόρτωση οργανισμών
+    - region "Φόρτωση περιφέρειας" [ref=e159]:
+      - status [ref=e160]:
+        - generic [ref=e165]:
+          - strong [ref=e166]: Φόρτωση δεδομένων
+          - paragraph [ref=e167]: Φόρτωση περιφέρειας
+    - generic [ref=e168]:
+      - generic [ref=e169]:
+        - generic [ref=e170]: Σχετικά με το FireWatch
+        - heading "Παρατηρητήριο για τις δασικές πυρκαγιές" [level=2] [ref=e171]
+        - paragraph [ref=e172]: Ανεξάρτητη πλατφόρμα που στοχεύει αφενός στην καταγραφή των δημοσίων συμβάσεων που σχετίζονται με την πρόληψη και αντιμετώπιση δασικών πυρκαγιών και αφετέρου στην παρακολούθηση των πυρκαγιών στην Ελλάδα.
+        - paragraph [ref=e173]: Η ενημέρωση των δεδομένων γίνεται αυτοματοποιημένα, επομένως ενδέχεται να υπάρχουν λάθη ή παραλείψεις. Εάν εντοπίσετε κάποιο πρόβλημα με τα δεδομένα, στείλτε ένα μέιλ στο troboukis[at]gmail[dot]com
+        - generic [ref=e174]:
+          - generic [ref=e175]:
+            - heading "Ευχαριστίες" [level=3] [ref=e176]
+            - link "MapTiler" [ref=e177] [cursor=pointer]:
+              - /url: https://www.maptiler.com/
+              - img "MapTiler logo" [ref=e178]
+          - paragraph [ref=e179]:
+            - text: Η
+            - link "MapTiler" [ref=e180] [cursor=pointer]:
+              - /url: https://www.maptiler.com/
+            - text: υποστηρίζει ευγενικά το FireWatch, επιτρέποντάς μας να χρησιμοποιούμε στους χάρτες την υπηρεσία hillshade χωρίς κόστος. Η υποστήριξη αυτή είναι ιδιαίτερα πολύτιμη για πρωτοβουλίες που προωθούν τη διαφάνεια, τη λογοδοσία και τη δημοσιογραφία προς όφελος του δημοσίου συμφέροντος.
+      - generic [ref=e181]:
+        - figure "Εικόνα από Nano Banana 2" [ref=e182]:
+          - img "FireWatch cover" [ref=e183]
+        - generic [ref=e185]:
+          - generic [ref=e186]:
+            - generic [ref=e187]: ΠΟΙΟΣ
+            - strong [ref=e188]:
+              - link "Θανάσης Τρομπούκης" [ref=e189] [cursor=pointer]:
+                - /url: https://troboukis.gr
+            - generic [ref=e190]: Δημοσιογράφος
+          - generic [ref=e191]:
+            - generic [ref=e192]: ΠΩΣ
+            - strong [ref=e193]: Διαβάστε το σκεπτικό συλλογής και επεξεργασίας των δεδομένων καθώς και τον κώδικα ανάπτυξής της εφαρμογής
+            - link "Μεθοδολογία" [ref=e195] [cursor=pointer]:
+              - /url: https://github.com/troboukis/2026_fire_protection/blob/main/Methodology.md
+            - link "Github repository" [ref=e197] [cursor=pointer]:
+              - /url: https://github.com/troboukis/2026_fire_protection
+            - link "Ανοιχτά δεδομένα (CSV)" [ref=e199] [cursor=pointer]:
+              - /url: https://github.com/troboukis/2026_fire_protection/tree/main/data/open_data
+          - generic [ref=e200]:
+            - generic [ref=e201]: ΓΙΑΤΙ
+            - strong [ref=e202]: Διότι η λογοδοσία είναι θεμέλιο της δημοκρατίας
+          - strong [ref=e204]: Η παρούσα εφαρμογή είναι προϊόν συνεργασίας ανθρώπινης και τεχνητής νοημοσύνης
+          - generic [ref=e205]:
+            - generic [ref=e206]: ΔΗΜΟΣΙΕΥΜΑΤΑ
+            - strong [ref=e207]: Το FireWatch στα μέσα ενημέρωσης
+            - link "Άρθρα, συνεντεύξεις και εμφανίσεις →" [ref=e209] [cursor=pointer]:
+              - /url: /media
+  - contentinfo [ref=e210]:
+    - text: © 2026 FireWatch ·
+    - link "Thanasis Troboukis" [ref=e211] [cursor=pointer]:
+      - /url: https://troboukis.gr/
+    - text: ·
+    - link "Όροι χρήσης" [ref=e212] [cursor=pointer]:
+      - /url: /terms
+    - text: ·
+    - link "Απόρρητο & cookies" [ref=e213] [cursor=pointer]:
+      - /url: /privacy
+    - text: ·
+    - button "Ρυθμίσεις cookies" [ref=e214] [cursor=pointer]

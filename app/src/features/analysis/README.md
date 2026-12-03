@@ -7,11 +7,11 @@ The `/analysis` section is organized by published analysis so page copy, UI, dat
 - `catalog/AnalysisPage.tsx`: cards shown at `/analysis`.
 - `catalog/AnalysisCard.tsx`: shared catalog card, including the image slot and publication date.
 - `catalog/fireSeasonReview.ts`: shared title, description, PDF link, cover image and publication date for the 2026 fire-season retrospective.
-- `catalog/AnalysisPromo.tsx` and `catalog/AnalysisPromo.css`: animated homepage banner, starting with the fire-season retrospective and alternating the published analyses with pause/manual controls and reduced-motion support.
+- `catalog/AnalysisPromo.tsx` and `catalog/AnalysisPromo.css`: static homepage banner. The first item is featured with description and call to action; the others are listed beside it with topic label and date. Current order (editorial choice): yearly report (featured), fire-season retrospective, AntiNERO contract network, West Attica fire analysis, plus an "all analyses" link to `/analysis`. No automatic rotation; columns stack below 760px. Reorder the `items` array to change the featured analysis.
 - `catalog/AnalysisCatalog.css` and `catalog/AnalysisCard.css`: catalog layout and card styling.
 - `app/analysis/index.html`: prerendered shell for `/analysis` with SEO meta tags and a crawlable summary (search engines and LLM crawlers) listing every published analysis, including AntiNERO. Registered as a Vite build input (`vite.config.ts`) and a Vercel rewrite (`vercel.json`), same as the statistics and AntiNERO pages below. Update it whenever an analysis is added to or removed from the catalog.
 
-The published catalog order is newest to oldest: the methodology guide, the fire-season retrospective, the yearly financial report, the West Attica interactive fire analysis, the AntiNERO contract network, then statistics.
+The catalog automatically sorts cards by publication date, newest first: the yearly financial report, the methodology guide, the fire-season retrospective, the West Attica interactive fire analysis, then the AntiNERO contract network. Cards without a displayed publication date, such as statistics, appear last. This order applies in both languages.
 
 The statistics card shows `↻ Τα δεδομένα ενημερώνονται αυτόματα` instead of its first publication date; the historical provenance below is retained.
 
@@ -24,7 +24,7 @@ Publication dates use the first introduction of each analysis, checked against G
 | West Attica interactive fire analysis | 2026-09-14 | [First standalone page, assets and sitemap entry](https://github.com/troboukis/2026_fire_protection/commit/0e5bc259ba81ec54fc2d62d31dd641b5d185c381). Its catalog card was added on [2026-09-22](https://github.com/troboukis/2026_fire_protection/commit/78007ef01d029c598470cce9967bffc9c790fa8b). |
 | Statistical analysis | 2026-02-27 | [First `ContractAnalysis` component, rendered on the homepage](https://github.com/troboukis/2026_fire_protection/commit/3a00707969c903fb16d53dcc747a261e0ae7056f). It moved to `/analysis` on [2026-03-08](https://github.com/troboukis/2026_fire_protection/commit/1c0b5424969a63597b02b55065409d45e22390fa), then `/analysis/statistics` on [2026-09-12](https://github.com/troboukis/2026_fire_protection/commit/4a6c5f5eb2c6ad07b496282f68a13946a6fb197b). |
 | AntiNERO West Attica contract network | 2026-09-12 | [First page and catalog card](https://github.com/troboukis/2026_fire_protection/commit/4a6c5f5eb2c6ad07b496282f68a13946a6fb197b). |
-| Yearly financial report 2026 | 2026-10-21 | [First report implementation](https://github.com/troboukis/2026_fire_protection/commit/fdc6206bbca01cf7ebe4870be5d5808ef2a018cf). |
+| Yearly financial report 2026 | 2026-11-21 | Publication date requested by the user; [first report implementation](https://github.com/troboukis/2026_fire_protection/commit/fdc6206bbca01cf7ebe4870be5d5808ef2a018cf). |
 
 ## Methodology guide
 

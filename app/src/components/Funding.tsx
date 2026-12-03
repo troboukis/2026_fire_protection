@@ -67,9 +67,15 @@ export default function Funding({ currentYear, anchorId = 'funding' }: FundingPr
     const values = fundingHistory.map((entry) => entry.totalAmount).filter((value) => Number.isFinite(value))
     return values.length > 0 ? Math.max(1, ...values) : 1
   }, [fundingHistory])
-  const fundingProgressPct = useMemo(() => {
-    if (!Number.isFinite(fundingData.currentTotal) || fundingData.currentTotal <= 0) return 0
-    return Math.max(0, Math.min(100, (fundingData.currentSpendAmount / fundingData.currentTotal) * 100))
+  // The scale ends at the larger of funding and spending, so spending above the
+  // funding stays visible instead of being clipped at 100%.
+  const fundingProgress = useMemo(() => {
+    const total = fundingData.currentTotal
+    const spend = Math.max(0, Number.isFinite(fundingData.currentSpendAmount) ? fundingData.currentSpendAmount : 0)
+    if (!Number.isFinite(total) || total <= 0) return { fillPct: 0, markerPct: null }
+    if (spend <= total) return { fillPct: (spend / total) * 100, markerPct: null }
+    const markerPct = (total / spend) * 100
+    return { fillPct: markerPct, markerPct }
   }, [fundingData])
   const fundingChartTicks = [1, 0.5, 0]
   const fundingDeltaPct = useMemo(() => {
@@ -121,16 +127,36 @@ export default function Funding({ currentYear, anchorId = 'funding' }: FundingPr
           >
             <div className="funding-hero__progress-divider" aria-hidden="true" />
             <p className="funding-hero__progress-value">{ui("Εκτίμηση δαπανών Δήμων μέχρι σήμερα: {{v0}}", { v0: formatEurCompactMillions(fundingData.currentSpendAmount, ui) })}</p>
-            <div className="funding-hero__progress-track" aria-hidden="true">
-              <div
-                className="funding-hero__progress-fill"
-                style={{ width: `${fundingProgressPct}%` }}
-              />
+            <div className="funding-hero__progress-bar" aria-hidden="true">
+              <div className="funding-hero__progress-track">
+                <div
+                  className={`funding-hero__progress-fill${fundingProgress.markerPct == null ? '' : ' funding-hero__progress-fill--capped'}`}
+                  style={{ width: `${fundingProgress.fillPct}%` }}
+                />
+                {fundingProgress.markerPct == null ? null : (
+                  <div
+                    className="funding-hero__progress-over"
+                    style={{ left: `${fundingProgress.markerPct}%`, width: `${100 - fundingProgress.markerPct}%` }}
+                  />
+                )}
+              </div>
+              {fundingProgress.markerPct == null ? null : (
+                <div className="funding-hero__progress-marker" style={{ left: `${fundingProgress.markerPct}%` }} />
+              )}
             </div>
-            <div className="funding-hero__progress-labels" aria-hidden="true">
-              <span>0 €</span>
-              <span>{formatEurCompactMillions(fundingData.currentTotal, ui)}</span>
-            </div>
+            {fundingProgress.markerPct == null ? (
+              <div className="funding-hero__progress-labels" aria-hidden="true">
+                <span>0 €</span>
+                <span>{formatEurCompactMillions(fundingData.currentTotal, ui)}</span>
+              </div>
+            ) : (
+              <div className="funding-hero__progress-labels funding-hero__progress-labels--over" aria-hidden="true">
+                <span>0 €</span>
+                <span className="funding-hero__progress-marker-label" style={{ left: `${fundingProgress.markerPct}%` }}>
+                  {formatEurCompactMillions(fundingData.currentTotal, ui)}
+                </span>
+              </div>
+            )}
           </div>
 
           <div className="hero-subgrid funding-hero__subgrid">

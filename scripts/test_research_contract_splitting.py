@@ -4,6 +4,7 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 import hashlib
+import json
 import sys
 
 import pytest
@@ -110,3 +111,113 @@ def test_source_verified_identity_links_contracts_without_changing_original_vat(
     assert first['beneficiary_vat_number'] == '6907014166'
     assert first['contractor_vat_normalized'] == '987654321'
     assert result['counts']['source_verified_identities'] == 1
+
+
+def case_review(data, decisions, ids=None):
+    return {'year': 2026, 'catalogue': [
+        {'group_id': (ids or {}).get(g['group_id'], g['group_id']),
+         'authority_identity': g['authority_identity'], 'contractor_vat': g['contractor_vat'],
+         'references': [r['reference_number'] for r in g['rows']]} for g in data['groups']],
+        'decisions': decisions}
+
+
+def test_case_subset_recalculates_counts_totals_and_pairs_and_preserves_input():
+    original = analyse(contract(1), contract(2), contract(3))
+    refs = [r['reference_number'] for r in original['groups'][0]['rows']]
+    decision = {'group_id': 24, 'reviewer': 'user', 'action': 'retain',
+                'expected_references': refs, 'retained_references': refs[1:], 'reason': 'Διαφορετικό έργο'}
+    result = research.apply_case_reviews(original, case_review(original, [decision], {1: 24}))
+    group = result['groups'][0]
+    assert group['group_id'] == 24
+    assert result['counts']['grouped_contracts'] == group['count'] == 2
+    assert group['total_without_vat'] == Decimal('60000')
+    assert len(group['pairs']) == 1
+    assert len(original['groups'][0]['rows']) == 3
+    assert result['case_review_exclusions'][0]['reference'] == refs[0]
+
+
+def test_whole_case_exclusion_keeps_other_case_number_and_original_history():
+    original = analyse(contract(1), contract(2), contract(3, organization_vat_number='222222222'),
+                       contract(4, organization_vat_number='222222222'))
+    last = original['groups'][1]
+    decision = {'group_id': 30, 'reviewer': 'user', 'action': 'exclude',
+                'expected_references': [r['reference_number'] for r in last['rows']], 'reason': 'Όχι κατάτμηση'}
+    result = research.apply_case_reviews(original, case_review(original, [decision], {1: 24, 2: 30}))
+    assert [g['group_id'] for g in result['groups']] == [24]
+    assert result['automatic_screen_counts']['qualifying_groups'] == 2
+    assert len(result['case_review_exclusions']) == 2
+
+
+def test_assistant_review_cannot_silently_discard_explicit_user_selection():
+    original = analyse(contract(1), contract(2))
+    refs = [r['reference_number'] for r in original['groups'][0]['rows']]
+    decisions = [dict(group_id=1, reviewer='user', action='retain', expected_references=refs,
+                      retained_references=refs, reason='Κράτησέ τα'),
+                 dict(group_id=1, reviewer='assistant', action='exclude', expected_references=refs, reason='Αλλαγή')]
+    with pytest.raises(ValueError, match='κράτησε ρητά'):
+        research.apply_case_reviews(original, case_review(original, decisions))
+
+
+def test_case_review_is_invalidated_when_contract_set_changes():
+    original = analyse(contract(1), contract(2))
+    review = case_review(original, [])
+    review['catalogue'][0]['references'].append('26SYMV000000003')
+    with pytest.raises(ValueError, match='Άλλαξαν οι συμβάσεις'):
+        research.apply_case_reviews(original, review)
+
+
+def test_pending_case_is_separate_from_the_main_list():
+    original = analyse(contract(1), contract(2))
+    refs = [r['reference_number'] for r in original['groups'][0]['rows']]
+    decision = dict(group_id=1, reviewer='assistant', action='pending', expected_references=refs,
+                    retained_references=refs, reason='Χρειάζονται τεχνικές προδιαγραφές')
+    result = research.apply_case_reviews(original, case_review(original, [decision]))
+    assert result['groups'] == []
+    assert result['counts']['qualifying_groups'] == result['counts']['grouped_contracts'] == 0
+    assert result['counts']['pending_groups'] == 1
+    assert result['counts']['pending_contracts'] == 2
+    assert result['pending_groups'][0]['group_id'] == 1
+
+
+def test_document_net_value_overrides_mislabelled_gross_only_in_research(tmp_path):
+    original = analyse(contract(1, amount_without_vat=Decimal('29611.20')), contract(2))
+    refs = [r['reference_number'] for r in original['groups'][0]['rows']]
+    evidence = tmp_path / 'contract.pdf'
+    evidence.write_bytes(b'PDF source evidence')
+    document = {'reference': refs[0], 'path': str(evidence),
+                'sha256': hashlib.sha256(evidence.read_bytes()).hexdigest(), 'pages': [2]}
+    decision = dict(group_id=1, reviewer='assistant', action='retain', expected_references=refs,
+                    retained_references=refs, reason='Ποσό με ΦΠΑ στη θέση του καθαρού', documents=[document],
+                    field_corrections=[{'reference': refs[0], 'field': 'amount_without_vat',
+                                        'before': '29611.20', 'after': '23880.00', 'source_page': 2}])
+    result = research.apply_case_reviews(original, case_review(original, [decision]))
+    assert result['groups'][0]['total_without_vat'] == Decimal('53880.00')
+    assert result['groups'][0]['rows'][0]['database_amount_without_vat'] == Decimal('29611.20')
+    assert original['groups'][0]['rows'][0]['amount_without_vat'] == Decimal('29611.20')
+
+
+def test_document_value_correction_without_source_evidence_is_rejected():
+    original = analyse(contract(1), contract(2))
+    refs = [r['reference_number'] for r in original['groups'][0]['rows']]
+    decision = dict(group_id=1, reviewer='assistant', action='retain', expected_references=refs,
+                    retained_references=refs, reason='Διόρθωση',
+                    field_corrections=[{'reference': refs[0], 'field': 'amount_without_vat',
+                                        'before': '30000', 'after': '24000', 'source_page': 2}])
+    with pytest.raises(ValueError, match='ελεγμένη σελίδα'):
+        research.apply_case_reviews(original, case_review(original, [decision]))
+
+
+def test_ministry_review_keeps_every_screened_contract_per_contractor():
+    review = json.loads((ROOT / 'state/research/contract-splitting-2026-12-02/posting-review.json').read_text())['case_reviews']
+    catalogue = [g for g in review['catalogue'] if g['authority_identity'] == 'vat:996673084']
+    assert {g['group_id'] for g in catalogue} == {1, 5, 14, 15, 18, 29}
+    assert sum(len(g['references']) for g in catalogue) == 50
+    for group in catalogue:
+        decisions = [d for d in review['decisions'] if d['group_id'] == group['group_id']]
+        assert len(decisions) == 1
+        decision = decisions[0]
+        assert decision['reviewer'] == 'user'
+        assert decision['action'] == 'retain'
+        assert set(decision['retained_references']) == set(group['references'])
+        assert decision['presentation'] == 'authority_contractor'
+        assert not decision.get('subcases')

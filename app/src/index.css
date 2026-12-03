@@ -2029,6 +2029,50 @@ main {
   color: var(--ink-faint);
 }
 
+/* Spending above the funding: the scale ends at the spending total, a marker
+   shows where the funding ends and the excess is drawn darker and hatched. */
+.funding-hero__progress-bar {
+  position: relative;
+}
+
+.funding-hero__progress-fill--capped {
+  border-radius: 0;
+}
+
+.funding-hero__progress-over {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    #8f2614 0 3px,
+    rgba(211, 72, 45, 0.92) 3px 5px
+  );
+  animation: funding-hero-progress-fill 400ms ease-out 900ms backwards;
+}
+
+.funding-hero__progress-marker {
+  position: absolute;
+  top: -0.22rem;
+  bottom: -0.22rem;
+  width: 2px;
+  background: var(--ink);
+  transform: translateX(-50%);
+}
+
+.funding-hero__progress-labels--over {
+  position: relative;
+}
+
+.funding-hero__progress-marker-label {
+  position: absolute;
+  top: 0;
+  transform: translateX(-100%);
+  padding-right: 0.3rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
 .funding-hero__headline {
   display: flex;
   align-items: baseline;

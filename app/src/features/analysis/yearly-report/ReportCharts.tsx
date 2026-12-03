@@ -82,14 +82,21 @@ export function Legend({ series }: { series: Series[] }) {
 
 export type TableColumn = { key: string; label: string; numeric?: boolean }
 
-export function DataTable({ columns, rows, caption }: { columns: TableColumn[]; rows: Record<string, ReactNode>[]; caption: string }) {
+export function DataTable({ columns, rows, caption, summary, className, id }: {
+  columns: TableColumn[]
+  rows: Record<string, ReactNode>[]
+  caption?: string
+  summary?: string
+  className?: string
+  id?: string
+}) {
   const ui = useOverviewUi()
   return (
-    <details className="yr-table">
-      <summary>{ui("Δείτε τα δεδομένα του γραφήματος")}</summary>
+    <details id={id} className={className ? `yr-table ${className}` : 'yr-table'}>
+      <summary>{summary ?? ui("Δείτε τα δεδομένα του γραφήματος")}</summary>
       <div className="yr-table__scroll">
         <table>
-          <caption>{caption}</caption>
+          {caption && <caption>{caption}</caption>}
           <thead><tr>{columns.map(column => <th key={column.key} scope="col" className={column.numeric ? 'is-numeric' : undefined}>{column.label}</th>)}</tr></thead>
           <tbody>
             {rows.map((row, index) => (
