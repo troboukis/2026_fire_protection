@@ -1,13 +1,13 @@
 {
  "meta": {
-  "built_at": "2026-12-04T16:21:57+00:00",
-  "database_now": "2026-12-04T16:21:52.882775+00:00",
-  "snapshot_at": "2026-12-04T18:21:52+02:00",
-  "snapshot_date": "2026-12-04",
-  "snapshot_time": "18:21",
+  "built_at": "2026-12-05T02:40:32+00:00",
+  "database_now": "2026-12-05T02:40:14.339501+00:00",
+  "snapshot_at": "2026-12-05T04:40:13+02:00",
+  "snapshot_date": "2026-12-05",
+  "snapshot_time": "04:40",
   "report_year": 2026,
   "period_start": "2026-01-01",
-  "period_end": "2026-12-04",
+  "period_end": "2026-12-05",
   "year_complete": false,
   "latest_contract_signed": "2026-12-03",
   "latest_payment_published": "2026-12-04",
@@ -742,8 +742,8 @@
  "ytd": [
   {
    "year": 2024,
-   "contracts": 1940,
-   "amount": 303903015.68,
+   "contracts": 1943,
+   "amount": 303938015.68,
    "by_group": [
     {
      "group": "Υπουργεία",
@@ -762,8 +762,8 @@
     },
     {
      "group": "Λοιποί φορείς",
-     "contracts": 266,
-     "amount": 15707392.0
+     "contracts": 269,
+     "amount": 15742392.0
     }
    ],
    "by_prevention": [
@@ -776,47 +776,47 @@
     {
      "class": "Πρόληψη",
      "code": 1,
-     "contracts": 1232,
-     "amount": 227505329.6
+     "contracts": 1233,
+     "amount": 227522829.6
     },
     {
      "class": "Χωρίς σαφή κατάταξη",
      "code": 2,
-     "contracts": 355,
-     "amount": 31314296.46
+     "contracts": 356,
+     "amount": 31325796.46
     },
     {
      "class": "Χωρίς ταξινόμηση ακόμη",
      "code": null,
-     "contracts": 61,
-     "amount": 19496961.72
+     "contracts": 62,
+     "amount": 19502961.72
     }
    ]
   },
   {
    "year": 2025,
-   "contracts": 2397,
-   "amount": 307293374.67,
+   "contracts": 2403,
+   "amount": 307356299.67,
    "by_group": [
     {
      "group": "Υπουργεία",
-     "contracts": 400,
-     "amount": 207283845.81
+     "contracts": 401,
+     "amount": 207290445.81
     },
     {
      "group": "Δήμοι",
-     "contracts": 1108,
-     "amount": 37932324.8
+     "contracts": 1111,
+     "amount": 37956949.8
     },
     {
      "group": "Περιφέρειες",
-     "contracts": 578,
-     "amount": 11311315.58
+     "contracts": 579,
+     "amount": 11341015.58
     },
     {
      "group": "Λοιποί φορείς",
-     "contracts": 311,
-     "amount": 50765888.48
+     "contracts": 312,
+     "amount": 50767888.48
     }
    ],
    "by_prevention": [
@@ -829,20 +829,20 @@
     {
      "class": "Πρόληψη",
      "code": 1,
-     "contracts": 1338,
-     "amount": 221996994.93
+     "contracts": 1341,
+     "amount": 222039790.93
     },
     {
      "class": "Χωρίς σαφή κατάταξη",
      "code": 2,
-     "contracts": 453,
-     "amount": 36137630.78
+     "contracts": 455,
+     "amount": 36155759.78
     },
     {
      "class": "Χωρίς ταξινόμηση ακόμη",
      "code": null,
-     "contracts": 81,
-     "amount": 7452730.92
+     "contracts": 82,
+     "amount": 7454730.92
     }
    ]
   },
@@ -904,11 +904,11 @@
   "largest_decreases": [
    {
     "authority": "ΥΠΟΥΡΓΕΙΟ ΠΕΡΙΒΑΛΛΟΝΤΟΣ ΚΑΙ ΕΝΕΡΓΕΙΑΣ",
-    "contracts_previous": 89,
+    "contracts_previous": 90,
     "contracts_current": 87,
-    "amount_previous": 153429442.79,
+    "amount_previous": 153436042.79,
     "amount_current": 67379095.45,
-    "change": -86050347.34
+    "change": -86056947.34
    },
    {
     "authority": "ΥΠΟΥΡΓΕΙΟ ΚΛΙΜΑΤΙΚΗΣ ΚΡΙΣΗΣ ΚΑΙ ΠΟΛΙΤΙΚΗΣ ΠΡΟΣΤΑΣΙΑΣ",
