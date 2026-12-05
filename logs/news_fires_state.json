@@ -1,13 +1,15 @@
 {
   "sources": {
     "kathimerini": {
-      "url": "https://www.kathimerini.gr/world/564633868/sarof-esties-anisychias-se-eyflekto-topio-40-chronia-meta-to-tsernompil/",
-      "title": "Σαρόφ: Εστίες ανησυχίας σε εύφλεκτο τοπίο, 40 χρόνια μετά το Τσερνόμπιλ",
-      "normalized_title": "ΣΑΡΟΦ: ΕΣΤΙΕΣ ΑΝΗΣΥΧΙΑΣ ΣΕ ΕΥΦΛΕΚΤΟ ΤΟΠΙΟ, 40 ΧΡΟΝΙΑ ΜΕΤΑ ΤΟ ΤΣΕΡΝΟΜΠΙΛ",
+      "url": "https://www.kathimerini.gr/culture/tv/564632650/i-mageia-ton-christoygennon-pernaei-apo-tin-koyzina-toy-aki-petretziki/",
+      "title": "Η μαγεία των Χριστουγέννων περνάει από την κουζίνα του Ακη Πετρετζίκη!",
+      "normalized_title": "Η ΜΑΓΕΙΑ ΤΩΝ ΧΡΙΣΤΟΥΓΕΝΝΩΝ ΠΕΡΝΑΕΙ ΑΠΟ ΤΗΝ ΚΟΥΖΙΝΑ ΤΟΥ ΑΚΗ ΠΕΤΡΕΤΖΙΚΗ!",
       "seen_urls": [
-        "https://www.kathimerini.gr/world/564633868/sarof-esties-anisychias-se-eyflekto-topio-40-chronia-meta-to-tsernompil/"
+        "https://www.kathimerini.gr/culture/tv/564632650/i-mageia-ton-christoygennon-pernaei-apo-tin-koyzina-toy-aki-petretziki/",
+        "https://www.kathimerini.gr/society/564635812/kakokairia-chionia-kai-sta-imioreina-tis-attikis-poies-perioches-tha-epireastoyn/",
+        "https://www.kathimerini.gr/visual/infographics/564634294/mparaz-agoron-akiniton-apo-toyrkoys-stin-ellada/"
       ],
-      "seen_at_utc": "2026-12-05T10:30:03.356062+00:00"
+      "seen_at_utc": "2026-12-05T10:51:11.467441+00:00"
     },
     "news247": {
       "url": "https://www.news247.gr/politiki/androulakis-oi-epta-desmefseis-tou-pasok-gia-tis-mikromesaies-epixeiriseis/",
@@ -1259,32 +1261,36 @@
       "seen_at_utc": "2026-07-13T16:41:36.396004+00:00"
     },
     "protothema": {
-      "url": "https://www.protothema.gr/greece/article/1922168/nekros-20hronos-motosikletistis-meta-apo-sugrousi-me-autokinito-sti-thessaloniki/?utm_source=rss",
-      "title": "Νεκρός 20χρονος μοτοσικλετιστής μετά από σύγκρουση με αυτοκίνητο στη Θεσσαλονίκη",
-      "normalized_title": "ΝΕΚΡΟΣ 20ΧΡΟΝΟΣ ΜΟΤΟΣΙΚΛΕΤΙΣΤΗΣ ΜΕΤΑ ΑΠΟ ΣΥΓΚΡΟΥΣΗ ΜΕ ΑΥΤΟΚΙΝΗΤΟ ΣΤΗ ΘΕΣΣΑΛΟΝΙΚΗ",
+      "url": "https://www.protothema.gr/greece/article/1922174/diasosi-4-atomon-stin-parnitha-akinitopoiithikan-sta-hionia-sti-thesi-korufi-kuras/?utm_source=rss",
+      "title": "Διάσωση 4 ατόμων στην Πάρνηθα, ακινητοποιήθηκαν στα χιόνια στη θέση «Κορυφή Κυράς»",
+      "normalized_title": "ΔΙΑΣΩΣΗ 4 ΑΤΟΜΩΝ ΣΤΗΝ ΠΑΡΝΗΘΑ, ΑΚΙΝΗΤΟΠΟΙΗΘΗΚΑΝ ΣΤΑ ΧΙΟΝΙΑ ΣΤΗ ΘΕΣΗ «ΚΟΡΥΦΗ ΚΥΡΑΣ»",
       "seen_urls": [
-        "https://www.protothema.gr/greece/article/1922168/nekros-20hronos-motosikletistis-meta-apo-sugrousi-me-autokinito-sti-thessaloniki/?utm_source=rss"
+        "https://www.protothema.gr/greece/article/1922174/diasosi-4-atomon-stin-parnitha-akinitopoiithikan-sta-hionia-sti-thesi-korufi-kuras/?utm_source=rss",
+        "https://www.protothema.gr/greece/article/1922172/katatethike-sti-vouli-to-nomoshedio-gia-tin-anavathmisi-tis-upiresias-exoterikis-frourisis-se-enoplo-soma-asfaleias/?utm_source=rss"
       ],
-      "seen_at_utc": "2026-12-05T10:30:03.356173+00:00"
+      "seen_at_utc": "2026-12-05T10:51:11.467490+00:00"
     },
     "efsyn": {
-      "url": "https://www.efsyn.gr/ellada/1524292/erhetai-triimero-psyhris-eisvolis-hionia-mehri-tin-kifisia-tha-to-strosei-se-exi-periohes-me-hamilo-ypsometro/",
-      "title": "Έρχεται τριήμερο ψυχρής εισβολής: Χιόνια μέχρι την Κηφισιά – Θα το στρώσει σε έξι περιοχές με χαμηλό υψόμετρο",
-      "normalized_title": "ΕΡΧΕΤΑΙ ΤΡΙΗΜΕΡΟ ΨΥΧΡΗΣ ΕΙΣΒΟΛΗΣ: ΧΙΟΝΙΑ ΜΕΧΡΙ ΤΗΝ ΚΗΦΙΣΙΑ – ΘΑ ΤΟ ΣΤΡΩΣΕΙ ΣΕ ΕΞΙ ΠΕΡΙΟΧΕΣ ΜΕ ΧΑΜΗΛΟ ΥΨΟΜΕΤΡΟ",
+      "url": "https://www.efsyn.gr/oikonomia/1524306/espasan-ta-konter-oi-eisigmenes-kerdi-rekor-121-dis-eyro-kai-merismata-ano-ton-6-dis-sto-9mino/",
+      "title": "Έσπασαν τα «κοντέρ» οι εισηγμένες: Κέρδη ρεκόρ 12,1 δισ. ευρώ και μερίσματα άνω των 6 δισ. στο 9μηνο",
+      "normalized_title": "ΕΣΠΑΣΑΝ ΤΑ «ΚΟΝΤΕΡ» ΟΙ ΕΙΣΗΓΜΕΝΕΣ: ΚΕΡΔΗ ΡΕΚΟΡ 12,1 ΔΙΣ. ΕΥΡΩ ΚΑΙ ΜΕΡΙΣΜΑΤΑ ΑΝΩ ΤΩΝ 6 ΔΙΣ. ΣΤΟ 9ΜΗΝΟ",
       "seen_urls": [
-        "https://www.efsyn.gr/ellada/1524292/erhetai-triimero-psyhris-eisvolis-hionia-mehri-tin-kifisia-tha-to-strosei-se-exi-periohes-me-hamilo-ypsometro/"
+        "https://www.efsyn.gr/oikonomia/1524306/espasan-ta-konter-oi-eisigmenes-kerdi-rekor-121-dis-eyro-kai-merismata-ano-ton-6-dis-sto-9mino/",
+        "https://www.efsyn.gr/oikonomia/1524132/exagora-rekor-gia-tin-elliniki-amyntiki-viomihania-to-ntil-tis-safran-me-tin-theon/",
+        "https://www.efsyn.gr/ellada/1524301/thrinos-sti-thessaloniki-nekros-20hronos-motosikletistis-stin-polihni-meta-apo-sygkroysi-me-aytokinito/"
       ],
-      "seen_at_utc": "2026-12-05T10:30:03.356153+00:00"
+      "seen_at_utc": "2026-12-05T10:51:11.467478+00:00"
     },
     "in_gr": {
-      "url": "https://www.in.gr/2026/12/05/sports/football/champions-league/mpourouk-enopsei-aek-ean-nikisoume-tha-mpoume-dynamika-sti-diekdikisi-tis-prokrisis-vid/",
-      "title": "Μπουρούκ ενόψει ΑΕΚ: «Εάν νικήσουμε θα μπούμε δυναμικά στη διεκδίκηση της πρόκρισης» (vid)",
-      "normalized_title": "ΜΠΟΥΡΟΥΚ ΕΝΟΨΕΙ ΑΕΚ: «ΕΑΝ ΝΙΚΗΣΟΥΜΕ ΘΑ ΜΠΟΥΜΕ ΔΥΝΑΜΙΚΑ ΣΤΗ ΔΙΕΚΔΙΚΗΣΗ ΤΗΣ ΠΡΟΚΡΙΣΗΣ» (VID)",
+      "url": "https://www.in.gr/2026/12/05/english-edition/european-electricity-prices-surge-greece-also-under-pressure/",
+      "title": "European Electricity Prices Surge, Greece Also Under Pressure",
+      "normalized_title": "EUROPEAN ELECTRICITY PRICES SURGE, GREECE ALSO UNDER PRESSURE",
       "seen_urls": [
-        "https://www.in.gr/2026/12/05/sports/football/champions-league/mpourouk-enopsei-aek-ean-nikisoume-tha-mpoume-dynamika-sti-diekdikisi-tis-prokrisis-vid/"
+        "https://www.in.gr/2026/12/05/english-edition/european-electricity-prices-surge-greece-also-under-pressure/",
+        "https://www.in.gr/2026/12/05/greece/volos-ti-leei-o-pateras-tou-19xronou-pou-dextike-epithesi-apo-zeygari-se-gymnastirio/"
       ],
-      "seen_at_utc": "2026-12-05T10:30:03.356110+00:00"
+      "seen_at_utc": "2026-12-05T10:51:11.467457+00:00"
     }
   },
-  "updated_at_utc": "2026-12-05T10:30:03.356233+00:00"
+  "updated_at_utc": "2026-12-05T10:51:11.467531+00:00"
 }
