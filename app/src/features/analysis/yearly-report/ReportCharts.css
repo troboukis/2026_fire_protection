@@ -1,0 +1,123 @@
+/* Shared report charts: identical rendering in the yearly report and Statistics. */
+
+.yr-plot {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.yr-plot svg {
+  display: block;
+  overflow: visible;
+}
+
+.yr-plot text {
+  font-family: var(--font-mono);
+}
+
+.yr-axis-label {
+  font-size: 10.5px;
+  fill: var(--ink-faint);
+}
+
+.yr-axis-title {
+  font-size: 11px;
+  fill: var(--ink-soft);
+}
+
+.yr-value-label {
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--ink-soft);
+}
+
+.yr-row-label {
+  font-family: var(--font-sans) !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  fill: var(--ink-soft);
+}
+
+.yr-inbar-label {
+  font-size: 11px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.yr-grid {
+  stroke: var(--yr-grid, #e3ded3);
+  stroke-width: 1;
+}
+
+.yr-baseline {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.yr-band rect {
+  fill: var(--yr-band);
+}
+
+.yr-band text {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  fill: var(--accent);
+}
+
+.yr-threshold {
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.yr-threshold-label {
+  font-size: 10.5px;
+  fill: var(--ink);
+}
+
+.yr-hit {
+  fill: transparent;
+}
+
+.yr-mark {
+  cursor: default;
+  outline: none;
+}
+
+.yr-mark:hover .yr-hit,
+.yr-mark:focus-visible .yr-hit {
+  fill: rgba(17, 17, 17, 0.04);
+}
+
+.yr-mark:focus-visible path,
+.yr-mark:focus-visible rect:not(.yr-hit) {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.yr-tooltip {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  gap: 0.15rem;
+  min-width: 9rem;
+  max-width: 17rem;
+  padding: 0.5rem 0.65rem;
+  transform: translate(-50%, calc(-100% - 8px));
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  pointer-events: none;
+  box-shadow: var(--shadow-paper);
+}
+
+.yr-tooltip strong {
+  font-weight: 600;
+}
+
+.yr-tooltip span {
+  color: #d8d3c8;
+  font-variant-numeric: tabular-nums;
+}
+

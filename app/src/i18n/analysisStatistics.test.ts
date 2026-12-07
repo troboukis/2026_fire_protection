@@ -7,6 +7,7 @@ import { getOverviewUi } from './overview'
 import { analysisMonthLabel } from './analysisFormatting'
 import StatisticalAnalysis from '../features/analysis/statistics/StatisticalAnalysis'
 import DirectAwardHistogram from '../features/analysis/statistics/DirectAwardHistogram'
+import { ColumnChart } from '../features/analysis/yearly-report/ReportCharts'
 import { BarChart } from '../features/analysis/statistics/AnalysisCharts'
 import { buildAnalysisDataFromRows, CURRENT_YEAR, type SectionRow } from '../features/analysis/statistics/analysisData'
 
@@ -56,6 +57,12 @@ describe('localized statistical analysis using unchanged procurement data', () =
     expect(english).not.toMatch(/[Α-Ωα-ω]/)
     expect(tree!.root.findByType(DirectAwardHistogram).props.amounts).toEqual([25000])
     expect(tree!.root.findByType(DirectAwardHistogram).props.totalCount).toBe(1)
+    const distribution = tree!.root.findByType(ColumnChart)
+    expect(distribution.props.data).toHaveLength(13)
+    expect(distribution.props.data[4]).toMatchObject({ label: '25', value: 1, emphasis: false })
+    expect(distribution.props.data[5]).toMatchObject({ label: '30', value: 0, emphasis: true })
+    expect(english).toContain('€5,000')
+    expect(english).not.toContain('logarithmic')
     const monthly = structuredClone(tree!.root.findByType(BarChart).props.monthly)
     expect(monthly.reduce((sum: number, point: { total_k: number }) => sum + point.total_k * 1000, 0)).toBe(3525000)
     act(() => tree!.root.find(node => node.type === 'button' && node.children.join('') === 'Number of Contracts').props.onClick())
@@ -65,6 +72,7 @@ describe('localized statistical analysis using unchanged procurement data', () =
     expect(tree!.root.findByType(BarChart).props.monthly).toEqual(monthly)
     expect(tree!.root.findByType(DirectAwardHistogram).props.periodLabel).toBe(String(CURRENT_YEAR - 1))
     expect(tree!.root.findByType(DirectAwardHistogram).props.totalCount).toBe(0)
+    expect(tree!.root.findAllByType(ColumnChart)).toHaveLength(0)
     expect(content(tree!.toJSON())).toContain('Στατιστική Ανάλυση')
     expect(rpc).toHaveBeenCalledExactlyOnceWith('get_contract_analysis', { p_year_start: 2024 })
     expect(rows).toEqual(fixture)

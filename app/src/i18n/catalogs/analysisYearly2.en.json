@@ -59,7 +59,7 @@
   "m_fd05a8ab22fd": "Based on the available data and the criteria of the study, it is not possible to determine which specific fire protection measures were funded by the funds allocated to the municipalities. Consequently, it is not possible to carry out a meaningful audit of the costs of these measures or to assess the effectiveness of the projects.",
   "m_597aba9d7a43": "3 · Payments",
   "m_62b7abcb8abc": "An analysis of the documents published on Diavgeia",
-  "m_04441e5e1c40": "A “payment finalisation” is the type of administrative act through which a body publishes a payment to one or more beneficiaries on Diavgeia. Acts are collected by searching for keywords related to fire protection. Specialised algorithms then check whether the collected documents relate to payments for wildfire suppression or prevention.",
+  "m_04441e5e1c40": "A “payment finalisation” is a type of decision document through which a body publishes a payment to one or more beneficiaries on Diavgeia. Public documents are collected by searching for keywords related to fire protection. Specialised algorithms then check whether the collected documents relate to payments for wildfire suppression or prevention.",
   "m_40831a0aaf24": "Diavgeia contains",
   "m_d1f930f83c9a": "payments in",
   "m_d412f2b35c9d": "relating to fire protection, worth",
@@ -97,7 +97,7 @@
   "m_53d202578624": "The analysis for the period",
   "m_36900a696a95": "is based on",
   "m_d60c88ee5ece": "active contracts and",
-  "m_ecb52cd56f7a": "Diavgeia “payment finalisation” acts identified in our collection.",
+  "m_ecb52cd56f7a": "Diavgeia “payment finalisation” decision documents identified in our collection.",
   "m_1a8695dea398": "After checks for cancellations and relevance, and to avoid double counting with contracts,",
   "m_d70fcb23670d": "payments are added to the expenditure estimate.",
   "m_45e4c076cf8c": "These figures describe the data we have compiled and do not constitute the entirety of the publications by public bodies.",
@@ -124,12 +124,12 @@
   "m_a4d573cf975e": "For payments we identify on ‘Diavgeia’, we consider the date of payment to be the posting date of the decision on Diavgeia, which may differ from the date of the works or the payment order itself.",
   "m_6b0cad0b0412": "Where a transaction includes multiple beneficiary amounts, we generally add them together. Summary statements require particular scrutiny, as they may also include unrelated payments. When we identify such documents, we correct the payment amount so that it reflects only the payment for work relating to fire protection (e.g. 9ΥΡ77Λ7-ΥΚ9).",
   "m_535a692ccd78": "We do not include cancelled transactions in the analysis, and we also deduct the initial payment when it is identified as having been cancelled.",
-  "m_2ccf055b8cb6": "Matching uses the ADA identifier cited in the cancellation act or, where no such reference exists, an earlier payment by the same body with the same absolute amount. The second case is an assumption of the analysis.",
+  "m_2ccf055b8cb6": "Matching uses the ADA identifier cited in the cancellation decision document or, where no such reference exists, an earlier payment by the same body with the same absolute amount. The second case is an assumption of the analysis.",
   "m_2c7424a9477a": "The individual expenditure categories are derived from terms in the subject line of the decision, with specific corrections where the document has been checked.",
   "m_3a705688d55d": "‘Other fire protection expenditure’ encompasses all expenditure not classified under the more specific categories; this heading does not describe a single type of work.",
   "m_f43d29c42774": "For payroll to be included in the report, the title or description must indicate both wage expenditure and fire protection, forest protection, fire safety, civil protection or emergencies.",
   "m_48cb54ddfa87": "This additional criterion excludes from the report",
-  "m_6f8bb1851b37": "acts.",
+  "m_6f8bb1851b37": "decision documents.",
   "m_5553129261da": "Diavgeia–contract links and double counting",
-  "m_35880582badc": "We link Diavgeia acts to KIMDIS contracts through their ADA and ADAM identifiers where a documented reference is present in the data or documents and the corresponding link has been recorded."
+  "m_35880582badc": "We link Diavgeia decision documents to KIMDIS contracts through their ADA and ADAM identifiers where a documented reference is present in the data or documents and the corresponding link has been recorded."
 }

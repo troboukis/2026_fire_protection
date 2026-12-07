@@ -33,6 +33,8 @@ app/.env.production.local
 *.bak
 *.tmp
 *.swp
+/troboukis_epp_innovation_firewatch.docx
+/troboukis_epp_innovation_firewatch_el.docx
 fire-protection.vpp*
 data/raw_items_backup.json
 backupDB/

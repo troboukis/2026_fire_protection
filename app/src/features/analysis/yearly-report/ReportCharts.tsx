@@ -1,6 +1,7 @@
 import { useOverviewUi } from '../../../i18n/overview'
 import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { scaleBand, scaleLinear, scaleLog } from 'd3'
+import './ReportCharts.css'
 
 // ── Shared pieces ──────────────────────────────────────────────────────
 
@@ -135,7 +136,7 @@ export function ChartFrame({ title, subtitle, legend, children, table, note }: {
 
 export type ColumnDatum = { label: string; value: number; emphasis?: boolean; tooltip: ReactNode; ariaLabel: string }
 
-export function ColumnChart({ data, formatAxis, color, mutedColor, band, axisTitle, labelAnchor = 0, height = 240 }: {
+export function ColumnChart({ data, formatAxis, color, mutedColor, band, axisTitle, labelAnchor = 0, height = 240, maxBarWidth = 24 }: {
   data: ColumnDatum[]
   formatAxis: (value: number) => string
   color: string
@@ -146,6 +147,7 @@ export function ColumnChart({ data, formatAxis, color, mutedColor, band, axisTit
   /** On narrow screens every other label is shown; this index is always one of them. */
   labelAnchor?: number
   height?: number
+  maxBarWidth?: number
 }) {
   const ui = useOverviewUi()
   const [ref, width] = useWidth<HTMLDivElement>()
@@ -157,7 +159,7 @@ export function ColumnChart({ data, formatAxis, color, mutedColor, band, axisTit
   const ticks = niceTicks(max)
   const y = scaleLinear().domain([0, ticks[ticks.length - 1] || max]).range([innerH, 0])
   const x = scaleBand<string>().domain(data.map((_, i) => String(i))).range([0, innerW]).paddingInner(0.25).paddingOuter(0.1)
-  const barW = Math.min(x.bandwidth(), 24)
+  const barW = Math.min(x.bandwidth(), maxBarWidth)
   const compact = width < 520
 
   return (
