@@ -1,15 +1,17 @@
 {
   "sources": {
     "kathimerini": {
-      "url": "https://www.kathimerini.gr/economy/564640102/elegchoi-tis-epitropis-kefalaiagoras-sta-grafeia-tis-freedom24-stin-athina/",
-      "title": "Ελεγχοι της Επιτροπής Κεφαλαιαγοράς στα γραφεία της Freedom24 στην Αθήνα",
-      "normalized_title": "ΕΛΕΓΧΟΙ ΤΗΣ ΕΠΙΤΡΟΠΗΣ ΚΕΦΑΛΑΙΑΓΟΡΑΣ ΣΤΑ ΓΡΑΦΕΙΑ ΤΗΣ FREEDOM24 ΣΤΗΝ ΑΘΗΝΑ",
+      "url": "https://www.kathimerini.gr/culture/music/564640162/the-dark-side-of-the-moon-to-epos-ton-pink-floyd-grafei-istoria-sta-amerikanika-charts/",
+      "title": "«The Dark Side of the Moon»: Το έπος των Pink Floyd γράφει ιστορία στα αμερικανικά charts",
+      "normalized_title": "«THE DARK SIDE OF THE MOON»: ΤΟ ΕΠΟΣ ΤΩΝ PINK FLOYD ΓΡΑΦΕΙ ΙΣΤΟΡΙΑ ΣΤΑ ΑΜΕΡΙΚΑΝΙΚΑ CHARTS",
       "seen_urls": [
-        "https://www.kathimerini.gr/economy/564640102/elegchoi-tis-epitropis-kefalaiagoras-sta-grafeia-tis-freedom24-stin-athina/",
-        "https://www.kathimerini.gr/society/564640039/ta-psaronia-kateklysan-to-argoliko-soyroypo/",
-        "https://www.kathimerini.gr/world/564640096/i-akrodexia-tis-germanias-mia-psifo-makria-apo-tin-exoysia-sti-saxonia-anchalt/"
+        "https://www.kathimerini.gr/culture/music/564640162/the-dark-side-of-the-moon-to-epos-ton-pink-floyd-grafei-istoria-sta-amerikanika-charts/",
+        "https://www.kathimerini.gr/politics/parliament/564639952/voyli-o-nasos-iliopoylos-ekprosopos-ton-anexartiton-stin-exetastiki/",
+        "https://www.kathimerini.gr/politics/parliament/564640159/voyli-paraitithike-o-alexandros-meikopoylos-odeyei-pros-elas/",
+        "https://www.kathimerini.gr/culture/athinaika-plus/564638686/to-nima-tis-mnimis-sti-drama-me-erga-toy-christoy-mpokoroy-sto-santirvan-tzami/",
+        "https://www.kathimerini.gr/society/564640156/areios-pagos-apon-apo-ti-g-s-tis-enosis-dikaston-kai-eisaggeleon-o-proedros-kai-o-eisaggeleas/"
       ],
-      "seen_at_utc": "2026-12-08T10:30:15.838620+00:00"
+      "seen_at_utc": "2026-12-08T10:51:31.965260+00:00"
     },
     "news247": {
       "url": "https://www.news247.gr/politiki/androulakis-oi-epta-desmefseis-tou-pasok-gia-tis-mikromesaies-epixeiriseis/",
@@ -1261,39 +1263,42 @@
       "seen_at_utc": "2026-07-13T16:41:36.396004+00:00"
     },
     "protothema": {
-      "url": "https://www.protothema.gr/greece/article/1923569/therino-sinema-stin-thessaloniki-gemise-3c-hristougenniatikes-tainies-giouvarlakia-kouvertes-sobes-kato-apo-ta-asteria/?utm_source=rss",
-      "title": "Θερινό σινεμά στην Θεσσαλονίκη γέμισε με... 3°C: Χριστουγεννιάτικες ταινίες με γιουβαρλάκια, κουβέρτες και σόμπες κάτω από τα αστέρια",
-      "normalized_title": "ΘΕΡΙΝΟ ΣΙΝΕΜΑ ΣΤΗΝ ΘΕΣΣΑΛΟΝΙΚΗ ΓΕΜΙΣΕ ΜΕ... 3°C: ΧΡΙΣΤΟΥΓΕΝΝΙΑΤΙΚΕΣ ΤΑΙΝΙΕΣ ΜΕ ΓΙΟΥΒΑΡΛΑΚΙΑ, ΚΟΥΒΕΡΤΕΣ ΚΑΙ ΣΟΜΠΕΣ ΚΑΤΩ ΑΠΟ ΤΑ ΑΣΤΕΡΙΑ",
+      "url": "https://www.protothema.gr/greece/article/1923593/den-tha-parastoun-sti-suneleusi-tis-enosis-dikaston-kai-eisaggeleon-o-proedros-kai-o-eisaggeleas-tou-areiou-pagou/?utm_source=rss",
+      "title": "Δεν θα παραστούν στη συνέλευση της Ένωσης Δικαστών και Εισαγγελέων ο πρόεδρος και ο εισαγγελέας του Αρείου Πάγου",
+      "normalized_title": "ΔΕΝ ΘΑ ΠΑΡΑΣΤΟΥΝ ΣΤΗ ΣΥΝΕΛΕΥΣΗ ΤΗΣ ΕΝΩΣΗΣ ΔΙΚΑΣΤΩΝ ΚΑΙ ΕΙΣΑΓΓΕΛΕΩΝ Ο ΠΡΟΕΔΡΟΣ ΚΑΙ Ο ΕΙΣΑΓΓΕΛΕΑΣ ΤΟΥ ΑΡΕΙΟΥ ΠΑΓΟΥ",
       "seen_urls": [
-        "https://www.protothema.gr/greece/article/1923569/therino-sinema-stin-thessaloniki-gemise-3c-hristougenniatikes-tainies-giouvarlakia-kouvertes-sobes-kato-apo-ta-asteria/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1923567/dimarhos-lagada-gia-tin-kakopoiisi-9hronou-se-kedro-dimiourgikis-apasholisis-prokeitai-gia-memonomeno-peristatiko/?utm_source=rss"
+        "https://www.protothema.gr/greece/article/1923593/den-tha-parastoun-sti-suneleusi-tis-enosis-dikaston-kai-eisaggeleon-o-proedros-kai-o-eisaggeleas-tou-areiou-pagou/?utm_source=rss",
+        "https://www.protothema.gr/greece/article/1923587/stathis-panagiotopoulos-poini-fulakisis-3-eton-kai-4-minon-gia-to-revenge-porn-metatrepetai-se-hrimatiki/?utm_source=rss"
       ],
-      "seen_at_utc": "2026-12-08T10:30:15.838748+00:00"
+      "seen_at_utc": "2026-12-08T10:51:31.965400+00:00"
     },
     "efsyn": {
-      "url": "https://www.efsyn.gr/tehnes/1525918/to-drama-me-to-festival-dramas-molis-xekinise/",
-      "title": "Το δράμα με το Φεστιβάλ Δράμας μόλις ξεκίνησε",
-      "normalized_title": "ΤΟ ΔΡΑΜΑ ΜΕ ΤΟ ΦΕΣΤΙΒΑΛ ΔΡΑΜΑΣ ΜΟΛΙΣ ΞΕΚΙΝΗΣΕ",
+      "url": "https://www.efsyn.gr/oikonomia/1525897/neoi-eyropaikoi-kanones-gia-syghoneyseis-epiheiriseon/",
+      "title": "Νέοι ευρωπαϊκοί κανόνες για συγχωνεύσεις επιχειρήσεων",
+      "normalized_title": "ΝΕΟΙ ΕΥΡΩΠΑΙΚΟΙ ΚΑΝΟΝΕΣ ΓΙΑ ΣΥΓΧΩΝΕΥΣΕΙΣ ΕΠΙΧΕΙΡΗΣΕΩΝ",
       "seen_urls": [
-        "https://www.efsyn.gr/tehnes/1525918/to-drama-me-to-festival-dramas-molis-xekinise/",
-        "https://www.efsyn.gr/athlitismos/1525931/proponitis-galatasarai-to-metatrepoyn-se-ethniko-agona/",
-        "https://www.efsyn.gr/politiki/1525967/gerapetritis-gia-kalodio-syntoma-i-pontisi-me-elliniki-adeia-kai-navtex-ti-dilose-gia-aoz-me-aigypto-kai-f-35/",
-        "https://www.efsyn.gr/oikonomia/1525964/freedom24-eleghoi-tis-epitropis-kefalaiagoras-sta-grafeia-tis-stin-athina-ti-symvainei-me-toys-ellines-ependytes/",
-        "https://www.efsyn.gr/politiki/1525969/paraitithike-o-anexartitos-voyleytis-alexandros-meikopoylos/"
+        "https://www.efsyn.gr/oikonomia/1525897/neoi-eyropaikoi-kanones-gia-syghoneyseis-epiheiriseon/",
+        "https://www.efsyn.gr/kosmos/1525999/germania-den-exelegi-prothypoyrgos-tis-saxonias-anhalt-o-ypopsifios-toy-afd-stin-proti-psifoforia/",
+        "https://www.efsyn.gr/politiki/1525994/sygkrotithike-i-exetastiki-gia-ta-kokkina-daneia-oi-29-voyleytes-poy-tha-symmetehoyn/"
       ],
-      "seen_at_utc": "2026-12-08T10:30:15.838712+00:00"
+      "seen_at_utc": "2026-12-08T10:51:31.965343+00:00"
     },
     "in_gr": {
-      "url": "https://www.in.gr/2026/12/08/greece/se-diaforetika-iatreia-eixan-kanei-tis-eneseis-mpotoks-oi-gynaikes-ti-leei-o-vasilakopoulos/",
-      "title": "Σε διαφορετικά ιατρεία είχαν κάνει τις ενέσεις μπότοξ οι γυναίκες – Τι λέει ο Βασιλακόπουλος",
-      "normalized_title": "ΣΕ ΔΙΑΦΟΡΕΤΙΚΑ ΙΑΤΡΕΙΑ ΕΙΧΑΝ ΚΑΝΕΙ ΤΙΣ ΕΝΕΣΕΙΣ ΜΠΟΤΟΞ ΟΙ ΓΥΝΑΙΚΕΣ – ΤΙ ΛΕΕΙ Ο ΒΑΣΙΛΑΚΟΠΟΥΛΟΣ",
+      "url": "https://www.in.gr/2026/12/08/world/pakistan-epivevaiose-tin-epithesi-sto-afganistan-kai-mila-gia-30-nekrous/",
+      "title": "Το Πακιστάν επιβεβαίωσε την επίθεση στο Αφγανιστάν και μιλά για 30 νεκρούς",
+      "normalized_title": "ΤΟ ΠΑΚΙΣΤΑΝ ΕΠΙΒΕΒΑΙΩΣΕ ΤΗΝ ΕΠΙΘΕΣΗ ΣΤΟ ΑΦΓΑΝΙΣΤΑΝ ΚΑΙ ΜΙΛΑ ΓΙΑ 30 ΝΕΚΡΟΥΣ",
       "seen_urls": [
-        "https://www.in.gr/2026/12/08/greece/se-diaforetika-iatreia-eixan-kanei-tis-eneseis-mpotoks-oi-gynaikes-ti-leei-o-vasilakopoulos/",
-        "https://www.in.gr/2026/12/08/politics/politiki-grammateia/gerapetritis-i-epoxi-tis-fovikis-elladas-exei-perasei-ksekina-syntoma-i-pontisi-tou-kalodiou-elladas-kyprou/",
-        "https://www.in.gr/2026/12/08/greece/o-eisaggeleas-zitei-na-perisyllexthoun-ta-adespota-skylia-apo-to-limani-thessalonikis/"
+        "https://www.in.gr/2026/12/08/world/pakistan-epivevaiose-tin-epithesi-sto-afganistan-kai-mila-gia-30-nekrous/",
+        "https://www.in.gr/2026/12/08/sports/football/etoimazetai-gia-kariera-stous-pagkous-o-tiagko-silva/",
+        "https://www.in.gr/2026/12/08/world/aizenkot-epixeirisi-periorismou-ton-aposkirtiseon-apo-to-mplok-tou-kai-dieyrynsis-tou-synaspismou-tou/",
+        "https://www.in.gr/2026/12/08/plus/medianews/ntanta-tis-geitonias-erxetai-apopse-sto-mega-me-neo-apolaystiko-epeisodio/",
+        "https://www.in.gr/2026/12/08/politics/politiki-grammateia/erotisi-sti-vouli-gia-tin-prostheti-epidotisi-stin-hellenic-train-amixani-i-stasi-tis-kyvernisis/",
+        "https://www.in.gr/2026/12/08/plus/medianews/kampingk-apokalypseis-kai-anakalypseis/",
+        "https://www.in.gr/2026/12/08/politics/politiki-grammateia/vouli-paraitithike-apo-vouleytis-magnisias-o-aleksandros-meikopoulos/",
+        "https://www.in.gr/2026/12/08/life/pink-floyd-istoriko-rekor-gia-to-the-dark-side-of-the-moon-1-000-evdomades-sta-charts-kai-mia-kontra-rok/"
       ],
-      "seen_at_utc": "2026-12-08T10:30:15.838677+00:00"
+      "seen_at_utc": "2026-12-08T10:51:31.965308+00:00"
     }
   },
-  "updated_at_utc": "2026-12-08T10:30:15.838816+00:00"
+  "updated_at_utc": "2026-12-08T10:51:31.965475+00:00"
 }
