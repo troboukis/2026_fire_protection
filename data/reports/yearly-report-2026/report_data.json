@@ -1,10 +1,10 @@
 {
  "meta": {
-  "built_at": "2026-12-09T10:35:33+00:00",
-  "database_now": "2026-12-09T10:35:24.395417+00:00",
-  "snapshot_at": "2026-12-09T12:35:23+02:00",
+  "built_at": "2026-12-09T16:22:37+00:00",
+  "database_now": "2026-12-09T16:22:26.644246+00:00",
+  "snapshot_at": "2026-12-09T18:22:25+02:00",
   "snapshot_date": "2026-12-09",
-  "snapshot_time": "12:35",
+  "snapshot_time": "18:22",
   "report_year": 2026,
   "period_start": "2026-01-01",
   "period_end": "2026-12-09",
@@ -16,9 +16,9 @@
  "total": {
   "contracts": 2389,
   "contracts_amount": 147265145.77,
-  "payments": 2505,
-  "payments_amount": 27399995.52,
-  "amount": 174665141.29
+  "payments": 2514,
+  "payments_amount": 27475545.67,
+  "amount": 174740691.44
  },
  "contracts": {
   "contracts": 2389,
@@ -2050,11 +2050,11 @@
   ]
  },
  "payments": {
-  "records": 3201,
-  "valid": 3037,
-  "valid_amount": 202395117.44,
-  "counted": 2505,
-  "amount": 27399995.52,
+  "records": 3210,
+  "valid": 3046,
+  "valid_amount": 202470667.59,
+  "counted": 2514,
+  "amount": 27475545.67,
   "linked": 532,
   "linked_amount": 174995121.92,
   "linked_by_method": {
@@ -2064,8 +2064,8 @@
    }
   },
   "linked_to_report_year": 239,
-  "vat_removed": 1800,
-  "vat_free": 705,
+  "vat_removed": 1808,
+  "vat_free": 706,
   "cancellations": 8,
   "positive_cancellations_by_org": {
    "ΔΗΜΟΣ ΚΟΡΙΝΘΙΩΝ": 4,
@@ -2092,8 +2092,8 @@
     "category": "payroll",
     "label": "Μισθοδοσία προσωπικού",
     "rule": "Μισθοδοσία, υπερωρίες ή εισφορές, ή οι λέξεις «αποδοχές/αποδοχών», μαζί με αναφορά σε πυροπροστασία, δασοπροστασία, πυρασφάλεια, αντιπυρική περίοδο, πολιτική προστασία ή έκτακτες ανάγκες.",
-    "payments": 626,
-    "amount": 6122989.46,
+    "payments": 627,
+    "amount": 6124275.01,
     "bodies": 107
    },
    {
@@ -2116,8 +2116,8 @@
     "category": "vegetation",
     "label": "Αντιπυρικές ζώνες, καθαρισμοί, κλαδέματα",
     "rule": "Αντιπυρικές/περιμετρικές ζώνες, αποψιλώσεις, καθαρισμοί, κοπή χόρτων, κλαδέματα, καύσιμη ύλη, δασικοί/αγροτικοί δρόμοι, οικόπεδα.",
-    "payments": 689,
-    "amount": 8802504.07,
+    "payments": 690,
+    "amount": 8803796.42,
     "bodies": 178
    },
    {
@@ -2132,9 +2132,9 @@
     "category": "equipment",
     "label": "Εξοπλισμός, οχήματα και συντήρηση μέσων",
     "rule": "Προμήθειες, εξοπλισμός, ανταλλακτικά, επισκευές, συντήρηση μέσων, δεξαμενές.",
-    "payments": 515,
-    "amount": 2637348.47,
-    "bodies": 223
+    "payments": 519,
+    "amount": 2656702.41,
+    "bodies": 225
    },
    {
     "category": "unclear",
@@ -2148,21 +2148,21 @@
     "category": "other",
     "label": "Λοιπές δαπάνες πυροπροστασίας",
     "rule": "Όλα τα υπόλοιπα.",
-    "payments": 568,
-    "amount": 9065213.92,
+    "payments": 571,
+    "amount": 9118832.23,
     "bodies": 197
    }
   ],
   "by_org_type": [
    {
     "org_type": "ΔΗΜΟΣ",
-    "payments": 2158,
-    "amount": 23761821.69
+    "payments": 2165,
+    "amount": 23805669.55
    },
    {
     "org_type": "ΑΛΛΟΣ ΦΟΡΕΑΣ",
-    "payments": 204,
-    "amount": 2187353.98
+    "payments": 206,
+    "amount": 2219056.27
    },
    {
     "org_type": "ΥΠΟΥΡΓΕΙΟ",
@@ -2202,10 +2202,10 @@
   ],
   "payroll_bodies": 107,
   "municipal": {
-   "payments": 2158,
-   "amount": 23761821.69,
-   "from_may_1": 1758,
-   "payroll": 624,
+   "payments": 2165,
+   "amount": 23805669.55,
+   "from_may_1": 1765,
+   "payroll": 625,
    "by_month": [
     {
      "month": 1,
@@ -2264,8 +2264,8 @@
     },
     {
      "month": 12,
-     "payments": 66,
-     "amount": 719020.47
+     "payments": 73,
+     "amount": 762868.33
     }
    ]
   },
@@ -2316,7 +2316,7 @@
    },
    {
     "month": 12,
-    "payments": 8
+    "payments": 9
    }
   ],
   "vat_evidence": {
@@ -2324,8 +2324,8 @@
    "equals_without_vat": 1,
    "other": 374
   },
-  "subject_refs_not_in_db": 54,
-  "without_beneficiary_vat": 659,
+  "subject_refs_not_in_db": 55,
+  "without_beneficiary_vat": 660,
   "exact_duplicate_groups": 43,
   "exact_duplicates_extra_amount": 381128.03,
   "report_year_contracts_with_linked_payment": 179,
@@ -2333,7 +2333,7 @@
   "finalizations_by_year": {
    "2024": 179,
    "2025": 241,
-   "2026": 3201
+   "2026": 3210
   }
  },
  "municipalities": {
@@ -2343,8 +2343,8 @@
   "contracts": 1029,
   "contracts_amount": 25397682.42,
   "with_payments": 291,
-  "payments": 2414,
-  "payments_amount": 29586363.23,
+  "payments": 2421,
+  "payments_amount": 29630211.09,
   "funded_without_contract": 71,
   "funded_without_contract_or_payment": 12,
   "funding_of_no_trace": 1515000.0,
@@ -2657,7 +2657,7 @@
    "amount": 4404191.75
   },
   "payroll_org_types": {
-   "ΔΗΜΟΣ": 624,
+   "ΔΗΜΟΣ": 625,
    "ΥΠΟΥΡΓΕΙΟ": 2
   },
   "civil_protection_ministry_payments": 6
