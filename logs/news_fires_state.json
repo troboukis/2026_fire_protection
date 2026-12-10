@@ -1,14 +1,19 @@
 {
   "sources": {
     "kathimerini": {
-      "url": "https://www.kathimerini.gr/culture/cinema/564645082/pethane-o-senariografos-toy-the-notebook-tzeremi-leven/",
-      "title": "Πέθανε ο σεναριογράφος του «The Notebook», Τζέρεμι Λέβεν",
-      "normalized_title": "ΠΕΘΑΝΕ Ο ΣΕΝΑΡΙΟΓΡΑΦΟΣ ΤΟΥ «THE NOTEBOOK», ΤΖΕΡΕΜΙ ΛΕΒΕΝ",
+      "url": "https://www.kathimerini.gr/life/environment/564645109/poso-nero-kai-reyma-katanalonei-mia-erotisi-sto-chatgpt/",
+      "title": "Πόσο νερό και ρεύμα καταναλώνει μια ερώτηση στο ChatGPT;",
+      "normalized_title": "ΠΟΣΟ ΝΕΡΟ ΚΑΙ ΡΕΥΜΑ ΚΑΤΑΝΑΛΩΝΕΙ ΜΙΑ ΕΡΩΤΗΣΗ ΣΤΟ CHATGPT;",
       "seen_urls": [
-        "https://www.kathimerini.gr/culture/cinema/564645082/pethane-o-senariografos-toy-the-notebook-tzeremi-leven/",
-        "https://www.kathimerini.gr/culture/564644173/ereynites-stin-tsechia-anasynethesan-archaio-aroma-apo-anthi-krinoy/"
+        "https://www.kathimerini.gr/life/environment/564645109/poso-nero-kai-reyma-katanalonei-mia-erotisi-sto-chatgpt/",
+        "https://www.kathimerini.gr/world/564645118/indonisia-andras-dechthike-200-ravdismoys-gia-viasmoys-paidion/",
+        "https://www.kathimerini.gr/economy/564644497/i-gefyra-toy-agioy-andrea-kai-o-oylrich/",
+        "https://www.kathimerini.gr/politics/564644962/siakantaris-i-anartisi-gia-ta-christoygenna-stin-xanthi-kai-i-syggnomi/",
+        "https://www.kathimerini.gr/world/564645064/proeidopoiiseis-zelenski-to-schedio-toy-poytin-na-dichasei-ti-dysi-apodidei-karpoys/",
+        "https://www.kathimerini.gr/athletics/analysis/564645085/aek-ta-dilimmata-ton-rimpalta-nikolits-kai-i-emmesi-omologia/",
+        "https://www.kathimerini.gr/society/564645091/pos-allazete-kodiko-sto-taxisnet-vima-vima-i-diadikasia/"
       ],
-      "seen_at_utc": "2026-12-10T10:30:18.362111+00:00"
+      "seen_at_utc": "2026-12-10T10:51:29.630229+00:00"
     },
     "news247": {
       "url": "https://www.news247.gr/politiki/androulakis-oi-epta-desmefseis-tou-pasok-gia-tis-mikromesaies-epixeiriseis/",
@@ -1260,97 +1265,43 @@
       "seen_at_utc": "2026-07-13T16:41:36.396004+00:00"
     },
     "protothema": {
-      "url": "https://www.protothema.gr/greece/article/1924839/sugedrosi-diamarturias-tis-poedin-sto-kedro-tis-athinas-gia-tis-elleipseis-prosopikou-kai-tous-misthous-sto-esu/?utm_source=rss",
-      "title": "Συγκέντρωση διαμαρτυρίας της ΠΟΕΔΗΝ στο κέντρο της Αθήνας για τις ελλείψεις προσωπικού και τους μισθούς στο ΕΣΥ, δείτε βίντεο",
-      "normalized_title": "ΣΥΓΚΕΝΤΡΩΣΗ ΔΙΑΜΑΡΤΥΡΙΑΣ ΤΗΣ ΠΟΕΔΗΝ ΣΤΟ ΚΕΝΤΡΟ ΤΗΣ ΑΘΗΝΑΣ ΓΙΑ ΤΙΣ ΕΛΛΕΙΨΕΙΣ ΠΡΟΣΩΠΙΚΟΥ ΚΑΙ ΤΟΥΣ ΜΙΣΘΟΥΣ ΣΤΟ ΕΣΥ, ΔΕΙΤΕ ΒΙΝΤΕΟ",
+      "url": "https://www.protothema.gr/greece/article/1924882/nees-apokalupseis-gia-to-paranomo-girokomeio-stous-abelokipous-ekviaze-ti-mitera-mou-me-to-fagito/?utm_source=rss",
+      "title": "Νέες αποκαλύψεις για το παράνομο γηροκομείο στους Αμπελόκηπους: «Εκβίαζε τη μητέρα μου με το φαγητό»",
+      "normalized_title": "ΝΕΕΣ ΑΠΟΚΑΛΥΨΕΙΣ ΓΙΑ ΤΟ ΠΑΡΑΝΟΜΟ ΓΗΡΟΚΟΜΕΙΟ ΣΤΟΥΣ ΑΜΠΕΛΟΚΗΠΟΥΣ: «ΕΚΒΙΑΖΕ ΤΗ ΜΗΤΕΡΑ ΜΟΥ ΜΕ ΤΟ ΦΑΓΗΤΟ»",
       "seen_urls": [
-        "https://www.protothema.gr/greece/article/1924839/sugedrosi-diamarturias-tis-poedin-sto-kedro-tis-athinas-gia-tis-elleipseis-prosopikou-kai-tous-misthous-sto-esu/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924835/kuvernoepitheseis-live-oi-anakoinoseis-gia-tin-ektasi-tou-peristatikou-tis-sunepeies-stis-psifiakes-upodomes/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924826/sunagermos-ston-eof-gia-ta-krousmata-alladiasis-meta-apo-botox-ti-edeixan-oi-protoi-eleghoi-sta-iatreia/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924818/patra-kratoumenos-epitethike-se-astunomiko-kai-prospathise-na-apodrasei-traumatise-ton-axiomatiko-me-spasmeno-guali/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924802/makari-na-katalavainame-noritera-ton-golgotha-tis-suglonizei-fili-tis-53hronis-pou-dolofonithike-sti-zakuntho/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924792/kairos-vrohes-kataigides-kai-hionia-eos-to-savvato-erhodai-voriades-kai-aisthiti-ptosi-tis-thermokrasias/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924787/kuklomata-diakinisis-pseudepigrafon-skeuasmaton-botox-deihnoun-ta-krousmata-alladiasis/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924774/girokomeio-abelokipous-oi-idies-ilikiomenes-pou-eihan-diasothei-ton-aprilio-vrethikan-xana-se-sunthikes-exathliosis/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924769/thessaloniki-treis-anilikoi-sunelifthisan-gia-listeia-se-varos-17hronou-tou-arpaxan-120-euro/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924767/tin-perimene-na-fugei-gia-ti-douleia-kai-ti-skotose-to-hroniko-tis-agrias-gunaikoktonias-sti-zakuntho/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924765/tha-boun-diodia-se-varubobi-kai-agio-stefano/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924753/euvoia-apateones-epikalestikan-vlavi-sto-diktuo-kai-piran-lires-kai-kosmimata-50000-euro-apo-ilikiomeni/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924747/kukloma-maimou-upallilon-tou-deddie-petousan-tilefonikous-katalogous-stin-toualeta-kata-tin-efodo-tis-elas/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924737/megali-astunomiki-epiheirisi-sta-hania-gia-kukloma-eborias-oplon-deka-sullipseis/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924736/horis-taxi-i-attiki-tin-triti-15-dekemvriou-24ori-apergia-kai-sugedrosi-diamarturias/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924733/14hronos-sti-thessaloniki-epese-me-ih-pou-odigouse-pano-se-duo-peripolika-gia-na-diafugei/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924730/papathanasis-proti-evdomada-tou-ianouariou-to-spiti-mou-3-ti-allazei-se-daneio-ilikiako-orio-kai-eisodimatika-kritiria/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924713/tragodia-sti-zakuntho-64hronos-purovolise-kai-skotose-ti-suzugo-tou/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924710/1000000-monadikoi-hristes-enimerothikan-hthes-tetarti-9-dekemvriou-apo-to-protothemagr/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924700/ekrixi-se-ergostasio-sto-shimatari/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924691/spiti-stin-patra-fotizetai-me-13000-labakia-edo-kai-30-hronia-o-logariasmos-einai-auximenos-alla-axizei-o-kopos/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924687/ektos-leitourgias-apo-to-vradth-tis-paraskeuis-oi-psifiakes-upiresies-tou-dimosiou-triori-diakopi-se-govgr-kai-taxisnet/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924683/to-dedro-ton-euhon-anapse-kai-fetos-sto-ogologiko-nosokomeio-paidon-marianna-v-vardinogianni-elpida/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924678/simera-i-krisimi-suskepsi-gia-tin-tuhi-tou-eglovismenou-metropodika-stin-kupseli-me-ti-summetohi-tou-lordou-robert-meir/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924677/i-dora-gia-olous-ti-grafei-sto-vivlio-gia-konstadino-karamanli-samara-karamanli-kai-mitsotaki/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924673/premiera-apo-simera-gia-to-eortastiko-orario-hristougennon-poies-kuriakes-tha-einai-anoihta-ta-katastimata/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924670/kuvernoepithesi-sto-dimosio-ligei-o-sunagermos-ektakti-sunedeuxi-tupou-stis-1130-anoigei-to-pothen-eshes/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924656/autonomi-thermansi-stin-polukatoikia-pos-aposundeeste-kai-ti-plironete-meta-sta-koinohrista/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924649/trohaio-dustuhima-stin-kallirrois-nekros-29hronos-motosikletistis/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924642/duo-seismoi-4-kai-41-rihter-sta-hania/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924596/o-kikilias-egainiase-to-neo-limenarheio-tis-iteas-anavathmizoume-limenikes-upodomes-dimiourgoume-eukairies-ti-nea-/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924591/trohaio-sti-fthiotida-agrotiko-toubare-sti-mesi-tou-dromou-den-leitourgousan-ta-fanaria-deite-fotografies/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924559/xekina-aurio-pebti-to-eortastiko-orario-sta-katastimata-poies-ores-tha-leitourgoun/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924558/edopistike-ergastirio-kalliergeias-kannavis-se-spiti-sto-kamatero-sunelifthi-enas-38hronos-deite-video/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924547/nea-efodos-tis-astunomias-se-paranomo-girokomeio-ton-abelokipon-ilikiomenes-zousan-se-athlies-sunthikes/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924513/auti-tin-kuriaki-me-to-proto-thema/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924509/eferan-apo-to-kairo-sto-eleutherios-venizelos-9950-paketa-lathraia-tsigara-duo-sullipseis/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924499/volos-xehasan-heirourgiko-psalidi-16-ekatoston-koilia-70hronis-heirourgeio-den-mou-zitisan-oute-suggnomi-i-asthenis/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924490/apo-ti-zireia-eos-to-pilio-i-hionismeni-ellada-opos-fainetai-apo-to-diastima-deite-video/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924481/aimatiro-epeisodio-sto-irakleio-tis-kritis-29hronos-mahairothike-stin-koilia-apo-31hrono-meta-apo-kavga/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924478/diakopi-kukloforias-sti-sevastoupoleos-stous-abelokipous-logo-upoptou-adikeimenou/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924466/ektos-leitourgias-gia-anavathmisi-oi-psifiakes-upiresies-tou-dimosiou-apo-2100-eos-0000-simera/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924453/trohaio-me-enan-traumatia-sti-sti-filothei-kathusteriseis-sti-leoforo-kifisias-sto-reuma-pros-athina-deite-fotografies/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924434/kukloforiakes-ruthmiseis-logo-ergasion-stin-ethniki-odo-thessalonikis-neon-moudanion/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924399/xekinoun-kai-pali-oi-ethnikes-ptiseis-anagastikis-epistrofis-gia-tous-paranomous-metanastes-meta-apo-4-hronia/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924393/anoixe-tis-pules-tou-to-mouseio-metalleias-metallourgias-lauriou/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924375/duo-sullipseis-gia-paranoma-froutakia-se-katastimata-ston-agio-padeleimona-deite-video-kai-fotografies/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924373/krousma-iogenous-miniggitidas-se-ekpaideutiko-pou-didaskei-se-duo-dimotika-sholeia-sti-rafina-metra-odigies-eodu-/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924365/epaggelmatias-odigos-sto-agrinio-katigoreitai-gia-sexoualiki-parenohlisi-se-varos-20hronis-amea/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924361/adilota-radevou-kai-botox-horis-parastatika-se-iatreio-aisthitikon-epemvaseon-edopisan-elegtes-tis-aade/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924350/tilefoniki-apati-stis-serres-tin-epeisan-oti-kinduneue-to-spiti-tis-apo-purkagia-kai-tis-piran-6500-euro/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924323/sugrousi-trion-ih-sti-leoforo-kifisou-kathusteriseis-sto-reuma-pros-lamia/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924313/edopistikan-treis-soroi-sto-gialiskari-tis-ikarias/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924299/visa-oi-pede-pio-suhnes-morfes-apatis-ti-na-prosexete-kata-tin-eortastiki-periodo/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924292/apo-ti-thessaloniki-sto-diastima-to-proto-elliniko-nero-etoimazei-to-diastimiko-tou-taxidi/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924290/methodos-lover-boy-aorato-logistirio-hreon-pos-xilothike-to-kukloma-eborias-gunaikon-20-sullipseis-sti-thessaloniki/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924281/arpaxan-6230-euro-apo-ilikiomeni-exihniastike-apati-stin-ikaria/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924267/exihniastikan-okto-klopes-spition-sti-rodo-me-leia-30150-euro-duo-sullipseis/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924252/harvard-nees-upotrofies-kai-ekpaideutika-programmata-gia-ellines-poioi-boroun-na-kanoun-aitisi/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924250/kupriako-stohos-na-dromologithei-nea-diaskepsi-prin-apo-ti-lixi-tis-thiteias-gouteres/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924249/trolei-epese-se-stasi-sti-stadiou-eihe-idi-spasei-i-kolona-kai-tin-apoteleiose-leei-perioikos/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1924246/asep-8k2026-1111-monimes-proslipseis-gia-amea-oi-theseis-ana-ekpaideutiki-katigoria/?utm_source=rss"
+        "https://www.protothema.gr/greece/article/1924882/nees-apokalupseis-gia-to-paranomo-girokomeio-stous-abelokipous-ekviaze-ti-mitera-mou-me-to-fagito/?utm_source=rss",
+        "https://www.protothema.gr/greece/article/1924871/foniki-listeia-stin-touba-isovia-xana-ston-32hrono-pou-skotose-ton-44hrono-mario-to-2021/?utm_source=rss"
       ],
-      "seen_at_utc": "2026-12-10T10:19:39.505600+00:00"
+      "seen_at_utc": "2026-12-10T10:51:29.630323+00:00"
     },
     "efsyn": {
-      "url": "https://www.efsyn.gr/tehnes/1527531/me-peisma-xekina-to-39o-panorama-eyropaikoy-kinimatografoy/",
-      "title": "Με πείσμα ξεκινά το 39ο Πανόραμα Ευρωπαϊκού Κινηματογράφου",
-      "normalized_title": "ΜΕ ΠΕΙΣΜΑ ΞΕΚΙΝΑ ΤΟ 39Ο ΠΑΝΟΡΑΜΑ ΕΥΡΩΠΑΙΚΟΥ ΚΙΝΗΜΑΤΟΓΡΑΦΟΥ",
+      "url": "https://www.efsyn.gr/ellada/1527591/ypoklopes-sto-efeteio-i-ypothesi-predator-sto-ste-i-prosfygi-koykaki/",
+      "title": "Υποκλοπές: Στο Εφετείο η υπόθεση Predator, στο ΣτΕ η προσφυγή Κουκάκη",
+      "normalized_title": "ΥΠΟΚΛΟΠΕΣ: ΣΤΟ ΕΦΕΤΕΙΟ Η ΥΠΟΘΕΣΗ PREDATOR, ΣΤΟ ΣΤΕ Η ΠΡΟΣΦΥΓΗ ΚΟΥΚΑΚΗ",
       "seen_urls": [
-        "https://www.efsyn.gr/tehnes/1527531/me-peisma-xekina-to-39o-panorama-eyropaikoy-kinimatografoy/",
-        "https://www.efsyn.gr/life/1527648/rompert-patinson-gia-ton-rolo-toy-tzeims-mpont-den-katalavaino-ti-moy-symvainei-fetos/",
-        "https://www.efsyn.gr/athlitismos/1527521/paok-oi-epistrofes-kai-to-erotima/",
-        "https://www.efsyn.gr/oikonomia/1527540/spiti-moy-3-allages-se-daneia-ilikiaka-oria-kai-eisodimatika-kritiria/",
-        "https://www.efsyn.gr/politiki/1527496/akrita-gia-pagkosmia-imera-anthropinon-dikaiomaton-sti-mesogeio-anthropoi-exakoloythoyn-na-pnigontai/"
+        "https://www.efsyn.gr/ellada/1527591/ypoklopes-sto-efeteio-i-ypothesi-predator-sto-ste-i-prosfygi-koykaki/",
+        "https://www.efsyn.gr/oikonomia/1527580/zohran-mamntani-forologisi-ton-ploysion-gia-hamilotero-kostos-zois/",
+        "https://www.efsyn.gr/kosmos/1527641/poytin-epideixi-ishyos-apenanti-sti-dysi-anapofeykti-i-katalipsi-toy-ntonetsk-oi-proeidopoiiseis-se-nato/",
+        "https://www.efsyn.gr/oikonomia/1527562/kanena-simeio-sygklisis-anamesa-se-naytergates-kai-aktoplooys/",
+        "https://www.efsyn.gr/ellada/1527659/epistoli-doyka-se-livanio-kai-zaharaki-gia-ton-proseismiko-elegho-ton-sholikon-ktirion/"
       ],
-      "seen_at_utc": "2026-12-10T10:30:18.362211+00:00"
+      "seen_at_utc": "2026-12-10T10:51:29.630293+00:00"
     },
     "in_gr": {
-      "url": "https://www.in.gr/2026/12/10/sports/basketball/elampsan-xitikoudis-kai-zougris-sto-ncaa/",
-      "title": "«Έλαμψαν» Χιτικούδης και Ζούγρης στο NCAA",
-      "normalized_title": "«ΕΛΑΜΨΑΝ» ΧΙΤΙΚΟΥΔΗΣ ΚΑΙ ΖΟΥΓΡΗΣ ΣΤΟ NCAA",
+      "url": "https://www.in.gr/2026/12/10/economy/oikonomikes-eidiseis/oosa-ti-proteinei-gia-ton-kathorismo-tou-katotatou-misthou/",
+      "title": "ΟΟΣΑ: Τι προτείνει για τον καθορισμό του κατώτατου μισθού",
+      "normalized_title": "ΟΟΣΑ: ΤΙ ΠΡΟΤΕΙΝΕΙ ΓΙΑ ΤΟΝ ΚΑΘΟΡΙΣΜΟ ΤΟΥ ΚΑΤΩΤΑΤΟΥ ΜΙΣΘΟΥ",
       "seen_urls": [
-        "https://www.in.gr/2026/12/10/sports/basketball/elampsan-xitikoudis-kai-zougris-sto-ncaa/"
+        "https://www.in.gr/2026/12/10/economy/oikonomikes-eidiseis/oosa-ti-proteinei-gia-ton-kathorismo-tou-katotatou-misthou/",
+        "https://www.in.gr/2026/12/10/sports/basketball/euroleague/olympiakos-me-tairik-tzoouns-sto-ntermpi-me-ton-panathinaiko/",
+        "https://www.in.gr/2026/12/10/sports/football/champions-league/i-galatasarai-prosfeygei-stin-uefa-kai-zitaei-timoria-tis-aek-kai-tou-iliopoulou/",
+        "https://www.in.gr/2026/12/10/stories/giorgos-seferis-giati-spoudasa-nomika/",
+        "https://www.in.gr/2026/12/10/go-fun/style/color-analysis-mipos-den-xreiazetai-na-allaksoume-tin-emfanisi-mas-alla-ta-xromata-pou-forame/",
+        "https://www.in.gr/2026/12/10/greece/gynaikoktonia-sti-zakyntho-sygklonizei-geitonissa-tou-thymatos-oloi-gnorizan-kai-kaneis-den-prostateyse-ti-gynaika/",
+        "https://www.in.gr/2026/12/10/greece/poedin-ta-ntouvaria-den-parexoun-ypiresies-ston-dromo-oi-ygeionomikoi-kataggelloun-dramatikes-elleipseis/"
       ],
-      "seen_at_utc": "2026-12-10T10:30:18.362154+00:00"
+      "seen_at_utc": "2026-12-10T10:51:29.630263+00:00"
     }
   },
-  "updated_at_utc": "2026-12-10T10:30:18.362292+00:00"
+  "updated_at_utc": "2026-12-10T10:51:29.630400+00:00"
 }
