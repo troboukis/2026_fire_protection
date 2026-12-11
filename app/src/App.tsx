@@ -1,3 +1,4 @@
+import PageSections, { PageSection } from './components/PageSections'
 import { useOverviewUi, greekOverviewUi, type OverviewUi } from './i18n/overview'
 import { useProcurementI18n } from './i18n/useProcurementI18n'
 import { Fragment, Suspense, lazy, useEffect, useMemo, useRef, useState, type CSSProperties, type Ref } from 'react'
@@ -13,6 +14,7 @@ import MapTilerLogo from './components/MapTilerLogo'
 import type { OrganizationSectionData } from './components/OrganizationSection'
 import type { RegionSectionData } from './components/RegionSection'
 import DataLoadingCard from './components/DataLoadingCard'
+import { Skeleton } from './components/Skeleton'
 import { attachBeneficiaryGemi } from './lib/beneficiaryGemi'
 import { buildDiavgeiaDocumentUrl, downloadContractDocument } from './lib/contractDocument'
 import { buildContractsPageHref } from './lib/contractsPageHref'
@@ -26,6 +28,11 @@ import AnalysisPromo from './features/analysis/catalog/AnalysisPromo'
 
 const ContractModal = lazy(() => import('./components/ContractModal'))
 const HistoricalMap = lazy(() => import('./components/HistoricalMap'))
+const SituationMap = lazy(() => import('./components/SituationMap'))
+const FireCopernicusSection = lazy(() => import('./components/FireCopernicusSection'))
+const FireFirmsSection = lazy(() => import('./components/FireFirmsSection'))
+const FireNowTicker = lazy(() => import('./components/FireNowTicker'))
+const NewsTicker = lazy(() => import('./components/NewsTicker'))
 const FeaturedRecordsSection = lazy(() => import('./components/FeaturedRecordsSection'))
 const Funding = lazy(() => import('./components/Funding'))
 const OrganizationSection = lazy(() => import('./components/OrganizationSection'))
@@ -411,12 +418,12 @@ function SectionFallback({ label, activationRef }: { label: string, activationRe
 
 function useNearViewport(rootMargin = '400px 0px') {
   const [shouldLoad, setShouldLoad] = useState(false)
-  const activationRef = useRef<HTMLElement | null>(null)
+  const [target, activationRef] = useState<HTMLElement | null>(null)
 
   useEffect(() => {
     if (shouldLoad) return
-    const target = activationRef.current
-    if (!target || typeof IntersectionObserver === 'undefined') {
+    if (!target) return
+    if (typeof IntersectionObserver === 'undefined') {
       setShouldLoad(true)
       return
     }
@@ -429,7 +436,7 @@ function useNearViewport(rootMargin = '400px 0px') {
 
     observer.observe(target)
     return () => observer.disconnect()
-  }, [rootMargin, shouldLoad])
+  }, [rootMargin, shouldLoad, target])
 
   return { activationRef, shouldLoad }
 }
@@ -452,6 +459,7 @@ function HistoricalMapFallback({ activationRef }: { activationRef?: Ref<HTMLDivE
       </div>
       <div className="fire-copernicus__map-wrap dev-tag-anchor" ref={activationRef}>
         <DataLoadingCard
+          variant="map"
           className="fire-copernicus__map fire-copernicus__map--loading"
           message={ui("Ανακτώνται οι νεότερες εγγραφές και προετοιμάζεται ο χάρτης.")}
         />
@@ -2005,11 +2013,12 @@ export default function App() {
   return (
     <>
       <main>
-        <AnalysisPromo />
+        <PageSections page="/">
+          <PageSection id="analysis-promo"><AnalysisPromo /></PageSection>
 
-        <DeferredHistoricalMap />
+        <PageSection id="historical-map"><DeferredHistoricalMap /></PageSection>
 
-        <section className="hero section-rule dev-tag-anchor">
+        <PageSection id="hero"><section className="hero section-rule dev-tag-anchor">
           <div className="dev-tag-stack dev-tag-stack--right">
             <ComponentTag name="HeroSection" />
             <ComponentTag name="hero section-rule" kind="CLASS" />
@@ -2021,7 +2030,9 @@ export default function App() {
               <div className="hero-chart__head">
                 <span className="eyebrow">{ui("Εκτίμηση δαπανών δημοσιων συμβασεων ")}<br /> {ui("για προληψη και αντιμετωπιση δασικων πυρκαγιων")}</span>
               </div>
-              <div className="hero-chart__plot">
+              {heroStatsLoading ? (
+                <DataLoadingCard variant="chart" className="hero-chart__skeleton" />
+              ) : <div className="hero-chart__plot">
                 <svg viewBox="0 0 760 300" role="img" aria-label={ui("Σωρευτική πορεία δαπανών ανά έτος")}>
                   {[1 / 3, 2 / 3].map((t, i) => {
                     const y = 230 - t * 200
@@ -2071,7 +2082,7 @@ export default function App() {
                     )
                   })}
                 </div>
-              </div>
+              </div>}
               <div className="hero-chart__legend">
                 {[...chartYears].reverse().map((year) => {
                   const { stroke, opacity } = getChartYearStyle(year, currentYear)
@@ -2088,7 +2099,7 @@ export default function App() {
 
           <div className="hero-right dev-tag-anchor">
             <DebugClassLabel name="hero-right" style={{ left: 'auto', right: '0.45rem' }} />
-            <div className="hero-amount-card dev-tag-anchor">
+            <div className="hero-amount-card dev-tag-anchor" aria-busy={heroStatsLoading}>
               <DebugClassLabel name="hero-amount-card" />
               <div className="eyebrow">
                 {heroStatsLoading
@@ -2098,13 +2109,13 @@ export default function App() {
                   : ui("Δαπάνες από {{v0}} έως {{v1}}", { v0: formatDateLabel(heroStats.periodMainStart, ui), v1: formatDateLabel(heroStats.periodMainEnd, ui) })}
               </div>
               <div className="hero-amount">
-                {heroStatsLoading ? '…' : heroStatsError ? '—' : formatEurCompact(heroStats.totalMain, ui)}
+                {heroStatsLoading ? <Skeleton width="75%" /> : heroStatsError ? '—' : formatEurCompact(heroStats.totalMain, ui)}
               </div>
               <div className="hero-subgrid">
                 <div>
                   <span className="label">{ui("Σύγκριση με ")}{currentYear - 1}</span>
                   <strong>
-                    {heroStatsLoading ? '…' : heroStatsError ? '—' : (
+                    {heroStatsLoading ? <Skeleton width="80%" /> : heroStatsError ? '—' : (
                       <>
                         <span style={{ color: pctColor(totalVsPrev1Pct) }}>
                           {formatPct(totalVsPrev1Pct)}
@@ -2119,7 +2130,7 @@ export default function App() {
                 <div>
                   <span className="label">{ui("Σύγκριση με ")}{currentYear - 2}</span>
                   <strong>
-                    {heroStatsLoading ? '…' : heroStatsError ? '—' : (
+                    {heroStatsLoading ? <Skeleton width="80%" /> : heroStatsError ? '—' : (
                       <>
                         <span style={{ color: pctColor(totalVsPrev2Pct) }}>
                           {formatPct(totalVsPrev2Pct)}
@@ -2134,7 +2145,7 @@ export default function App() {
                 <div>
                   <span className="label">{ui("Συχνότερη διαδικασία ανάθεσης")}</span>
                   <strong>
-                    {heroStatsLoading ? '…' : heroStatsError ? '—' : (
+                    {heroStatsLoading ? <Skeleton width="80%" /> : heroStatsError ? '—' : (
                       <>
                         {heroStats.topContractTypeCount} {ui("συμβάσεις έγιναν με ")}{category(heroStats.topContractType)}
                         {' '} |{' '}
@@ -2149,7 +2160,7 @@ export default function App() {
                 <div>
                   <span className="label">{ui("Συχνότερες Εργασίες")}</span>
                   <strong>
-                    {heroStatsLoading ? '…' : heroStatsError ? '—' : (
+                    {heroStatsLoading ? <Skeleton width="80%" /> : heroStatsError ? '—' : (
                       <>
                         {ui("Σε ")}{heroStats.topCpvCount}{ui("* συμβάσεις έχουν ως περιγραφή «")}{ui.description(heroStats.topCpvText)}»
                         {' '} |{' '}
@@ -2164,9 +2175,9 @@ export default function App() {
               </div>
             </div>
           </div>
-        </section>
+        </section></PageSection>
 
-        <section id="latest" className="news-wire section-rule dev-tag-anchor" aria-label={ui("Τελευταία ρεπορτάζ")}>
+        <PageSection id="latest-contracts"><section id="latest" className="news-wire section-rule dev-tag-anchor" aria-label={ui("Τελευταία ρεπορτάζ")}>
           <div className="dev-tag-stack dev-tag-stack--right">
             <ComponentTag name="LatestContractsSection" />
             <ComponentTag name="news-wire section-rule" kind="CLASS" />
@@ -2236,17 +2247,17 @@ export default function App() {
               </article>
             )}
           </div>
-        </section>
+        </section></PageSection>
 
-        {fundingGate.shouldLoad ? (
+        <PageSection id="funding">{fundingGate.shouldLoad ? (
           <Suspense fallback={<SectionFallback label={ui("Φόρτωση χρηματοδότησης")} />}>
             <Funding currentYear={currentYear} />
           </Suspense>
         ) : (
           <SectionFallback label={ui("Φόρτωση χρηματοδότησης")} activationRef={fundingGate.activationRef} />
-        )}
+        )}</PageSection>
 
-        {featuredRecordsGate.shouldLoad ? (
+        <PageSection id="featured-records">{featuredRecordsGate.shouldLoad ? (
           <Suspense fallback={<SectionFallback label={ui("Φόρτωση featured records")} />}>
             <FeaturedRecordsSection
               year={featuredRecordsYear}
@@ -2258,9 +2269,9 @@ export default function App() {
           </Suspense>
         ) : (
           <SectionFallback label={ui("Φόρτωση featured records")} activationRef={featuredRecordsGate.activationRef} />
-        )}
+        )}</PageSection>
 
-        {organizationSectionsGate.shouldLoad ? (
+        <PageSection id="organizations">{organizationSectionsGate.shouldLoad ? (
           <Suspense fallback={<SectionFallback label={ui("Φόρτωση οργανισμών")} />}>
             {HOME_ORGANIZATION_SECTIONS.map((config, index) => (
               <Fragment key={config.fallbackName}>
@@ -2284,9 +2295,9 @@ export default function App() {
           </Suspense>
         ) : (
           <SectionFallback label={ui("Φόρτωση οργανισμών")} activationRef={organizationSectionsGate.activationRef} />
-        )}
+        )}</PageSection>
 
-        {regionSectionGate.shouldLoad ? (
+        <PageSection id="region">{regionSectionGate.shouldLoad ? (
           <Suspense fallback={<SectionFallback label={ui("Φόρτωση περιφέρειας")} />}>
             <RegionSection
               data={regionSection}
@@ -2299,9 +2310,9 @@ export default function App() {
           </Suspense>
         ) : (
           <SectionFallback label={ui("Φόρτωση περιφέρειας")} activationRef={regionSectionGate.activationRef} />
-        )}
+        )}</PageSection>
 
-        <section id="about" className="about-panel section-rule dev-tag-anchor">
+        <PageSection id="about"><section id="about" className="about-panel section-rule dev-tag-anchor">
           <div className="dev-tag-stack dev-tag-stack--right">
             <ComponentTag name="AboutSection" />
             <ComponentTag name="about-panel section-rule" kind="CLASS" />
@@ -2384,7 +2395,23 @@ export default function App() {
               </div>
             </div>
           </div>
-        </section>
+        </section></PageSection>
+        <PageSection id="situation-map">
+          <Suspense fallback={<DataLoadingCard variant="map" />}><SituationMap /></Suspense>
+        </PageSection>
+        <PageSection id="fire-copernicus">
+          <Suspense fallback={<DataLoadingCard variant="map" />}><FireCopernicusSection /></Suspense>
+        </PageSection>
+        <PageSection id="fire-firms">
+          <Suspense fallback={<DataLoadingCard variant="map" />}><FireFirmsSection /></Suspense>
+        </PageSection>
+        <PageSection id="fire-now-ticker">
+          <Suspense fallback={<DataLoadingCard variant="news" />}><FireNowTicker /></Suspense>
+        </PageSection>
+        <PageSection id="news-ticker">
+          <Suspense fallback={<DataLoadingCard variant="news" />}><NewsTicker /></Suspense>
+        </PageSection>
+        </PageSections>
       </main>
 
       {selectedContract && (

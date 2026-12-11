@@ -1,3 +1,4 @@
+import PageSections, { PageSection } from '../components/PageSections'
 import { translatedOrganizationName } from '../i18n/organizationNames'
 import { useOverviewUi, greekOverviewUi, type OverviewUi } from '../i18n/overview'
 import { lazy, Suspense, startTransition, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react'
@@ -3264,6 +3265,7 @@ export default function MunicipalitiesPage() {
         <section className="municipality-page-note section-rule dev-tag-anchor">
           <ComponentTag name="municipality-page-note section-rule" kind="CLASS" className="component-tag--overlay" />
           <DataLoadingCard
+            variant="dashboard"
             title={ui("Φόρτωση profile δήμου")}
             message={ui("Ανακτώνται τα στοιχεία του δήμου και προετοιμάζεται το προφίλ του.")}
           />
@@ -3279,7 +3281,8 @@ export default function MunicipalitiesPage() {
         <ComponentTag name="municipalities-page" kind="CLASS" />
       </div>
 
-      <section className="maps-controls section-rule dev-tag-anchor" aria-busy={municipalitiesLoading}>
+      <PageSections page="/municipalities">
+        <PageSection id="filters"><section className="maps-controls section-rule dev-tag-anchor" aria-busy={municipalitiesLoading}>
         <div className="dev-tag-stack">
           <ComponentTag name="maps-controls section-rule" kind="CLASS" />
         </div>
@@ -3406,9 +3409,9 @@ export default function MunicipalitiesPage() {
           >
             {ui("Καθαρισμός")}</button>
         </div>
-      </section>
+      </section></PageSection>
 
-      <section className="municipality-profile-hero section-rule dev-tag-anchor">
+      <PageSection id="profile"><section className="municipality-profile-hero section-rule dev-tag-anchor">
         <div className="dev-tag-stack dev-tag-stack--right">
           <ComponentTag name="municipality-profile-hero section-rule" kind="CLASS" />
         </div>
@@ -4186,16 +4189,16 @@ export default function MunicipalitiesPage() {
             </div>
           )}
         </div>
-      </section>
+      </section></PageSection>
 
-      {pageError && (
+      <PageSection id="status">{pageError && (
         <section className="municipality-page-note section-rule dev-tag-anchor">
           <ComponentTag name="municipality-page-note section-rule" kind="CLASS" className="component-tag--overlay" />
           <span role="alert">{ui('Δεν ήταν δυνατή η φόρτωση δεδομένων')}</span>
         </section>
-      )}
+      )}</PageSection>
 
-      {hasSelectedMunicipality && !pageLoading ? (
+      <PageSection id="details">{hasSelectedMunicipality && !pageLoading ? (
         <>
           <section className="municipality-profile-metrics section-rule dev-tag-anchor" aria-label={ui("Κύριες μετρήσεις")}>
             <div className="dev-tag-stack dev-tag-stack--right">
@@ -4540,7 +4543,8 @@ export default function MunicipalitiesPage() {
             emptyMessage={ui("Δεν βρέθηκαν δικαιούχοι ενεργών συμβάσεων για τον επιλεγμένο δήμο.")}
           />
         </>
-      ) : null}
+      ) : null}</PageSection>
+      </PageSections>
 
       {selectedContract && (
         <ContractModal

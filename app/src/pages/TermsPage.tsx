@@ -1,9 +1,11 @@
+import PageSections, { PageSection } from '../components/PageSections'
 import { useOverviewUi } from '../i18n/overview'
 export default function TermsPage() {
   const ui = useOverviewUi()
   return (
     <main className="terms-page">
-      <article className="terms-document section-rule">
+      <PageSections page="/terms">
+        <PageSection id="document"><article className="terms-document section-rule">
         <header className="terms-document__header">
           <div className="eyebrow">{ui("FireWatch / Νομικές πληροφορίες")}</div>
           <h2>{ui("Όροι χρήσης")}</h2>
@@ -78,7 +80,8 @@ export default function TermsPage() {
               {ui("Για ερωτήσεις σχετικά με τους όρους, αιτήματα χρήσης υλικού ή αναφορές πιθανών σφαλμάτων στα δεδομένα, μπορείτε να επικοινωνείτε στη διεύθυνση troboukis[at]gmail[dot]com.")}</p>
           </section>
         </div>
-      </article>
+      </article></PageSection>
+      </PageSections>
     </main>
   )
 }

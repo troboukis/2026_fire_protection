@@ -215,6 +215,7 @@ export default function NewsTicker() {
       <div className="news-wire__items dev-tag-anchor" ref={itemsRef}>
         {loading && (
           <DataLoadingCard
+            variant="news"
             className="news-wire__loading-card"
             message={ui("Ανακτώνται τα τελευταία ρεπορτάζ πυρκαγιών.")}
           />

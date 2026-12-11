@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Skeleton } from './Skeleton'
 import { useAppI18n } from '../i18n/useAppI18n'
 
 type AmountSummaryProps = {
@@ -15,7 +16,7 @@ export default function AmountSummary({ totalCents, missingCount, loading, loadF
   return (
     <div className="diavgeia-payment-summary" aria-label={ariaLabel} aria-live="polite" aria-busy={loading}>
       <div className="diavgeia-payment-summary__amount">
-        {loading || loadFailed ? '—' : format.currency(totalCents / 100)}
+        {loading ? <Skeleton width="min(70%, 18rem)" /> : loadFailed ? '—' : format.currency(totalCents / 100)}
       </div>
       <div className="diavgeia-payment-summary__missing">
         {loading

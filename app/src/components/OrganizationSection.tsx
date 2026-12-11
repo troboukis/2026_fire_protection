@@ -112,7 +112,7 @@ function OrganizationActivityMap({
   }, [geojson, workPoints])
 
   if (!mapData) {
-    return <DataLoadingCard className="organization-map organization-map--empty" compact message={ui("Προετοιμάζεται ο χάρτης δραστηριότητας του φορέα.")} />
+    return <DataLoadingCard variant="map" className="organization-map organization-map--empty" compact message={ui("Προετοιμάζεται ο χάρτης δραστηριότητας του φορέα.")} />
   }
 
   if (mapData.points.length === 0) {
@@ -170,7 +170,7 @@ export default function OrganizationSection({
           <p>
             {ui("Δυναμική ενημέρωση δεδομένων από το Kεντρικό Ηλεκτρονικό Μητρώο Δημοσίων Συμβάσεων.")}</p>
         </div>
-        <DataLoadingCard message={ui("Ανακτώνται οι συμβάσεις και οι δείκτες για τον φορέα {{v0}}.", { v0: ui.organization(data.name) })} />
+        <DataLoadingCard variant="dashboard" message={ui("Ανακτώνται οι συμβάσεις και οι δείκτες για τον φορέα {{v0}}.", { v0: ui.organization(data.name) })} />
       </section>
     )
   }

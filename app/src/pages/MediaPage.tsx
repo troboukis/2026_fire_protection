@@ -1,3 +1,4 @@
+import PageSections, { PageSection } from '../components/PageSections'
 import { type OverviewUi, useOverviewUi } from '../i18n/overview'
 import type { ReactNode } from 'react'
 
@@ -227,47 +228,49 @@ export default function MediaPage() {
   const ui = useOverviewUi()
   return (
     <main className="media-page">
-      <header className="media-page__hero section-rule">
+      <PageSections page="/media">
+        <PageSection id="header"><header className="media-page__hero section-rule">
         <div className="eyebrow">FireWatch / Media</div>
         <h2>{ui("Δημοσιεύσεις")}</h2>
         <p>{ui("Άρθρα, συνεντεύξεις και εμφανίσεις σε ραδιόφωνο και τηλεόραση.")}</p>
-      </header>
+      </header></PageSection>
 
-      <section className="media-section section-rule" aria-label={ui("Τύπος και διαδίκτυο")}>
+      <PageSection id="articles"><section className="media-section section-rule" aria-label={ui("Τύπος και διαδίκτυο")}>
         <header className="media-section__header">
           <div className="eyebrow">{ui("01 / Τύπος & διαδίκτυο")}</div>
         </header>
         <div className="media-grid media-grid--articles">
           {articles.map((item) => <ArticleCard key={`${item.source}-${item.title}`} item={item} />)}
         </div>
-      </section>
+      </section></PageSection>
 
-      <section className="media-section section-rule" aria-label={ui("Ραδιόφωνο")}>
+      <PageSection id="radio"><section className="media-section section-rule" aria-label={ui("Ραδιόφωνο")}>
         <header className="media-section__header">
           <div className="eyebrow">{ui("02 / Ραδιόφωνο")}</div>
         </header>
         <div className="media-grid">
           {radioShows.map((item) => <BroadcastCard key={`${item.source}-${item.title}`} item={item} kind="radio" />)}
         </div>
-      </section>
+      </section></PageSection>
 
-      <section className="media-section section-rule" aria-label={ui("Τηλεόραση")}>
+      <PageSection id="television"><section className="media-section section-rule" aria-label={ui("Τηλεόραση")}>
         <header className="media-section__header">
           <div className="eyebrow">{ui("03 / Τηλεόραση")}</div>
         </header>
         <div className="media-grid">
           {televisionShows.map((item) => <BroadcastCard key={`${item.source}-${item.title}`} item={item} kind="tv" />)}
         </div>
-      </section>
+      </section></PageSection>
 
-      <section className="media-section section-rule" aria-label="Podcast">
+      <PageSection id="podcasts"><section className="media-section section-rule" aria-label="Podcast">
         <header className="media-section__header">
           <div className="eyebrow">04 / Podcast</div>
         </header>
         <div className="media-grid">
           {podcasts.map((item) => <BroadcastCard key={`${item.source}-${item.title}`} item={item} kind="podcast" />)}
         </div>
-      </section>
+      </section></PageSection>
+      </PageSections>
     </main>
   )
 }

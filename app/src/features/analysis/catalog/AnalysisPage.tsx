@@ -1,3 +1,4 @@
+import PageSections, { PageSection } from '../../../components/PageSections'
 import type { ComponentProps } from 'react'
 import AnalysisCard from './AnalysisCard'
 import { fireSeasonReview } from './fireSeasonReview'
@@ -57,7 +58,13 @@ export default function AnalysisPage() {
 
   return (
     <main className="analysis-catalog">
-      {sortedCards.map(card => <AnalysisCard key={card.to} {...card} />)}
+      <PageSections page="/analysis">
+        {sortedCards.map(card => (
+          <PageSection key={card.to} id={card.to === fireSeasonReview.to ? 'fire-season-review-2026' : card.to.split('/').filter(Boolean).slice(-1)[0].replace(/_/g, '-')}>
+            <AnalysisCard {...card} />
+          </PageSection>
+        ))}
+      </PageSections>
     </main>
   )
 }

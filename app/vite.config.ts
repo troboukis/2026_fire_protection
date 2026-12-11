@@ -5,6 +5,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { getCompanyUrlByAfm, normalizeAfm } from './server/gemiCompanyUrl.js'
 import { localizedPages } from './server/localizedPages'
+import { sectionPreferences } from './server/sectionPreferences'
 
 const appRoot = fileURLToPath(new URL('.', import.meta.url))
 
@@ -21,6 +22,7 @@ export default defineConfig(({ command }) => ({
   plugins: [
     react(),
     localizedPages(appRoot),
+    sectionPreferences(appRoot),
     {
       name: 'gemi-company-url-dev-api',
       configureServer(server) {

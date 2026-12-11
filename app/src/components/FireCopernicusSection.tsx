@@ -1046,6 +1046,7 @@ export default function FireCopernicusSection() {
           </p>
         </div>
         <DataLoadingCard
+          variant="map"
           className="fire-copernicus__loading-card"
           message={ui("Ανακτώνται οι νεότερες εγγραφές Copernicus και προετοιμάζεται ο χάρτης.")}
         />

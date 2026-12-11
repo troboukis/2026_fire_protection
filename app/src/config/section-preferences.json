@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "pages": {
+    "/": [
+      {
+        "id": "news-ticker",
+        "label": "NewsTicker",
+        "visible": false
+      },
+      {
+        "id": "situation-map",
+        "label": "SituationMap",
+        "visible": false
+      },
+      {
+        "id": "fire-firms",
+        "label": "FireFirmsSection",
+        "visible": false
+      },
+      {
+        "id": "fire-copernicus",
+        "label": "FireCopernicusSection",
+        "visible": false
+      },
+      {
+        "id": "fire-now-ticker",
+        "label": "FireNowTicker",
+        "visible": false
+      },
+      {
+        "id": "analysis-promo",
+        "label": "AnalysisPromo",
+        "visible": true
+      },
+      {
+        "id": "historical-map",
+        "label": "HistoricalMap",
+        "visible": true
+      },
+      {
+        "id": "hero",
+        "label": "HeroSection",
+        "visible": true
+      },
+      {
+        "id": "latest-contracts",
+        "label": "LatestContractsSection",
+        "visible": true
+      },
+      {
+        "id": "funding",
+        "label": "Funding",
+        "visible": true
+      },
+      {
+        "id": "featured-records",
+        "label": "FeaturedRecordsSection",
+        "visible": true
+      },
+      {
+        "id": "organizations",
+        "label": "OrganizationSection",
+        "visible": true
+      },
+      {
+        "id": "region",
+        "label": "RegionSection",
+        "visible": true
+      },
+      {
+        "id": "about",
+        "label": "AboutSection",
+        "visible": true
+      }
+    ],
+    "/contracts": [
+      {
+        "id": "summary",
+        "label": "ContractsSummary",
+        "visible": true
+      },
+      {
+        "id": "filters",
+        "label": "ContractsFilters",
+        "visible": true
+      },
+      {
+        "id": "results",
+        "label": "ContractsResults",
+        "visible": true
+      }
+    ],
+    "/diavgeia": [
+      {
+        "id": "summary",
+        "label": "DiavgeiaSummary",
+        "visible": true
+      },
+      {
+        "id": "filters",
+        "label": "DiavgeiaFilters",
+        "visible": true
+      },
+      {
+        "id": "results",
+        "label": "DiavgeiaResults",
+        "visible": true
+      }
+    ],
+    "/maps": [
+      {
+        "id": "filters",
+        "label": "MapsFilters",
+        "visible": true
+      },
+      {
+        "id": "map",
+        "label": "GreeceMap",
+        "visible": true
+      },
+      {
+        "id": "legend",
+        "label": "MapLegend",
+        "visible": true
+      }
+    ],
+    "/municipalities": [
+      {
+        "id": "filters",
+        "label": "MunicipalityFilters",
+        "visible": true
+      },
+      {
+        "id": "profile",
+        "label": "MunicipalityProfile",
+        "visible": true
+      },
+      {
+        "id": "status",
+        "label": "MunicipalityStatus",
+        "visible": true
+      },
+      {
+        "id": "details",
+        "label": "MunicipalityDetails",
+        "visible": true
+      }
+    ],
+    "/media": [
+      {
+        "id": "header",
+        "label": "MediaHeader",
+        "visible": true
+      },
+      {
+        "id": "articles",
+        "label": "Articles",
+        "visible": true
+      },
+      {
+        "id": "radio",
+        "label": "Radio",
+        "visible": true
+      },
+      {
+        "id": "television",
+        "label": "Television",
+        "visible": true
+      },
+      {
+        "id": "podcasts",
+        "label": "Podcasts",
+        "visible": true
+      }
+    ],
+    "/environment-ministry": [
+      {
+        "id": "dashboard",
+        "label": "EnvironmentMinistryDashboard",
+        "visible": true
+      }
+    ],
+    "/analysis/antinero-west-attica": [
+      {
+        "id": "header",
+        "label": "AntineroHeader",
+        "visible": true
+      },
+      {
+        "id": "explorer",
+        "label": "AntineroExplorer",
+        "visible": true
+      }
+    ],
+    "/analysis/statistics": [
+      {
+        "id": "content",
+        "label": "StatisticalAnalysis",
+        "visible": true
+      }
+    ],
+    "/analysis/yearly_report": [
+      {
+        "id": "content",
+        "label": "YearlyReport",
+        "visible": true
+      }
+    ],
+    "/analysis/methodology_guide": [
+      {
+        "id": "content",
+        "label": "MethodologyGuide",
+        "visible": true
+      }
+    ],
+    "/terms": [
+      {
+        "id": "document",
+        "label": "TermsDocument",
+        "visible": true
+      }
+    ],
+    "/privacy": [
+      {
+        "id": "document",
+        "label": "PrivacyDocument",
+        "visible": true
+      }
+    ],
+    "/analysis": [
+      {
+        "id": "yearly-report",
+        "label": "AnalysisCard · Yearly report",
+        "visible": true
+      },
+      {
+        "id": "methodology-guide",
+        "label": "AnalysisCard · Methodology",
+        "visible": true
+      },
+      {
+        "id": "fire-season-review-2026",
+        "label": "AnalysisCard · Fire season review",
+        "visible": true
+      },
+      {
+        "id": "west-attica-fire-2026",
+        "label": "AnalysisCard · West Attica fire",
+        "visible": true
+      },
+      {
+        "id": "antinero-west-attica",
+        "label": "AnalysisCard · AntiNERO",
+        "visible": true
+      },
+      {
+        "id": "statistics",
+        "label": "AnalysisCard · Statistics",
+        "visible": true
+      }
+    ]
+  }
+}

@@ -1,9 +1,11 @@
+import PageSections, { PageSection } from '../components/PageSections'
 import { useOverviewUi } from '../i18n/overview'
 export default function PrivacyPage() {
   const ui = useOverviewUi()
   return (
     <main className="terms-page">
-      <article className="terms-document section-rule">
+      <PageSections page="/privacy">
+        <PageSection id="document"><article className="terms-document section-rule">
         <header className="terms-document__header">
           <div className="eyebrow">{ui("FireWatch / Νομικές πληροφορίες")}</div>
           <h2>{ui("Πολιτική απορρήτου και cookies")}</h2>
@@ -83,7 +85,8 @@ export default function PrivacyPage() {
               {ui("Η πολιτική μπορεί να ενημερώνεται όταν αλλάζουν οι λειτουργίες, οι πάροχοι ή το ισχύον πλαίσιο. Η ισχύουσα έκδοση δημοσιεύεται σε αυτή τη σελίδα μαζί με την ημερομηνία τελευταίας ενημέρωσης.")}</p>
           </section>
         </div>
-      </article>
+      </article></PageSection>
+      </PageSections>
     </main>
   )
 }

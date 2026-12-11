@@ -96,7 +96,7 @@ function RegionActivityMap({
   }, [geojson, workPoints])
 
   if (!mapData) {
-    return <DataLoadingCard className="organization-map organization-map--empty" compact message={ui("Προετοιμάζεται ο χάρτης δραστηριότητας της περιφέρειας.")} />
+    return <DataLoadingCard variant="map" className="organization-map organization-map--empty" compact message={ui("Προετοιμάζεται ο χάρτης δραστηριότητας της περιφέρειας.")} />
   }
 
   return (
@@ -154,7 +154,7 @@ export default function RegionSection({
           <p className="note-text organization__header-note">
             {ui("Η περιφέρεια επιλέγεται τυχαία σε κάθε ανανέωση της σελίδας.")}</p>
         </div>
-        <DataLoadingCard message={ui("Ανακτώνται οι συμβάσεις και οι δείκτες για την {{v0}}.", { v0: ui.organization(data.name) })} />
+        <DataLoadingCard variant="dashboard" message={ui("Ανακτώνται οι συμβάσεις και οι δείκτες για την {{v0}}.", { v0: ui.organization(data.name) })} />
       </section>
     )
   }

@@ -1,10 +1,10 @@
+import PageSections, { PageSection } from '../components/PageSections'
 import { translatedOrganizationName } from '../i18n/organizationNames'
 import { useOverviewUi } from '../i18n/overview'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as d3 from 'd3'
 import ComponentTag from '../components/ComponentTag'
 import ContractModal, { type ContractModalContract } from '../components/ContractModal'
-import DevViewToggle from '../components/DevViewToggle'
 import type { DiavgeiaDecisionCardView } from '../components/DiavgeiaDecisionCard'
 import { GreeceMap } from '../components/GreeceMap'
 import MapSelectionPanel, { type SelectionKind, type SelectionSource } from '../components/MapSelectionPanel'
@@ -1263,7 +1263,6 @@ export default function MapsPage() {
   return (
     <>
       <div className="maps-page dev-tag-anchor">
-        <DevViewToggle />
         <div className="dev-tag-stack dev-tag-stack--right">
           <ComponentTag name="MapsPage" />
           <ComponentTag name="maps-page" kind="CLASS" />
@@ -1271,7 +1270,8 @@ export default function MapsPage() {
         <div className="maps-page__texture" aria-hidden="true" />
 
         <div className="maps-main">
-          <section className="maps-top dev-tag-anchor">
+          <PageSections page="/maps">
+            <PageSection id="filters"><section className="maps-top dev-tag-anchor">
             <ComponentTag name="maps-top" kind="CLASS" className="component-tag--overlay" />
             <section className="maps-controls dev-tag-anchor">
               <div className="dev-tag-stack">
@@ -1361,9 +1361,9 @@ export default function MapsPage() {
                 </label>
               </div>
             </section>
-          </section>
+          </section></PageSection>
 
-          <section className="maps-stage section-rule dev-tag-anchor">
+          <PageSection id="map"><section className="maps-stage section-rule dev-tag-anchor">
             <div className="dev-tag-stack dev-tag-stack--right">
               <ComponentTag name="maps-stage section-rule" kind="CLASS" />
             </div>
@@ -1419,9 +1419,9 @@ export default function MapsPage() {
                 showChoropleth={showChoropleth}
               />
             </div>
-          </section>
+          </section></PageSection>
 
-          <div className="maps-legend dev-tag-anchor" aria-live="polite">
+          <PageSection id="legend"><div className="maps-legend dev-tag-anchor" aria-live="polite">
             <ComponentTag
               name="maps-legend"
               kind="CLASS"
@@ -1446,7 +1446,8 @@ export default function MapsPage() {
             <p className="maps-legend__note">
               {ui("* Ως ")}<strong>{ui("ενεργές")}</strong> {ui("συμβάσεις εννοούμε τις συμβάσεις που είτε υπεγράφησαν το ")}{mapYear}{ui(", είτε υπεγράφησαν πριν το ")}{mapYear} {ui("αλλά είχαν ρητή ημερομηνία λήξης του έργου εντός του ")}{mapYear}.
             </p>
-          </div>
+          </div></PageSection>
+          </PageSections>
         </div>
 
         <MapSelectionPanel

@@ -30,7 +30,7 @@ export default function TopAuthoritiesSection({ rows, totalSpendM, loading = fal
       <ComponentTag name="TopAuthoritiesSection" />
       <div className="eyebrow">{ui("Κορυφαίοι Φορείς κατά Συνολική Δαπάνη (χ.ΦΠΑ)")}</div>
       {loading ? (
-        <DataLoadingCard message={ui("Ανακτάται η κατάταξη φορέων με βάση τη συνολική δαπάνη.")} />
+        <DataLoadingCard variant="text" message={ui("Ανακτάται η κατάταξη φορέων με βάση τη συνολική δαπάνη.")} />
       ) : (
         <>
           <div className="ca-double-grid">

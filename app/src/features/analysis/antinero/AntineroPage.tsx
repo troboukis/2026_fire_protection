@@ -1,3 +1,4 @@
+import PageSections, { PageSection } from '../../../components/PageSections'
 import { useOverviewUi } from '../../../i18n/overview'
 import { useSearchParams } from 'react-router-dom'
 import { LocalizedLink as Link } from '../../../routing/LocalizedLink'
@@ -52,13 +53,14 @@ export default function AntineroPage() {
 
   return <main className="analysis-detail-page">
     <nav aria-label={ui("Πλοήγηση ανάλυσης")}><Link className="analysis-back" to="/analysis">{ui("← Όλες οι αναλύσεις")}</Link></nav>
-    <header className="section-rule section-head">
+    <PageSections page="/analysis/antinero-west-attica">
+      <PageSection id="header"><header className="section-rule section-head">
       <div className="eyebrow">{ui("Δίκτυο συμβάσεων")}</div>
       <h2>{ui("Συμβάσεις AntiNERO στη Δυτική Αττική")}</h2>
       <p className="analysis-header-note">{ui("Το καλοκαίρι του 2026 σημαδεύτηκε από τη ")}<Link to="https://www.fire-watch-app.gr/municipalities?municipality=9230" target="_blank" rel="noopener noreferrer"> {ui("μεγάλη πυρκαγιά στη Δυτική Αττική")}</Link>{ui(", η οποία κατέκαψε πάνω από 110.000 στρέμματα. Η χαρτογράφηση των δημοσίων συμβάσεων που αφορούν σε έργα αντιπυρικής προστασίας (AntiNero) στη Δυτική Αττική πραγματοποιείται στο πλαίσιο προώθησης της διαφάνειας και λογοδοσίας στα έργα αντιπυρικής προστασίας που υλοποιούνται στα δάση της χώρας. Το δίκτυο συμβάσεων που προκύπτει, καθώς και η σύνδεσή τους με τις αντίστοιχες αποφάσεις στη Διαύγεια, βοηθούν ώστε ευαισθητοποιημένοι πολίτες, οργανισμοί και ερευνητές να εμβαθύνουν και να αξιολογήσουν τις δημόσιες συμβάσεις που αφορούν τα έργα αυτά, αποκτώντας μια πληρέστερη εικόνα.")}</p>
       <div className="report-meta">{ui("Ανάλυση ")}{ui.language === 'en' ? 'of ' : ''}{originals.length} {ui("συμβάσεων (ΚΗΜΔΗΣ) και ")}{report.decisions.length} {ui("εγγράφων (Διαύγεια) από το 2023 έως το 2026. ")}<br />{ui("Ενδέχεται να λείπουν συμβάσεις από την ανάλυση.")}</div>
-    </header>
-    <section className="report-workspace section-rule report-workspace--overview" aria-label={ui("Εξερεύνηση συμβάσεων")}>
+    </header></PageSection>
+    <PageSection id="explorer"><section className="report-workspace section-rule report-workspace--overview" aria-label={ui("Εξερεύνηση συμβάσεων")}>
       <div className="report-explorer">
         <AntineroNetwork contractIds={report.contracts.map(item => item.id)} relationKinds={relationKinds} onSelect={select} onConnection={selectConnection} />
       </div>
@@ -113,6 +115,7 @@ export default function AntineroPage() {
         {decision && <p className="report-source-note">{ui("Πηγή: Διαύγεια. Η ημερομηνία έκδοσης δεν ταυτίζεται απαραίτητα με την ημερομηνία εργασιών ή πληρωμής.")}</p>}
       </aside>}
       </AntineroFocus>}
-    </section>
+    </section></PageSection>
+    </PageSections>
   </main>
 }

@@ -336,7 +336,7 @@ export function GreeceMap({
     <div ref={containerRef} style={{ position: 'relative', width: '100%', height: '100%' }}>
       <ComponentTag name="GreeceMap" className="component-tag--overlay" />
       {!geojson && (
-        <DataLoadingCard className="map-loading" compact message={ui("Προετοιμάζεται ο εθνικός χάρτης συμβάσεων.")} />
+        <DataLoadingCard variant="map" className="map-loading" compact message={ui("Προετοιμάζεται ο εθνικός χάρτης συμβάσεων.")} />
       )}
       <svg
         ref={svgRef}

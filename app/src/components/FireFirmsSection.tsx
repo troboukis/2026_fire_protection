@@ -495,6 +495,7 @@ export default function FireFirmsSection() {
             {ui("Δορυφορικές παρατηρήσεις από δορυφόρους της NASA που καταγράφουν θερμικές ανωμαλίες στο έδαφος της Ελλάδας. Μία θερμική ανωμαλία δεν συνεπάγεται οτι αποτελεί πυρκαγιά.")}</p>
         </div>
         <DataLoadingCard
+          variant="map"
           className="fire-copernicus__loading-card"
           message={ui("Ανακτώνται οι ενεργές θερμικές ανωμαλίες NASA FIRMS.")}
         />

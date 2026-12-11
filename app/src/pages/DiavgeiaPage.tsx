@@ -1,3 +1,4 @@
+import PageSections, { PageSection } from '../components/PageSections'
 import { translatedOrganizationName } from '../i18n/organizationNames'
 import { useProcurementI18n } from '../i18n/useProcurementI18n'
 import { useEffect, useMemo, useState } from 'react'
@@ -5,7 +6,6 @@ import { useSearchParams } from 'react-router-dom'
 import AmountSummary from '../components/AmountSummary'
 import ComponentTag from '../components/ComponentTag'
 import DataLoadingCard from '../components/DataLoadingCard'
-import DevViewToggle from '../components/DevViewToggle'
 import DiavgeiaModal from '../components/DiavgeiaModal'
 import OrganizationFilter from '../components/OrganizationFilter'
 import type { DiavgeiaDecisionCardView } from '../components/DiavgeiaDecisionCard'
@@ -297,9 +297,9 @@ export default function DiavgeiaPage() {
 
   return (
     <div className={`contracts-page diavgeia-page${selectedDecision ? ' contracts-page--modal-open' : ''}`}>
-      <DevViewToggle />
       <ComponentTag name="DiavgeiaPage" />
-      <header className="contracts-header contracts-header--amount-summary section-rule">
+      <PageSections page="/diavgeia">
+        <PageSection id="summary"><header className="contracts-header contracts-header--amount-summary section-rule">
         <div>
           <div className="eyebrow">{p('searchHeading')}</div>
           <h1>{t('navigation:diavgeia')}</h1>
@@ -328,9 +328,9 @@ export default function DiavgeiaPage() {
             </label>
           </AmountSummary>
         )}
-      </header>
+      </header></PageSection>
 
-      <section className="contracts-filters contracts-filters--diavgeia section-rule">
+      <PageSection id="filters"><section className="contracts-filters contracts-filters--diavgeia section-rule">
         <input
           className="contracts-filter contracts-filter--search"
           value={q}
@@ -370,14 +370,14 @@ export default function DiavgeiaPage() {
           type="date"
           aria-label={p('dateTo')}
         />
-      </section>
+      </section></PageSection>
 
-      <section className="contracts-table-wrap section-rule">
+      <PageSection id="results"><section className="contracts-table-wrap section-rule">
         <div className="contracts-status-legend diavgeia-status-legend" aria-label={p('decisionLinkLegend')}>
           <span><i className="contracts-status-legend__swatch diavgeia-status-legend__swatch--linked" /><span>{p('linkedToContract')}</span></span>
         </div>
         {loading ? (
-          <DataLoadingCard message={p('loadingDecisions')} />
+          <DataLoadingCard variant="table" columns={6} message={p('loadingDecisions')} />
         ) : (
           <>
             <table className="contracts-table diavgeia-table">
@@ -492,7 +492,8 @@ export default function DiavgeiaPage() {
             </div>
           </>
         )}
-      </section>
+      </section></PageSection>
+      </PageSections>
 
       {selectedDecision && (
         <DiavgeiaModal

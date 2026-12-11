@@ -1,3 +1,4 @@
+import PageSections, { PageSection } from '../../../components/PageSections'
 import { useOverviewUi } from '../../../i18n/overview'
 import { LocalizedLink as Link } from '../../../routing/LocalizedLink'
 import ErrorBoundary from '../../../components/ErrorBoundary'
@@ -10,9 +11,11 @@ export default function YearlyReportPage() {
   return (
     <main className="analysis-detail-page">
       <nav aria-label={ui("Πλοήγηση ανάλυσης")}><Link className="analysis-back" to="/analysis">{ui("← Όλες οι αναλύσεις")}</Link></nav>
-      <ErrorBoundary fallback={<div className="yr-empty-note">{ui("Η αναφορά δεν είναι διαθέσιμη προσωρινά.")}</div>}>
+      <PageSections page="/analysis/yearly_report">
+        <PageSection id="content"><ErrorBoundary fallback={<div className="yr-empty-note">{ui("Η αναφορά δεν είναι διαθέσιμη προσωρινά.")}</div>}>
         <YearlyReport />
-      </ErrorBoundary>
+      </ErrorBoundary></PageSection>
+      </PageSections>
     </main>
   )
 }

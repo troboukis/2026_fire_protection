@@ -1,3 +1,4 @@
+import PageSections, { PageSection } from '../components/PageSections'
 import { translatedOrganizationName } from '../i18n/organizationNames'
 import { useProcurementI18n } from '../i18n/useProcurementI18n'
 import { useEffect, useMemo, useState } from 'react'
@@ -7,7 +8,6 @@ import BeneficiaryLink from '../components/BeneficiaryLink'
 import ContractModal, { type ContractModalContract } from '../components/ContractModal'
 import ComponentTag from '../components/ComponentTag'
 import DataLoadingCard from '../components/DataLoadingCard'
-import DevViewToggle from '../components/DevViewToggle'
 import SearchableSelectFilter from '../components/SearchableSelectFilter'
 import { attachBeneficiaryGemi } from '../lib/beneficiaryGemi'
 import { summarizeContractAmounts } from '../lib/contractAmount'
@@ -836,9 +836,9 @@ export default function ContractsPage() {
 
   return (
     <div className={`contracts-page${selectedContract ? ' contracts-page--modal-open' : ''}`}>
-      <DevViewToggle />
       <ComponentTag name="ContractsPage" />
-      <header className="contracts-header contracts-header--amount-summary section-rule">
+      <PageSections page="/contracts">
+        <PageSection id="summary"><header className="contracts-header contracts-header--amount-summary section-rule">
         <div>
           <div className="eyebrow">{p('searchHeading')}</div>
           <h1>{p('allContracts')}</h1>
@@ -856,9 +856,9 @@ export default function ContractsPage() {
           loadFailed={loadFailed}
           ariaLabel={p('contractsTotal')}
         />
-      </header>
+      </header></PageSection>
 
-      <section className="contracts-filters contracts-filters--cpv section-rule">
+      <PageSection id="filters"><section className="contracts-filters contracts-filters--cpv section-rule">
         <input
           className="contracts-filter contracts-filter--search"
           value={q}
@@ -910,15 +910,15 @@ export default function ContractsPage() {
           min="0"
           placeholder={p('minimumAmount')}
         />
-      </section>
+      </section></PageSection>
 
-      <section className="contracts-table-wrap section-rule">
+      <PageSection id="results"><section className="contracts-table-wrap section-rule">
         <div className="contracts-status-legend" aria-label={p('contractStatusLegend')}>
           <span><i className="contracts-status-legend__swatch contracts-status-legend__swatch--cancelled" />{p('cancelled')}</span>
           <span><i className="contracts-status-legend__swatch contracts-status-legend__swatch--modified" />{p('modified')}</span>
         </div>
         {loading ? (
-          <DataLoadingCard message={p('loadingContracts')} />
+          <DataLoadingCard variant="table" message={p('loadingContracts')} />
         ) : (
           <>
             <table className="contracts-table">
@@ -1028,7 +1028,8 @@ export default function ContractsPage() {
             </div>
           </>
         )}
-      </section>
+      </section></PageSection>
+      </PageSections>
 
       {selectedContract && (
         <ContractModal

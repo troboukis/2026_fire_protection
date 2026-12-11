@@ -1529,6 +1529,7 @@ export default function SituationMap() {
             style={{ left: 'auto', right: '0.45rem' }}
           />
           <DataLoadingCard
+            variant="map"
             className="fire-copernicus__map fire-copernicus__map--loading"
             message={ui("Ανακτώνται οι νεότερες εγγραφές Copernicus και προετοιμάζεται ο χάρτης.")}
           />
@@ -1667,6 +1668,7 @@ export default function SituationMap() {
             />
             {isDateFilterLoading && (
               <DataLoadingCard
+                variant="map"
                 compact
                 className="fire-copernicus__date-loading-overlay"
                 title={ui("Φόρτωση χάρτη")}

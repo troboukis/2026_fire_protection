@@ -215,7 +215,7 @@ export default function StatisticalAnalysis() {
           <p className="ca-header-note">
             {ui("Ανακτώνται οι δημοσιευμένες συμβάσεις και οι συγκεντρωτικές μετρήσεις για το διάστημα 2024 έως σήμερα.")}</p>
         </div>
-        <DataLoadingCard message={ui("Υπολογίζονται οι δείκτες, τα γραφήματα και οι κατανομές της ανάλυσης.")} />
+        <DataLoadingCard variant="dashboard" message={ui("Υπολογίζονται οι δείκτες, τα γραφήματα και οι κατανομές της ανάλυσης.")} />
       </section>
     )
   }

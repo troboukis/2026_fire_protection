@@ -1,6 +1,8 @@
 import { useOverviewUi, greekOverviewUi, type OverviewUi } from '../i18n/overview'
 import { useEffect, useState } from 'react'
 import ComponentTag from './ComponentTag'
+import DataLoadingCard from './DataLoadingCard'
+import { Skeleton } from './Skeleton'
 import { supabase } from '../lib/supabase'
 import type { Municipality, MuniFireYear } from '../types'
 
@@ -313,7 +315,7 @@ export function MunicipalityPanel({ id, onBack }: Props) {
     return () => { cancelled = true }
   }, [id])
 
-  if (loading) return <div><ComponentTag name="MunicipalityPanel" /><p>{ui("Φόρτωση…")}</p></div>
+  if (loading) return <div><ComponentTag name="MunicipalityPanel" /><DataLoadingCard variant="dashboard" title={ui("Φόρτωση…")} /></div>
   if (error)   return <div><ComponentTag name="MunicipalityPanel" /><p role="alert">{ui('Δεν ήταν δυνατή η φόρτωση δεδομένων')}</p></div>
   if (!data)   return null
 
@@ -331,13 +333,13 @@ export function MunicipalityPanel({ id, onBack }: Props) {
       <h1>{ui.organization(data.name)}</h1>
 
       <p>
-        {ui("Πυρκαγιές 2000–2024: ")}{fireLoading ? '…' : fmtNum(totalFires, undefined, ui)} ·{' '}
-        {ui("Καμμένη έκταση: ")}{fireLoading ? '…' : fmtNum(Math.round(totalHa), undefined, ui)} {ui("εκτ.")}{worstYear && ui(" · Χειρότερη χρονιά: {{v0}}", { v0: worstYear.year })}
+        {ui("Πυρκαγιές 2000–2024: ")}{fireLoading ? <Skeleton width="4rem" /> : fmtNum(totalFires, undefined, ui)} ·{' '}
+        {ui("Καμμένη έκταση: ")}{fireLoading ? <Skeleton width="4rem" /> : fmtNum(Math.round(totalHa), undefined, ui)} {ui("εκτ.")}{worstYear && ui(" · Χειρότερη χρονιά: {{v0}}", { v0: worstYear.year })}
       </p>
 
       <p>
         {ui("Αποφάσεις 2026:")}{' '}
-        {procLoading ? '…' : ui("{{v0}} δημοτικές, {{v1}} περιφερειακές", { v0: municipalDecisionCount2026, v1: coverageDecisionCount2026 })}
+        {procLoading ? <Skeleton width="12rem" /> : ui("{{v0}} δημοτικές, {{v1}} περιφερειακές", { v0: municipalDecisionCount2026, v1: coverageDecisionCount2026 })}
       </p>
 
       {!procLoading && localProcurement.length > 0 && (

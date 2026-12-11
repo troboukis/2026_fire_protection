@@ -7,6 +7,7 @@ import { LocalizedLink as Link } from '../routing/LocalizedLink'
 import ComponentTag from './ComponentTag'
 import ContractModal, { type ContractModalContract } from './ContractModal'
 import DataLoadingCard from './DataLoadingCard'
+import { Skeleton } from './Skeleton'
 import DiavgeiaDecisionCard, { type DiavgeiaDecisionCardView } from './DiavgeiaDecisionCard'
 import FeaturedRecordsSection, { type BeneficiaryInsightRow, type FeaturedRecordContract } from './FeaturedRecordsSection'
 import LatestContractCard from './LatestContractCard'
@@ -659,7 +660,7 @@ function EnvironmentWorksMap({
   }, [geojson, isCompactViewport, mapTilerApiKey, workPoints])
 
   if (!mapData) {
-    return <DataLoadingCard className="environment-map environment-map--loading" compact message={ui("Προετοιμάζεται ο χάρτης εργασιών του ΥΠΕΝ.")} />
+    return <DataLoadingCard variant="map" className="environment-map environment-map--loading" compact message={ui("Προετοιμάζεται ο χάρτης εργασιών του ΥΠΕΝ.")} />
   }
 
   if (!mapData.points.length) {
@@ -1229,16 +1230,27 @@ export default function EnvironmentMinistryDashboard() {
         <header className="environment-dashboard__hero">
           <div className="environment-dashboard__hero-copy">
             <div className="eyebrow">{ui("Υπουργείο Περιβάλλοντος")}</div>
-            <h1>{ui("Το {{v0}} δαπάνησε {{v1}} σε εργασίες πυροπροστασίας", { v0: CURRENT_YEAR, v1: formatEur(data.signedCurrentAmount, ui) })}</h1>
-            <p>
-              {ui("{{v0}} Το ποσό αφορά νέες συμβάσεις και όχι παλιότερες συμβάσεις που είναι ενεργές* το {{v1}}.", { v0: currentYearDirectAwardBreakdownNote, v1: CURRENT_YEAR })}
-            </p>
+            {loading ? (
+              <div className="skeleton-lines" aria-hidden="true">
+                <Skeleton width="90%" height="2rem" />
+                <Skeleton width="75%" height="2rem" />
+                <Skeleton width="95%" />
+                <Skeleton width="80%" />
+              </div>
+            ) : (
+              <>
+                <h1>{ui("Το {{v0}} δαπάνησε {{v1}} σε εργασίες πυροπροστασίας", { v0: CURRENT_YEAR, v1: formatEur(data.signedCurrentAmount, ui) })}</h1>
+                <p>
+                  {ui("{{v0}} Το ποσό αφορά νέες συμβάσεις και όχι παλιότερες συμβάσεις που είναι ενεργές* το {{v1}}.", { v0: currentYearDirectAwardBreakdownNote, v1: CURRENT_YEAR })}
+                </p>
+              </>
+            )}
           </div>
           <div className="environment-dashboard__hero-year" aria-hidden="true">{CURRENT_YEAR}</div>
         </header>
 
         {loading && (
-          <DataLoadingCard className="environment-dashboard__loading" message={ui("Ανακτώνται τα συγκεντρωτικά στοιχεία του {{v0}}.", { v0: ui.organization(data.ministryName) })} />
+          <DataLoadingCard variant="dashboard" className="environment-dashboard__loading" message={ui("Ανακτώνται τα συγκεντρωτικά στοιχεία του {{v0}}.", { v0: ui.organization(data.ministryName) })} />
         )}
 
         {!loading && error && (

@@ -1,10 +1,13 @@
 import { useAppI18n } from '../i18n/useAppI18n'
+import { SkeletonContent, type SkeletonVariant } from './Skeleton'
 
 type Props = {
   title?: string
   message?: string
   className?: string
   compact?: boolean
+  variant?: SkeletonVariant
+  columns?: number
 }
 
 export default function DataLoadingCard({
@@ -12,23 +15,18 @@ export default function DataLoadingCard({
   message,
   className,
   compact = false,
+  variant = compact ? 'text' : 'cards',
+  columns,
 }: Props) {
   const { t } = useAppI18n()
   return (
     <div
-      className={`data-loading-card${compact ? ' data-loading-card--compact' : ''}${className ? ` ${className}` : ''}`}
+      className={`data-loading-card data-loading-card--${variant}${compact ? ' data-loading-card--compact' : ''}${className ? ` ${className}` : ''}`}
       role="status"
       aria-live="polite"
     >
-      <div className="data-loading-card__graphic" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </div>
-      <div className="data-loading-card__copy">
-        <strong>{title ?? t('common:loadingData')}</strong>
-        <p>{message ?? t('common:retrievingLatest')}</p>
-      </div>
+      <span className="sr-only">{title ?? t('common:loadingData')}. {message ?? t('common:retrievingLatest')}</span>
+      <SkeletonContent variant={variant} columns={columns} />
     </div>
   )
 }
