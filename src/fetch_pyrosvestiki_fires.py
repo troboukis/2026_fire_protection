@@ -499,6 +499,7 @@ def upsert_incidents(
             row["source_location"],
             row["source_post_id"],
             row["source_url"],
+            "google" if row["lat"] is not None and row["lon"] is not None else None,
         )
         for row in incidents
     ]
@@ -513,7 +514,8 @@ def upsert_incidents(
                   region, regional_unit, municipality_key, municipality_normalized_value,
                   municipality_raw, fuel_type, start_date, days_burning, status_updated_at,
                   lat, lon, formatted_address, place_id, geocode_query, geocoded_at,
-                  status, raw, source, source_account, source_location, source_post_id, source_url
+                  status, raw, source, source_account, source_location, source_post_id, source_url,
+                  coordinate_source
                 ) VALUES %s
                 ON CONFLICT (incident_key) DO UPDATE SET
                   first_seen_at = LEAST(current_fires.first_seen_at, EXCLUDED.first_seen_at),
@@ -532,12 +534,21 @@ def upsert_incidents(
                   start_date = LEAST(current_fires.start_date, EXCLUDED.start_date),
                   days_burning = EXCLUDED.days_burning,
                   status_updated_at = EXCLUDED.status_updated_at,
-                  lat = COALESCE(EXCLUDED.lat, current_fires.lat),
-                  lon = COALESCE(EXCLUDED.lon, current_fires.lon),
-                  formatted_address = COALESCE(EXCLUDED.formatted_address, current_fires.formatted_address),
-                  place_id = COALESCE(EXCLUDED.place_id, current_fires.place_id),
-                  geocode_query = COALESCE(EXCLUDED.geocode_query, current_fires.geocode_query),
-                  geocoded_at = COALESCE(EXCLUDED.geocoded_at, current_fires.geocoded_at),
+                  lat = CASE WHEN current_fires.coordinate_source = 'fireservice_feed'
+                    THEN current_fires.lat ELSE COALESCE(EXCLUDED.lat, current_fires.lat) END,
+                  lon = CASE WHEN current_fires.coordinate_source = 'fireservice_feed'
+                    THEN current_fires.lon ELSE COALESCE(EXCLUDED.lon, current_fires.lon) END,
+                  formatted_address = CASE WHEN current_fires.coordinate_source = 'fireservice_feed'
+                    THEN current_fires.formatted_address ELSE COALESCE(EXCLUDED.formatted_address, current_fires.formatted_address) END,
+                  place_id = CASE WHEN current_fires.coordinate_source = 'fireservice_feed'
+                    THEN current_fires.place_id ELSE COALESCE(EXCLUDED.place_id, current_fires.place_id) END,
+                  geocode_query = CASE WHEN current_fires.coordinate_source = 'fireservice_feed'
+                    THEN current_fires.geocode_query ELSE COALESCE(EXCLUDED.geocode_query, current_fires.geocode_query) END,
+                  geocoded_at = CASE WHEN current_fires.coordinate_source = 'fireservice_feed'
+                    THEN current_fires.geocoded_at ELSE COALESCE(EXCLUDED.geocoded_at, current_fires.geocoded_at) END,
+                  coordinate_source = CASE WHEN current_fires.coordinate_source = 'fireservice_feed'
+                    THEN current_fires.coordinate_source
+                    ELSE COALESCE(EXCLUDED.coordinate_source, current_fires.coordinate_source) END,
                   status = EXCLUDED.status,
                   raw = CASE
                     WHEN current_fires.source = 'fireservice_x' THEN
@@ -586,7 +597,7 @@ def upsert_incidents(
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Ingest forest-fire posts from @pyrosvestiki as a 500 fallback.")
+    parser = argparse.ArgumentParser(description="Ingest forest-fire posts from @pyrosvestiki as a live-feed fallback.")
     parser.add_argument("--username", default=X_USERNAME)
     parser.add_argument("--start-time", help="Inclusive ISO-8601 start time; default is 24 hours ago.")
     parser.add_argument("--end-time", help="Exclusive ISO-8601 end time.")

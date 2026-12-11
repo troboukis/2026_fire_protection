@@ -76,14 +76,20 @@ python fetch_diavgeia.py
 
 ## Current fires data source
 
-The live `public.current_fires` dataset and the homepage fire ticker are sourced from the Hellenic Fire Service live incidents page:
+The live `public.current_fires` dataset and the homepage fire ticker are sourced from the Hellenic Fire Service JSON feed:
 
-- URL: `https://www.fireservice.gr/el/energa-symvanta/`
-- Scraper: `src/scrape_forest_fires.py`
-- Scope used in the frontend: active fires only, excluding rows with status `ΛΗΞΗ`
+- URL: `https://symvanta.fireservice.gr/index.php?feed=1`
+- Collector: `src/scrape_forest_fires.py`; only `buckets.forest` is collected.
+- Apply `sql/071_current_fires_json_feed.sql` before the first update. It adds a stable Fire Service ID and coordinate provenance to the existing table, and protects official feed coordinates from FIRMS replacement. No history table or snapshot files are created.
+- Status codes 3/4/5 remain active; 6 means `ΛΗΞΗ`. Previously active incidents missing from a complete, valid, recent forest snapshot become `ΛΗΞΗ` and `is_current=false` without being deleted. A valid empty forest list closes the previously active incidents; missing/malformed/stale feed data causes no incident writes.
+- Native coordinates take priority; Google is only a fallback for missing coordinates. Original incident JSON and the latest feed metadata are kept in each row's `raw` field. A unique legacy match preserves its primary key and 112 links.
+- HTTP 304 causes no writes. The conditional ETag comes from a successfully stored recent snapshot, with no runner-local state files. Refreshes update only changed rows in one transaction.
+- Preview using `python src/scrape_forest_fires.py --dry-run`. It uses a read-only database session and makes no Google/OpenAI calls.
 
-When the embedded live-incidents iframe returns HTTP 500, the same scraper automatically
-runs `src/fetch_pyrosvestiki_fires.py` as a fallback. The fallback reads forest-fire posts
+On a feed network or HTTP failure, the collector automatically runs
+`src/fetch_pyrosvestiki_fires.py` as a fallback (disabled during dry runs). Invalid JSON,
+unknown forest statuses and stale snapshots stop the update without invoking X.
+The fallback reads forest-fire posts
 from the official `@pyrosvestiki` X account, follows reply threads, extracts and geocodes
 one fire location, and stores it in `public.current_fires` with explicit X source metadata.
 X-sourced fires are displayed as current only for 24 hours after their latest relevant post.

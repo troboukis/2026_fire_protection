@@ -497,7 +497,11 @@ export function ZoomableSunburst({ data }: { data: SunburstDatum | null }) {
         .style('display', 'block')
         .style('left', `${event.clientX - rect.left + 12}px`)
         .style('top', `${event.clientY - rect.top - 8}px`)
-        .html(`<strong>${pathText}</strong><span>${nodeType}</span><em>${ui('{{v0}} συμβάσεις', { v0: Number(node.value ?? 0).toLocaleString(ui.locale) })}</em>`)
+        .text('')
+
+      tooltip.append('strong').text(pathText)
+      tooltip.append('span').text(nodeType)
+      tooltip.append('em').text(ui('{{v0}} συμβάσεις', { v0: Number(node.value ?? 0).toLocaleString(ui.locale) }))
     }
 
     const moveTooltip = (event: MouseEvent) => {

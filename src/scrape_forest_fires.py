@@ -3,21 +3,22 @@
 """
 scrape_forest_fires.py
 ----------------------
-Scrapes active/live forest fire events (ΔΑΣΙΚΕΣ ΠΥΡΚΑΓΙΕΣ) from the Hellenic
-Fire Service live-events page:
+Collects forest/agricultural fire events from the Hellenic Fire Service JSON feed:
 
-    https://www.fireservice.gr/el/energa-symvanta/
+    https://symvanta.fireservice.gr/index.php?feed=1
 
 Output: upserts the cumulative latest-state dataset into `public.current_fires`.
 
 Requirements:
-    pip install requests beautifulsoup4 lxml psycopg2-binary
+    pip install requests psycopg2-binary
 
 Usage:
     python scrape_forest_fires.py
     # optional:
-    python scrape_forest_fires.py --all      # keep every category, not only forest fires
-    python scrape_forest_fires.py --db-path  # override DATABASE_URL
+    python scrape_forest_fires.py --dry-run  # preview using read-only database access
+    python scrape_forest_fires.py --db-path DATABASE_URL
+
+Apply sql/071_current_fires_json_feed.sql before the first database update.
 """
 
 from __future__ import annotations
@@ -26,6 +27,8 @@ import argparse
 import csv
 import hashlib
 import importlib.util
+import json
+import math
 import os
 import re
 import sys
@@ -34,16 +37,18 @@ from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
 from typing import Iterable
-from urllib.parse import urljoin
+from zoneinfo import ZoneInfo
 
 import psycopg2
 import requests
-from bs4 import BeautifulSoup
-from bs4.element import NavigableString, Tag
-from bs4.exceptions import FeatureNotFound
 from psycopg2.extras import RealDictCursor, execute_values
 
-URL = "https://www.fireservice.gr/el/energa-symvanta/"
+URL = "https://symvanta.fireservice.gr/index.php?feed=1"
+LIVE_PAGE_SOURCE = "fireservice_live_page"
+FEED_COORDINATES = "fireservice_feed"
+ATHENS_TZ = ZoneInfo("Europe/Athens")
+FEED_MAX_AGE = timedelta(minutes=30)
+FEED_STATUS = {"3": "ΣΕ ΕΞΕΛΙΞΗ", "4": "ΜΕΡΙΚΟΣ ΕΛΕΓΧΟΣ", "5": "ΠΛΗΡΗΣ ΕΛΕΓΧΟΣ", "6": "ΛΗΞΗ"}
 ROOT = Path(__file__).resolve().parents[1]
 FIRE_MUNICIPALITY_MAPPING_PATH = ROOT / "data" / "mappings" / "fire_municipality_mapping.csv"
 REGION_TO_MUNICIPALITIES_PATH = ROOT / "data" / "mappings" / "region_to_municipalities.csv"
@@ -499,6 +504,9 @@ def existing_geocoding_for_event(event: dict, existing_rows: list[dict] | None) 
         else choose_existing_incident_key(base, existing_by_base.get(base, []))
     )
     existing = existing_by_key.get(incident_key)
+    feed_id = clean(event.get("fireservice_incident_id"))
+    if feed_id:
+        existing = next((row for row in normalized_existing_rows if row.get("fireservice_incident_id") == feed_id), existing)
     if not existing or not clean(existing.get("lat")) or not clean(existing.get("lon")):
         return None
 
@@ -509,6 +517,7 @@ def existing_geocoding_for_event(event: dict, existing_rows: list[dict] | None) 
         "place_id": clean(existing.get("place_id")),
         "geocode_query": clean(existing.get("geocode_query")),
         "geocoded_at": clean(existing.get("geocoded_at")),
+        "coordinate_source": clean(existing.get("coordinate_source")),
     }
 
 
@@ -524,12 +533,16 @@ def geolocate_events(
 
     for event in events:
         row = dict(event)
+        if row.get("coordinate_source") == FEED_COORDINATES and valid_coordinates(row.get("lat"), row.get("lon")):
+            enriched.append(row)
+            continue
         query = build_geocode_query(row)
         row["geocode_query"] = query
         is_active = normalize_identity_value(row.get("status")) != "ΛΗΞΗ"
         existing_geocoding = existing_geocoding_for_event(row, existing_rows) if is_active else None
         if existing_geocoding:
             row.update(existing_geocoding)
+            row["coordinate_source"] = existing_geocoding.get("coordinate_source")
             enriched.append(row)
             continue
         if is_active and query and query not in geocode_cache:
@@ -543,6 +556,7 @@ def geolocate_events(
             row["formatted_address"] = geo["formatted_address"]
             row["place_id"] = geo["place_id"]
             row["geocoded_at"] = scraped_at.isoformat(timespec="seconds")
+            row["coordinate_source"] = "google"
         else:
             row["lat"] = None
             row["lon"] = None
@@ -579,11 +593,12 @@ def build_incident_key(base: str, start: str | None) -> str:
 def parse_iso_datetime(value: str | None) -> datetime:
     text = clean(value)
     if not text:
-        return datetime.min
+        return datetime.min.replace(tzinfo=timezone.utc)
     try:
-        return datetime.fromisoformat(text)
+        parsed = datetime.fromisoformat(text)
+        return parsed.replace(tzinfo=parsed.tzinfo or timezone.utc).astimezone(timezone.utc)
     except ValueError:
-        return datetime.min
+        return datetime.min.replace(tzinfo=timezone.utc)
 
 
 def current_duplicate_rank(row: dict[str, str]) -> tuple[datetime, bool, bool, datetime]:
@@ -727,316 +742,186 @@ def merge_with_existing(
     )
 
 
-def fetch(url: str = URL, timeout: int = 30) -> tuple[str, str]:
-    session = requests.Session()
-    session.headers.update(HEADERS)
-    current_url = url
-
-    # The public page currently embeds the live incidents in an iframe.
-    for _ in range(2):
-        resp = session.get(current_url, timeout=timeout)
-        resp.raise_for_status()
-        # The page is served as UTF-8; enforce it to avoid mojibake.
-        resp.encoding = resp.encoding or resp.apparent_encoding or "utf-8"
-        html = resp.text
-        soup = make_soup(html)
-        iframe = soup.find("iframe", src=True)
-        if not iframe or "symvanta" not in iframe["src"].lower():
-            return html, resp.url
-        current_url = urljoin(resp.url, iframe["src"])
-
-    return html, resp.url
+def source_datetime(value: object) -> datetime:
+    """The feed has local Greek wall-clock times without a UTC offset."""
+    text = clean(value)
+    if not text or " " not in text and "T" not in text:
+        raise ValueError("Missing or invalid Fire Service timestamp")
+    parsed = datetime.fromisoformat(text)
+    return parsed.replace(tzinfo=parsed.tzinfo or ATHENS_TZ).astimezone(timezone.utc)
 
 
-def make_soup(html: str) -> BeautifulSoup:
-    for parser in ("lxml", "html.parser"):
+def valid_coordinates(lat: object, lon: object) -> bool:
+    latitude, longitude = parse_decimal_or_none(lat), parse_decimal_or_none(lon)
+    return (
+        latitude is not None and longitude is not None
+        and math.isfinite(latitude) and math.isfinite(longitude)
+        and -90 <= latitude <= 90 and -180 <= longitude <= 180
+        and (latitude, longitude) != (0, 0)
+    )
+
+
+class FeedUnavailable(RuntimeError):
+    pass
+
+
+def fetch_feed(url: str = URL, etag: str | None = None, timeout: int = 30) -> tuple[dict | None, str | None]:
+    headers = {**HEADERS, "Accept": "application/json"}
+    if etag:
+        headers["If-None-Match"] = etag
+    try:
+        response = requests.get(url, headers=headers, timeout=timeout)
+        response.raise_for_status()
+    except requests.RequestException as exc:
+        raise FeedUnavailable("Fire Service feed request failed") from exc
+    if response.status_code == 304:
+        if not etag:
+            raise ValueError("Unexpected HTTP 304 without a previously stored feed")
+        return None, etag
+    payload = response.json()
+    if not isinstance(payload, dict):
+        raise ValueError("Fire Service feed must be a JSON object")
+    return payload, response.headers.get("ETag")
+
+
+def parse_feed(payload: dict, observed_at: datetime, *, url: str = URL, etag: str | None = None) -> list[dict]:
+    """Validate the entire forest bucket before any database write or closure."""
+    generated_at = source_datetime(payload.get("generated_at"))
+    if not -timedelta(minutes=5) <= observed_at - generated_at <= FEED_MAX_AGE:
+        raise ValueError("Fire Service feed is stale or has an invalid generation time")
+    buckets = payload.get("buckets")
+    if not isinstance(buckets, dict) or not isinstance(buckets.get("forest"), list):
+        raise ValueError("Fire Service feed is missing the forest list")
+    events: list[dict] = []
+    seen: set[str] = set()
+    for item in buckets["forest"]:
+        if not isinstance(item, dict):
+            raise ValueError("Invalid forest incident object")
+        feed_id = clean(item.get("symban_id"))
+        status_id = clean(item.get("statusid"))
+        if not feed_id.isascii() or not feed_id.isdigit() or feed_id in seen:
+            raise ValueError("Missing, invalid or duplicate Fire Service incident ID")
+        if status_id not in FEED_STATUS:
+            raise ValueError(f"Unknown forest incident status: {status_id}")
+        seen.add(feed_id)
+        start = datetime.strptime(clean(item.get("hmsym")), "%d/%m/%Y").date()
+        if start > observed_at.astimezone(ATHENS_TZ).date():
+            raise ValueError("Forest incident has a future start date")
+        updated_at = source_datetime(item.get("last_update_datetime"))
+        native_coordinates = valid_coordinates(item.get("latitude"), item.get("longitude"))
+        events.append({
+            "incident_key": f"fireservice-{feed_id}",
+            "fireservice_incident_id": feed_id,
+            "category": "ΔΑΣΙΚΕΣ ΠΥΡΚΑΓΙΕΣ",
+            "region": re.sub(r"^ΠΕΡΙΦΕΡΕΙΑ\s+", "", clean(item.get("perio")), flags=re.IGNORECASE),
+            "regional_unit": "",  # per_xwr is a municipal unit, not a regional unit.
+            "municipality": clean(item.get("dhmos")),
+            "fuel_type": clean(item.get("incidentsubtype")),
+            "start": start.strftime("%d/%m/%Y"),
+            "days_burning": str((observed_at.astimezone(ATHENS_TZ).date() - start).days + 1),
+            "status": FEED_STATUS[status_id],
+            "status_updated_at": updated_at.isoformat(timespec="seconds"),
+            "is_current": "false" if status_id == "6" else "true",
+            "lat": float(item["latitude"]) if native_coordinates else None,
+            "lon": float(item["longitude"]) if native_coordinates else None,
+            "coordinate_source": FEED_COORDINATES if native_coordinates else "",
+            "formatted_address": "", "place_id": "", "geocode_query": "", "geocoded_at": "",
+            "source": LIVE_PAGE_SOURCE, "source_url": url,
+            "source_account": "", "source_post_id": "",
+            "source_location": clean(item.get("locationdescription")),
+            "raw": json.dumps({"feed_url": url, "generated_at": payload["generated_at"], "etag": etag, "incident": item}, ensure_ascii=False),
+        })
+    return events
+
+
+def stored_feed_etag(rows: list[dict], url: str, now: datetime) -> str | None:
+    if any(row.get("source") == "fireservice_x" and clean(row.get("is_current")).lower() == "true" for row in rows):
+        return None
+    cached: list[tuple[datetime, str]] = []
+    for row in rows:
         try:
-            return BeautifulSoup(html, parser)
-        except FeatureNotFound:
+            raw = json.loads(row.get("raw") or "null")
+            if not isinstance(raw, dict) or raw.get("feed_url") != url or not raw.get("etag"):
+                continue
+            generated_at = source_datetime(raw.get("generated_at"))
+            if -timedelta(minutes=5) <= now - generated_at <= FEED_MAX_AGE:
+                cached.append((generated_at, str(raw["etag"])))
+        except (ValueError, TypeError):
             continue
-    return BeautifulSoup(html, "html.parser")
+    return max(cached)[1] if cached else None
 
 
-def _header_map(header_cells: list[str]) -> dict[str, int]:
-    """Map semantic field names to column indexes using header text heuristics."""
-    mapping: dict[str, int] = {}
-    for i, h in enumerate(header_cells):
-        norm = strip_accents(h)
-        if any(w in norm for w in ("ΚΑΤΗΓΟΡΙΑ", "ΕΙΔΟΣ")):
-            mapping.setdefault("category", i)
-        elif any(w in norm for w in ("ΝΟΜΟΣ", "ΠΕΡΙΦ. ΕΝΟΤΗΤΑ", "ΠΕΡΙΦΕΡΕΙΑΚΗ")):
-            mapping.setdefault("regional_unit", i)
-        elif any(w in norm for w in ("ΠΕΡΙΦΕΡΕΙΑ", "REGION")):
-            mapping.setdefault("region", i)
-        elif any(w in norm for w in ("ΔΗΜΟΣ",)):
-            mapping.setdefault("municipality", i)
-        elif any(w in norm for w in ("ΤΟΠΟΘΕΣΙΑ", "ΤΟΠΟΣ", "ΠΕΡΙΟΧΗ")):
-            mapping.setdefault("fuel_type", i)
-        elif any(w in norm for w in ("ΕΝΑΡΞΗ", "ΗΜ/ΝΙΑ", "ΗΜΕΡΟΜΗΝΙΑ", "ΩΡΑ")):
-            mapping.setdefault("start", i)
-        elif any(w in norm for w in ("ΚΑΤΑΣΤΑΣΗ", "STATUS")):
-            mapping.setdefault("status", i)
-        elif "ΣΥΜΒΑΝ" in norm:
-            mapping.setdefault("category", i)
-    return mapping
-
-
-STATUS_BY_PANEL_CLASS = {
-    "panel-red": "ΣΕ ΕΞΕΛΙΞΗ",
-    "panel-yellow": "ΜΕΡΙΚΟΣ ΕΛΕΓΧΟΣ",
-    "panel-green": "ΠΛΗΡΗΣ ΕΛΕΓΧΟΣ",
-    "bg-info": "ΛΗΞΗ",
-}
-
-
-def parse_status_label(text: str) -> str:
-    cleaned = clean(text)
-    if not cleaned:
-        return ""
-    m = re.match(r"^([A-ZΑ-ΩΆ-Ώ\s]+?)\s*\(\d+\)$", cleaned)
-    if m:
-        return clean(m.group(1))
-    return ""
-
-
-def parse_tabbed_events(soup: BeautifulSoup) -> list[dict]:
-    events: list[dict] = []
-
-    for section in soup.select("div.tabcontent"):
-        heading = section.find(["h2", "h3", "h4"])
-        category = clean(heading.get_text(" ", strip=True)) if heading else ""
-        if not category:
+def reject_older_snapshot(payload: dict, rows: list[dict], url: str) -> None:
+    generated_at = source_datetime(payload.get("generated_at"))
+    for row in rows:
+        try:
+            raw = json.loads(row.get("raw") or "null")
+            previous = source_datetime(raw.get("generated_at")) if isinstance(raw, dict) and raw.get("feed_url") == url else None
+        except (ValueError, TypeError):
             continue
-
-        current_status = ""
-        for child in section.children:
-            if isinstance(child, NavigableString):
-                status = parse_status_label(str(child))
-                if status:
-                    current_status = status
-                continue
-            if not isinstance(child, Tag):
-                continue
-            if child.name == "h2" or child.name == "h3" or child.name == "h4":
-                continue
-
-            block_status = current_status or infer_status_from_block(child)
-            event = parse_tabbed_event_block(child, category, block_status)
-            if event:
-                events.append(event)
-
-    return events
+        if previous is not None and generated_at < previous:
+            raise ValueError("Fire Service snapshot is older than the last stored snapshot")
 
 
-def infer_status_from_block(block: Tag) -> str:
-    classes = set(block.get("class", []))
-    for class_name, status in STATUS_BY_PANEL_CLASS.items():
-        if class_name in classes:
-            return status
-    return ""
+def legacy_feed_match(event: dict, existing: dict) -> bool:
+    """Only a unique match in both directions may inherit a legacy primary key."""
+    return (
+        not clean(existing.get("fireservice_incident_id"))
+        and existing.get("source") in (LIVE_PAGE_SOURCE, "fireservice_x")
+        and clean(existing.get("start")) == event["start"]
+        and bool(event.get("municipality_key"))
+        and event.get("municipality_key") == existing.get("municipality_key")
+        and normalize_region_value(event.get("region")) == normalize_region_value(existing.get("region"))
+        and bool(event.get("fuel_type"))
+        and normalize_identity_value(event.get("fuel_type")) == normalize_identity_value(existing.get("fuel_type"))
+    )
 
 
-def parse_tabbed_event_block(block: Tag, category: str, status: str) -> dict | None:
-    panel_heading = block.find("div", class_="panel-heading") if block.name == "div" else None
-    container = panel_heading or block
-    table = container.find("table")
-    if not table:
-        return None
-
-    tds = table.find_all("td")
-    primary = tds[0] if tds else None
-    timing = tds[1] if len(tds) > 1 else None
-    if primary is None:
-        return None
-
-    primary_lines = [clean(s) for s in primary.stripped_strings if clean(s)]
-    region = ""
-    municipality = ""
-    fuel_type = ""
-    if primary_lines:
-        region = re.sub(r"^ΠΕΡΙΦΕΡΕΙΑ\s+", "", primary_lines[0], flags=re.IGNORECASE)
-    if len(primary_lines) > 1:
-        municipality = re.sub(r"^Δ\.\s*", "", primary_lines[1], flags=re.IGNORECASE)
-    if len(primary_lines) > 2:
-        fuel_type = " / ".join(primary_lines[2:])
-
-    timing_text = clean(timing.get_text(" ", strip=True)) if timing else ""
-    start_match = re.search(r"ΕΝΑΡΞΗ\s+(\d{2}/\d{2}/\d{4})", timing_text)
-    start = start_match.group(1) if start_match else ""
-
-    raw = clean(container.get_text(" ", strip=True))
-    return {
-        "category": category,
-        "region": region,
-        "regional_unit": "",
-        "municipality": municipality,
-        "fuel_type": fuel_type,
-        "start": start,
-        "status": status,
-        "raw": raw,
+def merge_feed_incidents(events: list[dict], existing_rows: list[dict], observed_at: datetime) -> list[dict]:
+    previous = [normalize_existing_incident_row(row) for row in existing_rows]
+    merged = {row["incident_key"]: dict(row) for row in previous}
+    by_feed_id: dict[str, dict] = {}
+    for row in previous:
+        feed_id = clean(row.get("fireservice_incident_id"))
+        if feed_id:
+            if feed_id in by_feed_id:
+                raise ValueError("Duplicate Fire Service ID in existing incidents")
+            by_feed_id[feed_id] = row
+    candidates = {
+        event["fireservice_incident_id"]: [row for row in previous if legacy_feed_match(event, row)]
+        for event in events if event["fireservice_incident_id"] not in by_feed_id
     }
-
-
-def parse_events(html: str) -> list[dict]:
-    """Parse every event row from the page and return a list of dicts.
-
-    The page has historically been rendered as an HTML <table>. This parser
-    tries the table first; if no table is present it falls back to any
-    repeating card-style elements that look event-like.
-    """
-    soup = make_soup(html)
-    events: list[dict] = []
-
-    # --- Strategy 0: current tabbed incident layout ------------------------
-    tabbed_events = parse_tabbed_events(soup)
-    if tabbed_events:
-        return tabbed_events
-
-    # --- Strategy 1: HTML tables -------------------------------------------
-    for table in soup.find_all("table"):
-        headers = [clean(th.get_text()) for th in table.find_all("th")]
-        if not headers:
-            # Some tables put the header in the first row as <td>
-            first_row = table.find("tr")
-            if first_row:
-                headers = [clean(td.get_text()) for td in first_row.find_all(["td", "th"])]
-        hmap = _header_map(headers)
+    current_keys: set[str] = set()
+    observed = observed_at.isoformat(timespec="seconds")
+    for event in events:
+        feed_id = event["fireservice_incident_id"]
+        existing = by_feed_id.get(feed_id)
+        possible = candidates.get(feed_id, [])
+        if existing is None and len(possible) == 1:
+            key = possible[0]["incident_key"]
+            if sum(any(row["incident_key"] == key for row in matches) for matches in candidates.values()) == 1:
+                existing = possible[0]
+        key = existing["incident_key"] if existing else event["incident_key"]
+        row = dict(existing or {})
+        row.update(event)
+        row["incident_key"] = key
+        row["first_seen_at"] = clean((existing or {}).get("first_seen_at")) or observed
+        row["last_seen_at"] = observed
+        if not valid_coordinates(row.get("lat"), row.get("lon")) and existing:
+            for field in ("lat", "lon", "coordinate_source", "formatted_address", "place_id", "geocode_query", "geocoded_at"):
+                row[field] = existing.get(field, "")
+        merged[key] = row
+        current_keys.add(key)
+    for key, row in merged.items():
         if (
-            not hmap
-            or "category" not in hmap
-            and "fuel_type" not in hmap
-            and "municipality" not in hmap
+            key not in current_keys and clean(row.get("is_current")).lower() == "true"
+            and row.get("source") in (LIVE_PAGE_SOURCE, "fireservice_x")
+            and is_forest_fire(row.get("category", ""))
         ):
-            continue  # not an events table
+            row["is_current"] = "false"
+            row["status"] = "ΛΗΞΗ"
+    return list(merged.values())
 
-        for tr in table.find_all("tr")[1:]:
-            cells = [clean(td.get_text(" ", strip=True)) for td in tr.find_all(["td", "th"])]
-            if not cells or all(not c for c in cells):
-                continue
-            row = {
-                "category":       cells[hmap["category"]]       if "category"       in hmap and hmap["category"]       < len(cells) else "",
-                "region":         cells[hmap["region"]]         if "region"         in hmap and hmap["region"]         < len(cells) else "",
-                "regional_unit":  cells[hmap["regional_unit"]]  if "regional_unit"  in hmap and hmap["regional_unit"]  < len(cells) else "",
-                "municipality":   cells[hmap["municipality"]]   if "municipality"   in hmap and hmap["municipality"]   < len(cells) else "",
-                "fuel_type":      cells[hmap["fuel_type"]]      if "fuel_type"      in hmap and hmap["fuel_type"]      < len(cells) else "",
-                "start":          cells[hmap["start"]]          if "start"          in hmap and hmap["start"]          < len(cells) else "",
-                "status":         cells[hmap["status"]]         if "status"         in hmap and hmap["status"]         < len(cells) else "",
-                "raw":            " | ".join(cells),
-            }
-            events.append(row)
-
-    if events:
-        return events
-
-    # --- Strategy 2: repeating card / list items ---------------------------
-    # Fallback for when the site renders each event as a <div>/<li> block.
-    candidates = soup.select(
-        "div.views-row, li.views-row, article, div.event, div.incident, "
-        "div.symvan, div[class*='event'], div[class*='symvan']"
-    )
-    seen_raw: set[str] = set()
-    for el in candidates:
-        text = clean(el.get_text(" ", strip=True))
-        if not text or text in seen_raw:
-            continue
-        seen_raw.add(text)
-        row = {
-            "category": "",
-            "region": "",
-            "regional_unit": "",
-            "municipality": "",
-            "fuel_type": "",
-            "start": "",
-            "status": "",
-            "raw": text,
-        }
-
-        # Try to pick well-known labels out of the block.
-        for label_key, field in (
-            ("Κατηγορία", "category"),
-            ("Είδος", "category"),
-            ("Περιφέρεια", "region"),
-            ("Περιφερειακή", "regional_unit"),
-            ("Νομός", "regional_unit"),
-            ("Δήμος", "municipality"),
-            ("Τοποθεσία", "fuel_type"),
-            ("Τοπος", "fuel_type"),
-            ("Ημ", "start"),
-            ("Ώρα", "start"),
-            ("Έναρξη", "start"),
-            ("Κατάσταση", "status"),
-        ):
-            m = re.search(
-                rf"{label_key}[^A-Za-zΑ-Ωα-ω0-9]{{0,4}}([^|•·\n]+?)(?=\s{{2,}}|$|\||•|·|\n)",
-                text,
-            )
-            if m and not row[field]:
-                row[field] = clean(m.group(1))
-        events.append(row)
-
-    return events
-
-
-def filter_forest(events: Iterable[dict]) -> list[dict]:
-    return [e for e in events if is_forest_fire(e.get("category", "") or e.get("raw", ""))]
-
-
-def ensure_current_fires_table(conn) -> None:
-    cur = conn.cursor()
-    cur.execute(
-        f"""
-        CREATE TABLE IF NOT EXISTS {CURRENT_FIRES_TABLE} (
-          incident_key TEXT PRIMARY KEY,
-          first_seen_at TIMESTAMPTZ NOT NULL,
-          last_seen_at TIMESTAMPTZ NOT NULL,
-          is_current BOOLEAN NOT NULL DEFAULT TRUE,
-          category TEXT NOT NULL,
-          region TEXT,
-          regional_unit TEXT,
-          municipality_key TEXT,
-          municipality_normalized_value TEXT,
-          municipality_raw TEXT,
-          fuel_type TEXT,
-          start_date DATE,
-          days_burning INTEGER,
-          status_updated_at TIMESTAMPTZ,
-          lat NUMERIC(9, 6),
-          lon NUMERIC(9, 6),
-          formatted_address TEXT,
-          place_id TEXT,
-          geocode_query TEXT,
-          geocoded_at TIMESTAMPTZ,
-          status TEXT,
-          raw TEXT
-        )
-        """
-    )
-    cur.execute(
-        f"""
-        ALTER TABLE {CURRENT_FIRES_TABLE}
-          DROP COLUMN IF EXISTS scraped_at,
-          DROP COLUMN IF EXISTS created_at,
-          DROP COLUMN IF EXISTS updated_at
-        """
-    )
-    cur.execute(f"ALTER TABLE {CURRENT_FIRES_TABLE} ENABLE ROW LEVEL SECURITY")
-    cur.execute(
-        f"""
-        ALTER TABLE {CURRENT_FIRES_TABLE}
-          ADD COLUMN IF NOT EXISTS lat NUMERIC(9, 6),
-          ADD COLUMN IF NOT EXISTS lon NUMERIC(9, 6),
-          ADD COLUMN IF NOT EXISTS formatted_address TEXT,
-          ADD COLUMN IF NOT EXISTS place_id TEXT,
-          ADD COLUMN IF NOT EXISTS geocode_query TEXT,
-          ADD COLUMN IF NOT EXISTS geocoded_at TIMESTAMPTZ
-        """
-    )
-    cur.execute(f"CREATE INDEX IF NOT EXISTS idx_current_fires_is_current ON {CURRENT_FIRES_TABLE} (is_current)")
-    cur.execute(f"CREATE INDEX IF NOT EXISTS idx_current_fires_municipality_key ON {CURRENT_FIRES_TABLE} (municipality_key)")
-    cur.execute(f"CREATE INDEX IF NOT EXISTS idx_current_fires_status ON {CURRENT_FIRES_TABLE} (status)")
-    cur.execute(f"CREATE INDEX IF NOT EXISTS idx_current_fires_lat_lon ON {CURRENT_FIRES_TABLE} (lat, lon)")
-    conn.commit()
-    cur.close()
 
 
 def load_existing_incidents_db(conn) -> list[dict[str, str]]:
@@ -1065,8 +950,11 @@ def load_existing_incidents_db(conn) -> list[dict[str, str]]:
           geocode_query,
           geocoded_at,
           status,
-          raw
-        FROM {CURRENT_FIRES_TABLE}
+          raw,
+          source, source_account, source_location, source_post_id, source_url,
+          to_jsonb(cf) ->> 'fireservice_incident_id' AS fireservice_incident_id,
+          to_jsonb(cf) ->> 'coordinate_source' AS coordinate_source
+        FROM {CURRENT_FIRES_TABLE} cf
         """
     )
     rows = list(cur.fetchall())
@@ -1108,7 +996,9 @@ def parse_float_or_none(value: object | None) -> float | None:
     return parse_decimal_or_none(value)
 
 
-def upsert_current_fires(conn, rows: list[dict[str, str]]) -> None:
+def upsert_current_fires(conn, rows: list[dict[str, str]], *, commit: bool = True) -> None:
+    if not rows:
+        return
     payload = [
         (
             clean(row.get("incident_key")),
@@ -1133,11 +1023,13 @@ def upsert_current_fires(conn, rows: list[dict[str, str]]) -> None:
             parse_iso_datetime_or_none(row.get("geocoded_at")),
             clean(row.get("status")) or None,
             clean(row.get("raw")) or None,
-            "fireservice_live_page",
-            None,
-            None,
-            None,
-            URL,
+            clean(row.get("source")) or LIVE_PAGE_SOURCE,
+            clean(row.get("source_account")) or None,
+            clean(row.get("source_location")) or None,
+            clean(row.get("source_post_id")) or None,
+            clean(row.get("source_url")) or None,
+            clean(row.get("fireservice_incident_id")) or None,
+            clean(row.get("coordinate_source")) or None,
         )
         for row in rows
     ]
@@ -1173,7 +1065,9 @@ def upsert_current_fires(conn, rows: list[dict[str, str]]) -> None:
           source_account,
           source_location,
           source_post_id,
-          source_url
+          source_url,
+          fireservice_incident_id,
+          coordinate_source
         ) VALUES %s
         ON CONFLICT (incident_key) DO UPDATE SET
           first_seen_at = EXCLUDED.first_seen_at,
@@ -1201,101 +1095,111 @@ def upsert_current_fires(conn, rows: list[dict[str, str]]) -> None:
           source_account = EXCLUDED.source_account,
           source_location = EXCLUDED.source_location,
           source_post_id = EXCLUDED.source_post_id,
-          source_url = EXCLUDED.source_url
+          source_url = EXCLUDED.source_url,
+          fireservice_incident_id = EXCLUDED.fireservice_incident_id,
+          coordinate_source = EXCLUDED.coordinate_source
         """,
         payload,
     )
-    conn.commit()
+    if commit:
+        conn.commit()
     cur.close()
 
 
-def sync_current_fire_coordinates_from_firms(conn) -> int:
+def sync_current_fire_coordinates_from_firms(conn, *, commit: bool = True) -> int:
     cur = conn.cursor()
     cur.execute("SELECT public.sync_current_fire_coordinates_from_firms()")
     result = cur.fetchone()
-    conn.commit()
+    if commit:
+        conn.commit()
     cur.close()
     return int(result[0] or 0) if result else 0
 
 
+def ensure_feed_schema(conn) -> None:
+    """Require the reviewed migration; never silently upgrade the live database."""
+    with conn.cursor() as cur:
+        cur.execute("SELECT column_name FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'current_fires'")
+        columns = {row[0] for row in cur.fetchall()}
+        cur.execute("SELECT pg_get_functiondef('public.sync_current_fire_coordinates_from_firms()'::regprocedure)")
+        definition = cur.fetchone()[0]
+    if not {"fireservice_incident_id", "coordinate_source"} <= columns or "coordinate_source" not in definition:
+        raise RuntimeError("Apply sql/071_current_fires_json_feed.sql before updating current fires")
+
+
+def changed_incidents(rows: list[dict], existing_rows: list[dict]) -> list[dict]:
+    previous = {row["incident_key"]: normalize_existing_incident_row(row) for row in existing_rows}
+    return [row for row in rows if row["incident_key"] not in previous or any(
+        clean(value) != clean(previous[row["incident_key"]].get(field)) for field, value in row.items()
+    )]
+
+
+def run_x_fallback(db_path: str | None) -> int:
+    try:
+        from fetch_pyrosvestiki_fires import main as fallback
+    except ModuleNotFoundError:
+        from src.fetch_pyrosvestiki_fires import main as fallback
+    return fallback(["--db-path", db_path] if db_path else [])
+
+
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="Scrape active forest fires from fireservice.gr")
-    p.add_argument("--all", action="store_true", help="Keep every category, not only forest fires")
-    p.add_argument("--url", default=URL, help="Source URL (override for testing)")
-    p.add_argument("--db-path", type=str, default=None, help="Optional DATABASE_URL override")
+    p = argparse.ArgumentParser(description="Collect the forest bucket from the Fire Service JSON feed")
+    p.add_argument("--url", default=URL, help="JSON feed URL override")
+    p.add_argument("--db-path", default=None, help="Optional DATABASE_URL override")
     p.add_argument("--google-geocoding-api-key", default=None, help="Google Geocoding API key override")
-    p.add_argument("--skip-geocoding", action="store_true", help="Skip Google geocoding for active fire rows")
-    p.add_argument(
-        "--disable-x-fallback",
-        action="store_true",
-        help="Do not use @pyrosvestiki when the live incidents iframe returns HTTP 500",
-    )
+    p.add_argument("--skip-geocoding", action="store_true", help="Skip Google fallback for missing feed coordinates")
+    p.add_argument("--disable-x-fallback", action="store_true", help="Do not use @pyrosvestiki on feed network/HTTP failure")
+    p.add_argument("--dry-run", action="store_true", help="Read-only preview; never calls Google/OpenAI or writes data")
     args = p.parse_args(argv)
-
+    conn = None
+    use_x_fallback = False
     try:
-        html, _ = fetch(args.url)
-        scraped_at = datetime.now(timezone.utc)
-    except requests.RequestException as exc:
-        response = getattr(exc, "response", None)
-        is_iframe_500 = (
-            response is not None
-            and response.status_code == 500
-            and "/apps/fire2019/symvanta/" in response.url
-        )
-        if is_iframe_500 and not args.disable_x_fallback:
-            print(
-                "WARNING: Fire Service incidents iframe returned HTTP 500; "
-                "running the @pyrosvestiki X fallback.",
-                file=sys.stderr,
-            )
-            try:
-                from fetch_pyrosvestiki_fires import main as run_x_fallback
-            except ModuleNotFoundError:
-                from src.fetch_pyrosvestiki_fires import main as run_x_fallback
-            fallback_args: list[str] = []
-            if args.db_path:
-                fallback_args.extend(["--db-path", args.db_path])
-            return run_x_fallback(fallback_args)
-        print(f"ERROR: failed to fetch {args.url}: {exc}", file=sys.stderr)
-        return 2
-
-    try:
-        db_url = resolve_database_url(args.db_path)
-        conn = psycopg2.connect(db_url)
+        conn = psycopg2.connect(resolve_database_url(args.db_path), connect_timeout=15)
+        conn.set_session(readonly=args.dry_run)
+        existing_rows = load_existing_incidents_db(conn)
+        now = datetime.now(timezone.utc)
+        payload, etag = fetch_feed(args.url, stored_feed_etag(existing_rows, args.url, now))
+        if payload is None:
+            print("Fire Service feed unchanged (HTTP 304); no database writes.")
+            return 0
+        observed_at = datetime.now(timezone.utc)
+        events = parse_feed(payload, observed_at, url=args.url, etag=etag)
+        reject_older_snapshot(payload, existing_rows, args.url)
+        if not args.dry_run:
+            ensure_feed_schema(conn)
+        lookup = load_db_municipality_normalized_lookup(conn)
+        events = enrich_events_with_municipalities(events, lookup)
+        existing_rows = refresh_existing_municipality_fields(existing_rows, lookup)
+        if not args.skip_geocoding and not args.dry_run:
+            events = geolocate_events(events, args.google_geocoding_api_key, observed_at, existing_rows)
+        merged = merge_feed_incidents(events, existing_rows, observed_at)
+        changes = changed_incidents(merged, existing_rows)
+        if args.dry_run:
+            print(json.dumps({
+                "dry_run": True, "generated_at": payload["generated_at"],
+                "forest_incidents": len(events),
+                "active_in_feed": sum(event["is_current"] == "true" for event in events),
+                "database_writes": 0,
+                "planned_changes": [{field: row.get(field) for field in (
+                    "incident_key", "fireservice_incident_id", "municipality_raw", "status", "is_current", "lat", "lon", "coordinate_source"
+                )} for row in changes],
+            }, ensure_ascii=False, indent=2))
+            return 0
+        upsert_current_fires(conn, changes, commit=False)
+        synced = sync_current_fire_coordinates_from_firms(conn, commit=False)
+        conn.commit()
+        print(f"Collected {len(events)} forest incident(s); wrote {len(changes)} changed incident(s); FIRMS coordinates updated: {synced}.")
+        return 0
+    except FeedUnavailable as exc:
+        print(f"WARNING: {exc}", file=sys.stderr)
+        use_x_fallback = not args.disable_x_fallback and not args.dry_run
     except Exception as exc:
-        print(f"ERROR: failed to connect to database: {exc}", file=sys.stderr)
-        return 3
-
-    try:
-        ensure_current_fires_table(conn)
-        normalized_name_lookup = load_db_municipality_normalized_lookup(conn)
-        all_events = enrich_events_with_municipalities(parse_events(html), normalized_name_lookup)
-        current_events = all_events if args.all else filter_forest(all_events)
-        existing_rows = refresh_existing_municipality_fields(
-            load_existing_incidents_db(conn),
-            normalized_name_lookup,
-        )
-        if not args.skip_geocoding:
-            current_events = geolocate_events(current_events, args.google_geocoding_api_key, scraped_at, existing_rows)
-        events = merge_with_existing(current_events, existing_rows, scraped_at)
-        upsert_current_fires(conn, events)
-        synced_current_fire_coordinates = sync_current_fire_coordinates_from_firms(conn)
+        print(f"ERROR: current fires update stopped: {exc}", file=sys.stderr)
     finally:
-        conn.close()
-
-    print(f"Fetched {len(all_events)} total event(s); kept {len(current_events)} after filtering.")
-    print(f"Stored {len(events)} cumulative incident(s).")
-    print(f"Synced {synced_current_fire_coordinates} current fire coordinate row(s) from NASA FIRMS.")
-    print(f"Upserted into: {CURRENT_FIRES_TABLE}")
-
-    if not all_events:
-        print(
-            "WARNING: no events were parsed. The site layout may have changed — "
-            "inspect the HTML and adjust parse_events() accordingly.",
-            file=sys.stderr,
-        )
-        return 1
-    return 0
+        if conn is not None:
+            conn.rollback()
+            conn.close()
+    return run_x_fallback(args.db_path) if use_x_fallback else 2
 
 
 if __name__ == "__main__":

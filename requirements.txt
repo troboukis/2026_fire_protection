@@ -1,15 +1,18 @@
+# Requires Python >=3.11.5; validated with Python 3.11.14.
+-c requirements-security.txt
+
 appnope==0.1.4
 asttokens==3.0.1
 beautifulsoup4==4.14.2
-Brotli==1.1.0
-certifi==2026.1.4
+Brotli==1.2.1
+certifi==2026.10.18
 charset-normalizer==3.4.4
 comm==0.2.3
 debugpy==1.8.20
 decorator==5.2.1
 executing==2.2.1
-geopandas==1.1.1
-idna==3.11
+geopandas==1.1.2
+idna==3.15
 ipykernel==7.2.0
 ipython==9.10.0
 ipython_pygments_lexers==1.1.1
@@ -21,7 +24,7 @@ natural-pdf==0.4.1
 nest-asyncio==1.6.0
 numpy==2.4.2
 openai==1.108.1
-packaging==26.0
+packaging==26.3
 pandas==3.0.1
 parso==0.8.6
 pexpect==4.9.0
@@ -32,19 +35,23 @@ psycopg2-binary==2.9.11
 psutil==7.2.2
 ptyprocess==0.7.0
 pure_eval==0.2.3
-Pygments==2.19.2
-pytest==8.4.2
+Pygments==2.20.0
+pytest==9.0.3
 pytesseract==0.3.13
-python-dotenv==1.1.1
+python-dotenv==1.2.2
 python-dateutil==2.9.0.post0
 pyzmq==27.1.0
-requests==2.32.5
+requests==2.33.0
 six==1.17.0
-soupsieve==2.8
+soupsieve==4.0
 stack-data==0.6.3
-tornado==6.5.4
+tornado==6.6.1
 traitlets==5.14.3
 tqdm==4.67.1
 typing_extensions==4.15.0
-urllib3==2.6.3
+urllib3==2.8.0
 wcwidth==0.6.0
+
+# Keep new virtual environments from retaining vulnerable installer tools.
+pip==26.2.0
+setuptools==84.1.0

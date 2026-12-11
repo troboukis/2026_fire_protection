@@ -4766,7 +4766,13 @@ ALTER TABLE public.current_fires
   ADD COLUMN IF NOT EXISTS source_account TEXT,
   ADD COLUMN IF NOT EXISTS source_location TEXT,
   ADD COLUMN IF NOT EXISTS source_post_id TEXT,
-  ADD COLUMN IF NOT EXISTS source_url TEXT;
+  ADD COLUMN IF NOT EXISTS source_url TEXT,
+  ADD COLUMN IF NOT EXISTS fireservice_incident_id TEXT,
+  ADD COLUMN IF NOT EXISTS coordinate_source TEXT;
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_current_fires_fireservice_incident_id
+  ON public.current_fires (fireservice_incident_id)
+  WHERE fireservice_incident_id IS NOT NULL;
 
 UPDATE public.current_fires
 SET source = 'fireservice_live_page'
@@ -4978,6 +4984,7 @@ BEGIN
       ON current_fire_counts.municipality_key = current_fires.municipality_key
     WHERE current_fires.is_current IS TRUE
       AND current_fire_counts.current_fire_count = 1
+      AND current_fires.coordinate_source IS DISTINCT FROM 'fireservice_feed'
       AND (current_fires.status IS NULL OR current_fires.status <> 'ΛΗΞΗ')
   ),
   ranked_firms_detections AS (
@@ -5013,7 +5020,8 @@ BEGIN
   UPDATE public.current_fires
   SET
     lat = matched_coordinates.latitude,
-    lon = matched_coordinates.longitude
+    lon = matched_coordinates.longitude,
+    coordinate_source = 'firms'
   FROM matched_coordinates
   WHERE current_fires.incident_key = matched_coordinates.incident_key
     AND (

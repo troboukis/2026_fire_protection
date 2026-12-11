@@ -1,0 +1,7 @@
+# Patched transitive dependencies for HTTP, PDF and filesystem libraries.
+# Constraints apply when needed without installing optional dependencies.
+anyio==4.14.2
+cryptography==50.0.0
+filelock==4.3.0
+fsspec==2026.6.0
+Pillow==13.0.0

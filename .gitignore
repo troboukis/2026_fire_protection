@@ -64,3 +64,5 @@ tests/*
 !tests/test_fetch_diavgeia_incremental.py
 !tests/test_filter_relevance.py
 !tests/test_diavgeia_incremental_ingest.py
+!tests/test_scrape_forest_fires.py
+!tests/test_fetch_pyrosvestiki_fires.py
