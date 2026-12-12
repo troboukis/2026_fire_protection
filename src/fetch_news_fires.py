@@ -906,7 +906,7 @@ def extract_fire_area(client: OpenAI, article: ListingArticle, body: str) -> str
 {body[:20000]}
 """.strip()
     response = client.responses.create(
-        model="gpt-5-mini",
+        model="gpt-6.1-terra",
         input=prompt,
         text={
             "format": {
