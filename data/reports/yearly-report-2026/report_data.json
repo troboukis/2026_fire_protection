@@ -1,10 +1,10 @@
 {
  "meta": {
-  "built_at": "2026-12-14T10:19:16+00:00",
-  "database_now": "2026-12-14T10:19:12.545460+00:00",
-  "snapshot_at": "2026-12-14T12:19:11+02:00",
+  "built_at": "2026-12-14T16:25:15+00:00",
+  "database_now": "2026-12-14T16:25:10.341321+00:00",
+  "snapshot_at": "2026-12-14T18:25:09+02:00",
   "snapshot_date": "2026-12-14",
-  "snapshot_time": "12:19",
+  "snapshot_time": "18:25",
   "report_year": 2026,
   "period_start": "2026-01-01",
   "period_end": "2026-12-14",
@@ -16,9 +16,9 @@
  "total": {
   "contracts": 2423,
   "contracts_amount": 147689513.63,
-  "payments": 2566,
-  "payments_amount": 27731838.69,
-  "amount": 175421352.32
+  "payments": 2574,
+  "payments_amount": 27823651.11,
+  "amount": 175513164.74
  },
  "contracts": {
   "contracts": 2423,
@@ -2050,21 +2050,21 @@
   ]
  },
  "payments": {
-  "records": 3277,
-  "valid": 3113,
-  "valid_amount": 213873808.34,
-  "counted": 2566,
-  "amount": 27731838.69,
-  "linked": 547,
-  "linked_amount": 186141969.65,
+  "records": 3286,
+  "valid": 3122,
+  "valid_amount": 214624761.63,
+  "counted": 2574,
+  "amount": 27823651.11,
+  "linked": 548,
+  "linked_amount": 186801110.52,
   "linked_by_method": {
    "database": {
-    "payments": 547,
-    "amount": 186141969.65
+    "payments": 548,
+    "amount": 186801110.52
    }
   },
   "linked_to_report_year": 247,
-  "vat_removed": 1842,
+  "vat_removed": 1850,
   "vat_free": 724,
   "cancellations": 8,
   "positive_cancellations_by_org": {
@@ -2116,24 +2116,24 @@
     "category": "vegetation",
     "label": "Αντιπυρικές ζώνες, καθαρισμοί, κλαδέματα",
     "rule": "Αντιπυρικές/περιμετρικές ζώνες, αποψιλώσεις, καθαρισμοί, κοπή χόρτων, κλαδέματα, καύσιμη ύλη, δασικοί/αγροτικοί δρόμοι, οικόπεδα.",
-    "payments": 702,
-    "amount": 8900902.83,
+    "payments": 705,
+    "amount": 8903389.35,
     "bodies": 181
    },
    {
     "category": "machinery",
     "label": "Μισθώσεις μηχανημάτων και οχημάτων",
     "rule": "Μίσθωση ή ενοικίαση μηχανημάτων, οχημάτων, φορτηγών, υδροφόρων (και «μισθ.» ακολουθούμενο από μηχανήματα ή οχήματα).",
-    "payments": 108,
-    "amount": 731207.29,
+    "payments": 109,
+    "amount": 737707.29,
     "bodies": 26
    },
    {
     "category": "equipment",
     "label": "Εξοπλισμός, οχήματα και συντήρηση μέσων",
     "rule": "Προμήθειες, εξοπλισμός, ανταλλακτικά, επισκευές, συντήρηση μέσων, δεξαμενές.",
-    "payments": 522,
-    "amount": 2661570.73,
+    "payments": 524,
+    "amount": 2663174.65,
     "bodies": 225
    },
    {
@@ -2148,21 +2148,21 @@
     "category": "other",
     "label": "Λοιπές δαπάνες πυροπροστασίας",
     "rule": "Όλα τα υπόλοιπα.",
-    "payments": 582,
-    "amount": 9233226.74,
-    "bodies": 199
+    "payments": 584,
+    "amount": 9314448.72,
+    "bodies": 200
    }
   ],
   "by_org_type": [
    {
     "org_type": "ΔΗΜΟΣ",
-    "payments": 2209,
-    "amount": 23984348.97
+    "payments": 2213,
+    "amount": 23993335.49
    },
    {
     "org_type": "ΑΛΛΟΣ ΦΟΡΕΑΣ",
-    "payments": 211,
-    "amount": 2238014.0
+    "payments": 214,
+    "amount": 2240655.82
    },
    {
     "org_type": "ΥΠΟΥΡΓΕΙΟ",
@@ -2171,8 +2171,8 @@
    },
    {
     "org_type": "ΠΕΡΙΦΕΡΕΙΑ",
-    "payments": 24,
-    "amount": 404639.79
+    "payments": 25,
+    "amount": 484823.87
    },
    {
     "org_type": "ΣΥΝΔΕΣΜΟΣ ΔΗΜΩΝ",
@@ -2202,9 +2202,9 @@
   ],
   "payroll_bodies": 107,
   "municipal": {
-   "payments": 2209,
-   "amount": 23984348.97,
-   "from_may_1": 1809,
+   "payments": 2213,
+   "amount": 23993335.49,
+   "from_may_1": 1813,
    "payroll": 630,
    "by_month": [
     {
@@ -2264,8 +2264,8 @@
     },
     {
      "month": 12,
-     "payments": 117,
-     "amount": 941547.75
+     "payments": 121,
+     "amount": 950534.27
     }
    ]
   },
@@ -2322,7 +2322,7 @@
   "vat_evidence": {
    "equals_with_vat": 150,
    "equals_without_vat": 1,
-   "other": 388
+   "other": 389
   },
   "subject_refs_not_in_db": 56,
   "without_beneficiary_vat": 665,
@@ -2333,7 +2333,7 @@
   "finalizations_by_year": {
    "2024": 179,
    "2025": 241,
-   "2026": 3277
+   "2026": 3286
   }
  },
  "municipalities": {
@@ -2343,8 +2343,8 @@
   "contracts": 1036,
   "contracts_amount": 25505235.88,
   "with_payments": 292,
-  "payments": 2470,
-  "payments_amount": 29885912.96,
+  "payments": 2474,
+  "payments_amount": 29894899.48,
   "funded_without_contract": 71,
   "funded_without_contract_or_payment": 11,
   "funding_of_no_trace": 1179000.0,
