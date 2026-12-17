@@ -1,16 +1,18 @@
 {
   "sources": {
     "kathimerini": {
-      "url": "https://www.kathimerini.gr/politics/564660694/politiki-kontra-meta-tin-protasi-doyka-gia-dikaioma-psifoy-se-metanastes-apostaseis-apo-to-pasok/",
-      "title": "Πολιτική κόντρα μετά την πρόταση Δούκα για δικαίωμα ψήφου σε μετανάστες – Αποστάσεις από το ΠΑΣΟΚ",
-      "normalized_title": "ΠΟΛΙΤΙΚΗ ΚΟΝΤΡΑ ΜΕΤΑ ΤΗΝ ΠΡΟΤΑΣΗ ΔΟΥΚΑ ΓΙΑ ΔΙΚΑΙΩΜΑ ΨΗΦΟΥ ΣΕ ΜΕΤΑΝΑΣΤΕΣ – ΑΠΟΣΤΑΣΕΙΣ ΑΠΟ ΤΟ ΠΑΣΟΚ",
+      "url": "https://www.kathimerini.gr/columns/564660736/o-kenten-tzantoy-kai-oi-titis-tis-pari-sen-zermen/",
+      "title": "Ο Κεντέν Τζαντού και οι «Τιτίς» της Παρί Σεν Ζερμέν",
+      "normalized_title": "Ο ΚΕΝΤΕΝ ΤΖΑΝΤΟΥ ΚΑΙ ΟΙ «ΤΙΤΙΣ» ΤΗΣ ΠΑΡΙ ΣΕΝ ΖΕΡΜΕΝ",
       "seen_urls": [
-        "https://www.kathimerini.gr/politics/564660694/politiki-kontra-meta-tin-protasi-doyka-gia-dikaioma-psifoy-se-metanastes-apostaseis-apo-to-pasok/",
-        "https://www.kathimerini.gr/economy/564659893/oi-zoes-ton-allon-4/",
-        "https://www.kathimerini.gr/world/564660676/o-mpernam-paroysiazei-dekaetes-schedio-gia-tin-anamorfosi-tis-vretanias-kai-tin-apokatastasi-tis-elpidas/",
-        "https://www.kathimerini.gr/world/564660637/stoltenmpergk-i-arktiki-apokta-oloena-kai-megalyteri-simasia-gia-to-mellon-toy-nato/"
+        "https://www.kathimerini.gr/columns/564660736/o-kenten-tzantoy-kai-oi-titis-tis-pari-sen-zermen/",
+        "https://www.kathimerini.gr/society/564660718/thanatos-astynomikoy-kai-33chronoy-sti-chalkidiki-tin-enochi-ton-dyo-katigoroymenon-proteine-i-eisaggeleas/",
+        "https://www.kathimerini.gr/visual/infographics/564659785/pleonasma-ypsoys-1-3-dis-eyro-anamenei-o-efka-gia-to-2027/",
+        "https://www.kathimerini.gr/culture/tv/564660499/i-sygkroysi-oloklironetai-sto-mega-kai-o-alpha-proetoimazei-to-koino-gia-ti-nea-seira-gia-sena/",
+        "https://www.kathimerini.gr/columns/564660730/to-poly-to-anakatema-to-varietai-kai-o-omprantovits/",
+        "https://www.kathimerini.gr/economy/business/564659755/tha-allaze-doyleia-akomi-kai-me-chamilotero-mistho-to-41-ton-trapezoypallilon/"
       ],
-      "seen_at_utc": "2026-12-17T10:30:07.902472+00:00"
+      "seen_at_utc": "2026-12-17T10:51:32.345947+00:00"
     },
     "news247": {
       "url": "https://www.news247.gr/politiki/androulakis-oi-epta-desmefseis-tou-pasok-gia-tis-mikromesaies-epixeiriseis/",
@@ -1262,35 +1264,37 @@
       "seen_at_utc": "2026-07-13T16:41:36.396004+00:00"
     },
     "protothema": {
-      "url": "https://www.protothema.gr/greece/article/1928678/dimitra-katsafadou-plironei-ta-prostima-17000-euro-ston-70hrono-mikropoliti-me-tis-patates-stis-serres/?utm_source=rss",
-      "title": "Η Δήμητρα Κατσαφάδου πληρώνει τα πρόστιμα 17.000 ευρώ του 70χρονου μικροπωλητή με τις πατάτες στις Σέρρες",
-      "normalized_title": "Η ΔΗΜΗΤΡΑ ΚΑΤΣΑΦΑΔΟΥ ΠΛΗΡΩΝΕΙ ΤΑ ΠΡΟΣΤΙΜΑ 17.000 ΕΥΡΩ ΤΟΥ 70ΧΡΟΝΟΥ ΜΙΚΡΟΠΩΛΗΤΗ ΜΕ ΤΙΣ ΠΑΤΑΤΕΣ ΣΤΙΣ ΣΕΡΡΕΣ",
+      "url": "https://www.protothema.gr/greece/article/1928688/sto-palaio-faliro-to-teleutaio-adio-ston-kathigiti-panagioti-ioakeimidi/?utm_source=rss",
+      "title": "Στο Παλαιό Φάληρο το τελευταίο αντίο στον καθηγητή Παναγιώτη Ιωακειμίδη",
+      "normalized_title": "ΣΤΟ ΠΑΛΑΙΟ ΦΑΛΗΡΟ ΤΟ ΤΕΛΕΥΤΑΙΟ ΑΝΤΙΟ ΣΤΟΝ ΚΑΘΗΓΗΤΗ ΠΑΝΑΓΙΩΤΗ ΙΩΑΚΕΙΜΙΔΗ",
       "seen_urls": [
-        "https://www.protothema.gr/greece/article/1928678/dimitra-katsafadou-plironei-ta-prostima-17000-euro-ston-70hrono-mikropoliti-me-tis-patates-stis-serres/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1928674/depa-fusiko-aerio-alpha-bank-ekptosi-10-stous-logariasmous-energeias/?utm_source=rss"
+        "https://www.protothema.gr/greece/article/1928688/sto-palaio-faliro-to-teleutaio-adio-ston-kathigiti-panagioti-ioakeimidi/?utm_source=rss",
+        "https://www.protothema.gr/greece/article/1928686/gallia-neo-nomoshedio-gia-tin-apagoreusi-ton-social-media-stous-kato-ton-15-eton-anakoinose-o-makron/?utm_source=rss"
       ],
-      "seen_at_utc": "2026-12-17T10:30:07.902599+00:00"
+      "seen_at_utc": "2026-12-17T10:51:32.346073+00:00"
     },
     "efsyn": {
-      "url": "https://www.efsyn.gr/ellada/1532484/thlipsi-ston-kallitehniko-kosmo-gia-ton-thanato-tis-ithopoioy-thaleias-skarlatoy/",
-      "title": "Θλίψη στον καλλιτεχνικό κόσμο για τον θάνατο της ηθοποιού Θάλειας Σκαρλάτου",
-      "normalized_title": "ΘΛΙΨΗ ΣΤΟΝ ΚΑΛΛΙΤΕΧΝΙΚΟ ΚΟΣΜΟ ΓΙΑ ΤΟΝ ΘΑΝΑΤΟ ΤΗΣ ΗΘΟΠΟΙΟΥ ΘΑΛΕΙΑΣ ΣΚΑΡΛΑΤΟΥ",
+      "url": "https://www.efsyn.gr/politiki/1532507/arvanitis-gia-ypoklopes-i-ekthesi-tis-pega-den-mporei-na-menei-sta-syrtaria/",
+      "title": "Αρβανίτης για υποκλοπές: «Η έκθεση της PEGA δεν μπορεί να μένει στα συρτάρια»",
+      "normalized_title": "ΑΡΒΑΝΙΤΗΣ ΓΙΑ ΥΠΟΚΛΟΠΕΣ: «Η ΕΚΘΕΣΗ ΤΗΣ PEGA ΔΕΝ ΜΠΟΡΕΙ ΝΑ ΜΕΝΕΙ ΣΤΑ ΣΥΡΤΑΡΙΑ»",
       "seen_urls": [
-        "https://www.efsyn.gr/ellada/1532484/thlipsi-ston-kallitehniko-kosmo-gia-ton-thanato-tis-ithopoioy-thaleias-skarlatoy/"
+        "https://www.efsyn.gr/politiki/1532507/arvanitis-gia-ypoklopes-i-ekthesi-tis-pega-den-mporei-na-menei-sta-syrtaria/",
+        "https://www.efsyn.gr/politiki/1532375/antonaki-mikros-o-topos-gnorizomaste/",
+        "https://www.efsyn.gr/ellada/1532365/aganaktisi-ton-ploigon-meta-to-atyhima-sti-thessaloniki-kataggelies-gia-ta-kena-asfaleias/"
       ],
-      "seen_at_utc": "2026-12-17T10:30:07.902572+00:00"
+      "seen_at_utc": "2026-12-17T10:51:32.346051+00:00"
     },
     "in_gr": {
-      "url": "https://www.in.gr/2026/12/17/world/oukrania-okto-nekroi-kai-dekades-traymaties-meta-apo-rosika-pligmata-se-zaporizia-kai-xarkovo/",
-      "title": "Οκτώ νεκροί και δεκάδες τραυματίες μετά από ρωσικά πλήγματα σε Ζαπορίζια και Χάρκοβο",
-      "normalized_title": "ΟΚΤΩ ΝΕΚΡΟΙ ΚΑΙ ΔΕΚΑΔΕΣ ΤΡΑΥΜΑΤΙΕΣ ΜΕΤΑ ΑΠΟ ΡΩΣΙΚΑ ΠΛΗΓΜΑΤΑ ΣΕ ΖΑΠΟΡΙΖΙΑ ΚΑΙ ΧΑΡΚΟΒΟ",
+      "url": "https://www.in.gr/2026/12/17/greece/rodos-meteferan-me-ploio-soro-se-psyktiko-thalamo-kai-tin-ksexasan-egine-antilipto-sto-dromologio-epistrofis/",
+      "title": "Μετέφεραν με πλοίο σορό σε ψυκτικό θάλαμο και την ξέχασαν - Έγινε αντιληπτό στο δρομολόγιο επιστροφής",
+      "normalized_title": "ΜΕΤΕΦΕΡΑΝ ΜΕ ΠΛΟΙΟ ΣΟΡΟ ΣΕ ΨΥΚΤΙΚΟ ΘΑΛΑΜΟ ΚΑΙ ΤΗΝ ΞΕΧΑΣΑΝ - ΕΓΙΝΕ ΑΝΤΙΛΗΠΤΟ ΣΤΟ ΔΡΟΜΟΛΟΓΙΟ ΕΠΙΣΤΡΟΦΗΣ",
       "seen_urls": [
-        "https://www.in.gr/2026/12/17/world/oukrania-okto-nekroi-kai-dekades-traymaties-meta-apo-rosika-pligmata-se-zaporizia-kai-xarkovo/",
-        "https://www.in.gr/2026/12/17/sports/football/o-xaalant-ntythike-agios-vasilis-kai-ekane-ekpliksi-se-mikra-paidia-sto-mantsester-i-ataka-se-filo-tis-giounaitent-vid/",
-        "https://www.in.gr/2026/12/17/world/ispania-to-akrodeksio-vox-ereynatai-apo-tin-eyropaiki-eisaggelia-gia-ypeksairesi-koinotikon-poron/"
+        "https://www.in.gr/2026/12/17/greece/rodos-meteferan-me-ploio-soro-se-psyktiko-thalamo-kai-tin-ksexasan-egine-antilipto-sto-dromologio-epistrofis/",
+        "https://www.in.gr/2026/12/17/go-fun/fizz/ponaei-vathia-tzastin-trinto-kai-sofi-gkregkouar-tria-xronia-meta-ton-xorismo/",
+        "https://www.in.gr/2026/12/17/economy/oikonomikes-eidiseis/plithorismos-epimenei-i-akriveia-stin-ellada-sto-44-ton-noemvrio/"
       ],
-      "seen_at_utc": "2026-12-17T10:30:07.902539+00:00"
+      "seen_at_utc": "2026-12-17T10:51:32.346016+00:00"
     }
   },
-  "updated_at_utc": "2026-12-17T10:30:07.902673+00:00"
+  "updated_at_utc": "2026-12-17T10:51:32.346145+00:00"
 }
