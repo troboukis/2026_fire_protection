@@ -1,86 +1,86 @@
 {
  "meta": {
-  "built_at": "2026-12-17T23:54:13+00:00",
-  "database_now": "2026-12-17T23:53:55.909711+00:00",
-  "snapshot_at": "2026-12-18T01:53:55+02:00",
+  "built_at": "2026-12-18T10:25:21+00:00",
+  "database_now": "2026-12-18T10:25:15.734750+00:00",
+  "snapshot_at": "2026-12-18T12:25:14+02:00",
   "snapshot_date": "2026-12-18",
-  "snapshot_time": "01:53",
+  "snapshot_time": "12:25",
   "report_year": 2026,
   "period_start": "2026-01-01",
   "period_end": "2026-12-18",
   "year_complete": false,
-  "latest_contract_signed": "2026-12-16",
-  "latest_payment_published": "2026-12-17",
+  "latest_contract_signed": "2026-12-17",
+  "latest_payment_published": "2026-12-18",
   "vat_rate": 0.24
  },
  "total": {
-  "contracts": 2458,
-  "contracts_amount": 148161374.23,
-  "payments": 2655,
-  "payments_amount": 28734484.34,
-  "amount": 176895858.57
+  "contracts": 2467,
+  "contracts_amount": 148899057.71,
+  "payments": 2664,
+  "payments_amount": 28756870.6,
+  "amount": 177655928.31
  },
  "contracts": {
-  "contracts": 2458,
-  "amount": 148161374.23,
+  "contracts": 2467,
+  "amount": 148899057.71,
   "contract_types": [
    {
     "label": "Υπηρεσίες",
-    "count": 1881,
-    "amount": 55078387.15,
-    "share_amount_pct": 37.17,
+    "count": 1888,
+    "amount": 55668633.79,
+    "share_amount_pct": 37.39,
     "share_count_pct": 76.53
    },
    {
     "label": "Προμήθειες",
-    "count": 447,
-    "amount": 19011604.07,
-    "share_amount_pct": 12.83,
-    "share_count_pct": 18.19
+    "count": 449,
+    "amount": 19018140.91,
+    "share_amount_pct": 12.77,
+    "share_count_pct": 18.2
    },
    {
     "label": "Έργα",
     "count": 95,
-    "amount": 72833129.01,
-    "share_amount_pct": 49.16,
-    "share_count_pct": 3.86
+    "amount": 72974029.01,
+    "share_amount_pct": 49.01,
+    "share_count_pct": 3.85
    },
    {
     "label": "Λοιπές",
     "count": 35,
     "amount": 1238254.0,
-    "share_amount_pct": 0.84,
+    "share_amount_pct": 0.83,
     "share_count_pct": 1.42
    }
   ],
   "procedures": [
    {
     "label": "Απευθείας Ανάθεση",
-    "count": 1808,
-    "amount": 89755059.25,
-    "share_amount_pct": 60.58,
-    "share_count_pct": 73.56
+    "count": 1817,
+    "amount": 90023448.74,
+    "share_amount_pct": 60.46,
+    "share_count_pct": 73.65
    },
    {
     "label": "Ανοιχτή Διαδικασία",
     "count": 149,
     "amount": 35799702.99,
-    "share_amount_pct": 24.16,
-    "share_count_pct": 6.06
+    "share_amount_pct": 24.04,
+    "share_count_pct": 6.04
    },
    {
     "label": "Διαπραγμάτευση",
     "count": 455,
     "amount": 13890246.0,
-    "share_amount_pct": 9.38,
-    "share_count_pct": 18.51
+    "share_amount_pct": 9.33,
+    "share_count_pct": 18.44
    },
    {
     "label": "Άλλη",
     "count": 46,
-    "amount": 8716365.99,
-    "share_amount_pct": 5.88,
-    "share_count_pct": 1.87
+    "amount": 9185659.98,
+    "share_amount_pct": 6.17,
+    "share_count_pct": 1.86
    }
   ],
   "top_authorities": [
@@ -88,113 +88,113 @@
     "authority": "ΥΠΟΥΡΓΕΙΟ ΠΕΡΙΒΑΛΛΟΝΤΟΣ ΚΑΙ ΕΝΕΡΓΕΙΑΣ",
     "contracts": 93,
     "amount": 67616542.79,
-    "share_pct": 45.64
+    "share_pct": 45.41
    },
    {
     "authority": "ΥΠΟΥΡΓΕΙΟ ΕΘΝΙΚΗΣ ΑΜΥΝΑΣ",
     "contracts": 211,
-    "amount": 11824910.5,
-    "share_pct": 7.98
+    "amount": 12294204.49,
+    "share_pct": 8.26
    },
    {
     "authority": "ΠΕΡΙΦΕΡΕΙΑ ΑΤΤΙΚΗΣ",
     "contracts": 369,
     "amount": 7421101.7,
-    "share_pct": 5.01
+    "share_pct": 4.98
    },
    {
     "authority": "ΟΡΓΑΝΙΣΜΟΣ ΣΙΔΗΡΟΔΡΟΜΩΝ ΕΛΛΑΔΑΣ ΟΣΕ",
     "contracts": 30,
     "amount": 7213111.42,
-    "share_pct": 4.87
+    "share_pct": 4.84
    },
    {
     "authority": "ΥΠΟΥΡΓΕΙΟ ΚΛΙΜΑΤΙΚΗΣ ΚΡΙΣΗΣ ΚΑΙ ΠΟΛΙΤΙΚΗΣ ΠΡΟΣΤΑΣΙΑΣ",
     "contracts": 101,
     "amount": 5331928.48,
-    "share_pct": 3.6
+    "share_pct": 3.58
    },
    {
     "authority": "ΚΟΙΝΩΝΙΑ ΤΗΣ ΠΛΗΡΟΦΟΡΙΑΣ ΑΕ",
     "contracts": 1,
     "amount": 4029600.0,
-    "share_pct": 2.72
+    "share_pct": 2.71
    },
    {
     "authority": "ΥΠΟΥΡΓΕΙΟ ΠΟΛΙΤΙΣΜΟΥ",
     "contracts": 89,
     "amount": 3858447.45,
-    "share_pct": 2.6
+    "share_pct": 2.59
    },
    {
     "authority": "ΑΝΕΞΑΡΤΗΤΟΣ ΔΙΑΧΕΙΡΙΣΤΗΣ ΜΕΤΑΦΟΡΑΣ ΗΛΕΚΤΡΙΚΗΣ ΕΝΕΡΓΕΙΑΣ ΑΔΜΗΕ ΑΕ",
     "contracts": 38,
-    "amount": 2575144.45,
-    "share_pct": 1.74
+    "amount": 2716044.45,
+    "share_pct": 1.82
    }
   ],
   "top_cpvs": [
    {
     "cpv": "Υπηρεσίες εκκαθάρισης από αγριόχορτα",
-    "contracts": 621,
-    "share_contracts_pct": 25.26
+    "contracts": 622,
+    "share_contracts_pct": 25.21
    },
    {
     "cpv": "Οχήματα για τις υπηρεσίες εκτάκτου ανάγκης",
     "contracts": 378,
-    "share_contracts_pct": 15.38
+    "share_contracts_pct": 15.32
    },
    {
     "cpv": "Εργασίες πυροπροστασίας",
-    "contracts": 252,
-    "share_contracts_pct": 10.25
+    "contracts": 253,
+    "share_contracts_pct": 10.26
    },
    {
     "cpv": "Πυροσβεστικός εξοπλισμός",
     "contracts": 248,
-    "share_contracts_pct": 10.09
+    "share_contracts_pct": 10.05
    },
    {
     "cpv": "Κλάδεμα δένδρων και θάμνων",
     "contracts": 212,
-    "share_contracts_pct": 8.62
+    "share_contracts_pct": 8.59
    }
   ],
   "by_group": [
    {
     "group": "Υπουργεία",
     "contracts": 543,
-    "amount": 90353135.79
+    "amount": 90822429.78
    },
    {
     "group": "Δήμοι",
-    "contracts": 1059,
-    "amount": 25787160.22
+    "contracts": 1062,
+    "amount": 25820936.1
    },
    {
     "group": "Περιφέρειες",
-    "contracts": 515,
-    "amount": 11497550.07
+    "contracts": 520,
+    "amount": 11586522.72
    },
    {
     "group": "Λοιποί φορείς",
-    "contracts": 341,
-    "amount": 20523528.15
+    "contracts": 342,
+    "amount": 20669169.11
    }
   ],
   "direct_awards": {
-   "count": 1808,
-   "amount": 89755059.25,
-   "median": 12028.05,
-   "up_to_30k": 1748,
-   "from_25k_to_30k": 336,
+   "count": 1817,
+   "amount": 90023448.74,
+   "median": 12016.1,
+   "up_to_30k": 1757,
+   "from_25k_to_30k": 339,
    "from_20k_to_25k": 120,
    "above_30k": 60,
    "bins": [
     {
      "lo": 0,
      "hi": 5000,
-     "count": 411
+     "count": 414
     },
     {
      "lo": 5000,
@@ -204,7 +204,7 @@
     {
      "lo": 10000,
      "hi": 15000,
-     "count": 285
+     "count": 288
     },
     {
      "lo": 15000,
@@ -219,7 +219,7 @@
     {
      "lo": 25000,
      "hi": 30000,
-     "count": 336
+     "count": 339
     },
     {
      "lo": 30000,
@@ -848,36 +848,36 @@
   },
   {
    "year": 2026,
-   "contracts": 2458,
-   "amount": 148161374.23,
+   "contracts": 2467,
+   "amount": 148899057.71,
    "by_group": [
     {
      "group": "Υπουργεία",
      "contracts": 543,
-     "amount": 90353135.79
+     "amount": 90822429.78
     },
     {
      "group": "Δήμοι",
-     "contracts": 1059,
-     "amount": 25787160.22
+     "contracts": 1062,
+     "amount": 25820936.1
     },
     {
      "group": "Περιφέρειες",
-     "contracts": 515,
-     "amount": 11497550.07
+     "contracts": 520,
+     "amount": 11586522.72
     },
     {
      "group": "Λοιποί φορείς",
-     "contracts": 341,
-     "amount": 20523528.15
+     "contracts": 342,
+     "amount": 20669169.11
     }
    ],
    "by_prevention": [
     {
      "class": "Καταστολή",
      "code": 0,
-     "contracts": 420,
-     "amount": 19343732.12
+     "contracts": 419,
+     "amount": 15948562.12
     },
     {
      "class": "Πρόληψη",
@@ -894,8 +894,8 @@
     {
      "class": "Χωρίς ταξινόμηση ακόμη",
      "code": null,
-     "contracts": 525,
-     "amount": 11455889.08
+     "contracts": 535,
+     "amount": 15588742.56
     }
    ]
   }
@@ -977,12 +977,12 @@
     "change": 1400001.65
    },
    {
-    "authority": "ΔΗΜΟΣ ΛΑΜΙΕΩΝ",
-    "contracts_previous": 23,
-    "contracts_current": 15,
-    "amount_previous": 271615.5,
-    "amount_current": 1409417.99,
-    "change": 1137802.49
+    "authority": "ΑΝΕΞΑΡΤΗΤΟΣ ΔΙΑΧΕΙΡΙΣΤΗΣ ΜΕΤΑΦΟΡΑΣ ΗΛΕΚΤΡΙΚΗΣ ΕΝΕΡΓΕΙΑΣ ΑΔΜΗΕ ΑΕ",
+    "contracts_previous": 15,
+    "contracts_current": 38,
+    "amount_previous": 1448251.46,
+    "amount_current": 2716044.45,
+    "change": 1267792.99
    }
   ]
  },
@@ -990,30 +990,30 @@
   {
    "class": "Καταστολή",
    "code": 0,
-   "contracts": 420,
-   "amount": 19343732.12,
-   "share_amount_pct": 13.06
+   "contracts": 419,
+   "amount": 15948562.12,
+   "share_amount_pct": 10.71
   },
   {
    "class": "Πρόληψη",
    "code": 1,
    "contracts": 1173,
    "amount": 96085489.45,
-   "share_amount_pct": 64.85
+   "share_amount_pct": 64.53
   },
   {
    "class": "Χωρίς σαφή κατάταξη",
    "code": 2,
    "contracts": 340,
    "amount": 21276263.58,
-   "share_amount_pct": 14.36
+   "share_amount_pct": 14.29
   },
   {
    "class": "Χωρίς ταξινόμηση ακόμη",
    "code": null,
-   "contracts": 525,
-   "amount": 11455889.08,
-   "share_amount_pct": 7.73
+   "contracts": 535,
+   "amount": 15588742.56,
+   "share_amount_pct": 10.47
   }
  ],
  "timing": [
@@ -1610,11 +1610,11 @@
   {
    "year": 2026,
    "scope": "all",
-   "contracts": 2458,
-   "amount": 148161374.23,
+   "contracts": 2467,
+   "amount": 148899057.71,
    "before_may_contracts": 333,
    "before_may_amount": 85082864.75,
-   "may_to_august_contracts": 1499,
+   "may_to_august_contracts": 1498,
    "by_month": [
     {
      "month": 1,
@@ -1638,7 +1638,7 @@
     },
     {
      "month": 6,
-     "contracts": 364
+     "contracts": 363
     },
     {
      "month": 7,
@@ -1662,15 +1662,15 @@
     },
     {
      "month": 12,
-     "contracts": 91
+     "contracts": 101
     }
    ]
   },
   {
    "year": 2026,
    "scope": "municipal",
-   "contracts": 1059,
-   "amount": 25787160.22,
+   "contracts": 1062,
+   "amount": 25820936.1,
    "before_may_contracts": 134,
    "before_may_amount": 6748776.28,
    "may_to_august_contracts": 621,
@@ -1721,15 +1721,15 @@
     },
     {
      "month": 12,
-     "contracts": 51
+     "contracts": 54
     }
    ]
   },
   {
    "year": 2026,
    "scope": "regional",
-   "contracts": 515,
-   "amount": 11497550.07,
+   "contracts": 520,
+   "amount": 11586522.72,
    "before_may_contracts": 49,
    "before_may_amount": 1403624.44,
    "may_to_august_contracts": 409,
@@ -1780,7 +1780,7 @@
     },
     {
      "month": 12,
-     "contracts": 17
+     "contracts": 22
     }
    ]
   },
@@ -1904,19 +1904,19 @@
   }
  ],
  "contractors": {
-  "distinct": 1379,
-  "top10_share_pct": 33.55,
+  "distinct": 1386,
+  "top10_share_pct": 33.7,
   "top10": [
    {
     "name": "ΕΥΡΩΠΑΙΚΕΣ ΕΠΕΝΔΥΣΕΙΣ ΚΙ ΕΠΙΧΕΙΡΗΣΕΙΣ ΑΕΡΟΔΙΑΣΤΗΜΙΚΗΣ ΜΟΝΟΠΡΟΣΩΠΗ Α.Ε. (EFA VENTURES)",
     "contracts": 3,
-    "amount": 7658344.19,
-    "share_pct": 5.17,
+    "amount": 8127638.18,
+    "share_pct": 5.46,
     "authorities": [
      {
       "authority": "ΥΠΟΥΡΓΕΙΟ ΕΘΝΙΚΗΣ ΑΜΥΝΑΣ",
       "contracts": 3,
-      "amount": 7658344.19
+      "amount": 8127638.18
      }
     ]
    },
@@ -1924,7 +1924,7 @@
     "name": "«ΒΙΟΣ Α.Ε.»",
     "contracts": 4,
     "amount": 7229641.73,
-    "share_pct": 4.88,
+    "share_pct": 4.86,
     "authorities": [
      {
       "authority": "ΥΠΟΥΡΓΕΙΟ ΠΕΡΙΒΑΛΛΟΝΤΟΣ ΚΑΙ ΕΝΕΡΓΕΙΑΣ",
@@ -1937,7 +1937,7 @@
     "name": "ΧΑΤΖΗΝΙΚΟΛΑΟΥ ΝΙΚΟΛΑΟΣ ΤΟΥ ΔΗΜΟΣΘΕΝΗ | ΤΙΓΚΑΣ ΚΩΝΣΤΑΝΤΙΝΟΣ ΤΟΥ ΑΝΤΩΝΙΟΥ",
     "contracts": 1,
     "amount": 4757275.82,
-    "share_pct": 3.21,
+    "share_pct": 3.19,
     "authorities": [
      {
       "authority": "ΥΠΟΥΡΓΕΙΟ ΠΕΡΙΒΑΛΛΟΝΤΟΣ ΚΑΙ ΕΝΕΡΓΕΙΑΣ",
@@ -1950,7 +1950,7 @@
     "name": "ONE AND ONLY PLAYGROUNDS ΜΟΝ. ΑΕ",
     "contracts": 1,
     "amount": 4710048.32,
-    "share_pct": 3.18,
+    "share_pct": 3.16,
     "authorities": [
      {
       "authority": "ΥΠΟΥΡΓΕΙΟ ΠΕΡΙΒΑΛΛΟΝΤΟΣ ΚΑΙ ΕΝΕΡΓΕΙΑΣ",
@@ -1963,7 +1963,7 @@
     "name": "ΗΡΩΝ ΑΝΩΝΥΜΗ ΤΕΧΝΙΚΗ - ΟΙΚΟΔΟΜΙΚΗ - ΚΤΗΜΑΤΙΚΗ - ΞΕΝΟΔΟΧΕΙΑΚΗ - ΕΜΠΟΡΙΚΗ - ΒΙΟΜΗΧΑΝΙΚΗ ΕΤΑΙΡΕΙΑ",
     "contracts": 1,
     "amount": 4449918.25,
-    "share_pct": 3.0,
+    "share_pct": 2.99,
     "authorities": [
      {
       "authority": "ΥΠΟΥΡΓΕΙΟ ΠΕΡΙΒΑΛΛΟΝΤΟΣ ΚΑΙ ΕΝΕΡΓΕΙΑΣ",
@@ -1976,7 +1976,7 @@
     "name": "ΕΥΔΟΚΙΑ ΛΙΤΣΑ",
     "contracts": 3,
     "amount": 4413391.75,
-    "share_pct": 2.98,
+    "share_pct": 2.96,
     "authorities": [
      {
       "authority": "ΥΠΟΥΡΓΕΙΟ ΠΕΡΙΒΑΛΛΟΝΤΟΣ ΚΑΙ ΕΝΕΡΓΕΙΑΣ",
@@ -1999,7 +1999,7 @@
     "name": "ΑΙΑΣ Α.Τ.Ε.",
     "contracts": 1,
     "amount": 4226466.73,
-    "share_pct": 2.85,
+    "share_pct": 2.84,
     "authorities": [
      {
       "authority": "ΥΠΟΥΡΓΕΙΟ ΠΕΡΙΒΑΛΛΟΝΤΟΣ ΚΑΙ ΕΝΕΡΓΕΙΑΣ",
@@ -2012,7 +2012,7 @@
     "name": "ΡΕΒΕΛΙΩΤΗΣ ΠΑΝΑΓΙΩΤΗΣ ΤΟΥ ΑΝΔΡΕΑ | ΛΑΜΠΙΡΗΣ ΓΕΩΡΓΙΟΣ ΤΟΥ ΒΛΑΣΙΟΥ",
     "contracts": 1,
     "amount": 4153803.27,
-    "share_pct": 2.8,
+    "share_pct": 2.79,
     "authorities": [
      {
       "authority": "ΥΠΟΥΡΓΕΙΟ ΠΕΡΙΒΑΛΛΟΝΤΟΣ ΚΑΙ ΕΝΕΡΓΕΙΑΣ",
@@ -2025,7 +2025,7 @@
     "name": "ΤΕΣ Τεχνική Εταιρεία Σερρών Α.Ε. | ΖΙΤΑΚΑΤ ΑΝΩΝΥΜΗ ΤΕΧΝΙΚΗ ΕΜΠΟΡΙΚΗ ΒΙΟΜΗΧΑΝΙΚΗ ΕΤΑΙΡΕΙΑ Α.Ε.",
     "contracts": 1,
     "amount": 4077608.02,
-    "share_pct": 2.75,
+    "share_pct": 2.74,
     "authorities": [
      {
       "authority": "ΟΡΓΑΝΙΣΜΟΣ ΣΙΔΗΡΟΔΡΟΜΩΝ ΕΛΛΑΔΑΣ ΟΣΕ",
@@ -2038,7 +2038,7 @@
     "name": "NOVA INFORMATION AND COMMUNICATION TECHNOLOGIES ΑΝΩΝΥΜΗ ΕΤΑΙΡΕΙΑ",
     "contracts": 1,
     "amount": 4029600.0,
-    "share_pct": 2.72,
+    "share_pct": 2.71,
     "authorities": [
      {
       "authority": "ΚΟΙΝΩΝΙΑ ΤΗΣ ΠΛΗΡΟΦΟΡΙΑΣ ΑΕ",
@@ -2050,22 +2050,22 @@
   ]
  },
  "payments": {
-  "records": 3382,
-  "valid": 3215,
-  "valid_amount": 221453962.98,
-  "counted": 2655,
-  "amount": 28734484.34,
-  "linked": 560,
-  "linked_amount": 192719478.64,
+  "records": 3392,
+  "valid": 3225,
+  "valid_amount": 221494541.24,
+  "counted": 2664,
+  "amount": 28756870.6,
+  "linked": 561,
+  "linked_amount": 192737670.64,
   "linked_by_method": {
    "database": {
-    "payments": 560,
-    "amount": 192719478.64
+    "payments": 561,
+    "amount": 192737670.64
    }
   },
   "linked_to_report_year": 255,
-  "vat_removed": 1925,
-  "vat_free": 730,
+  "vat_removed": 1933,
+  "vat_free": 731,
   "cancellations": 8,
   "positive_cancellations_by_org": {
    "ΔΗΜΟΣ ΚΟΡΙΝΘΙΩΝ": 4,
@@ -2092,8 +2092,8 @@
     "category": "payroll",
     "label": "Μισθοδοσία προσωπικού",
     "rule": "Μισθοδοσία, υπερωρίες ή εισφορές, ή οι λέξεις «αποδοχές/αποδοχών», μαζί με αναφορά σε πυροπροστασία, δασοπροστασία, πυρασφάλεια, αντιπυρική περίοδο, πολιτική προστασία ή έκτακτες ανάγκες.",
-    "payments": 636,
-    "amount": 6191370.56,
+    "payments": 637,
+    "amount": 6198041.42,
     "bodies": 107
    },
    {
@@ -2116,8 +2116,8 @@
     "category": "vegetation",
     "label": "Αντιπυρικές ζώνες, καθαρισμοί, κλαδέματα",
     "rule": "Αντιπυρικές/περιμετρικές ζώνες, αποψιλώσεις, καθαρισμοί, κοπή χόρτων, κλαδέματα, καύσιμη ύλη, δασικοί/αγροτικοί δρόμοι, οικόπεδα.",
-    "payments": 743,
-    "amount": 9381605.27,
+    "payments": 745,
+    "amount": 9387473.27,
     "bodies": 184
    },
    {
@@ -2132,8 +2132,8 @@
     "category": "equipment",
     "label": "Εξοπλισμός, οχήματα και συντήρηση μέσων",
     "rule": "Προμήθειες, εξοπλισμός, ανταλλακτικά, επισκευές, συντήρηση μέσων, δεξαμενές.",
-    "payments": 538,
-    "amount": 2696093.36,
+    "payments": 542,
+    "amount": 2704890.11,
     "bodies": 225
    },
    {
@@ -2148,21 +2148,21 @@
     "category": "other",
     "label": "Λοιπές δαπάνες πυροπροστασίας",
     "rule": "Όλα τα υπόλοιπα.",
-    "payments": 601,
-    "amount": 9630266.45,
+    "payments": 603,
+    "amount": 9631317.1,
     "bodies": 202
    }
   ],
   "by_org_type": [
    {
     "org_type": "ΔΗΜΟΣ",
-    "payments": 2265,
-    "amount": 24724074.73
+    "payments": 2272,
+    "amount": 24742860.99
    },
    {
     "org_type": "ΑΛΛΟΣ ΦΟΡΕΑΣ",
-    "payments": 233,
-    "amount": 2354436.77
+    "payments": 235,
+    "amount": 2358036.77
    },
    {
     "org_type": "ΥΠΟΥΡΓΕΙΟ",
@@ -2207,10 +2207,10 @@
   ],
   "payroll_bodies": 107,
   "municipal": {
-   "payments": 2265,
-   "amount": 24724074.73,
-   "from_may_1": 1865,
-   "payroll": 634,
+   "payments": 2272,
+   "amount": 24742860.99,
+   "from_may_1": 1872,
+   "payroll": 635,
    "by_month": [
     {
      "month": 1,
@@ -2269,8 +2269,8 @@
     },
     {
      "month": 12,
-     "payments": 173,
-     "amount": 1681273.51
+     "payments": 180,
+     "amount": 1700059.77
     }
    ]
   },
@@ -2321,35 +2321,35 @@
    },
    {
     "month": 12,
-    "payments": 18
+    "payments": 19
    }
   ],
   "vat_evidence": {
    "equals_with_vat": 153,
    "equals_without_vat": 1,
-   "other": 398
+   "other": 399
   },
   "subject_refs_not_in_db": 59,
-  "without_beneficiary_vat": 680,
+  "without_beneficiary_vat": 683,
   "exact_duplicate_groups": 50,
   "exact_duplicates_extra_amount": 425823.52,
   "report_year_contracts_with_linked_payment": 186,
-  "report_year_contracts_with_linked_payment_value_pct": 40.67,
+  "report_year_contracts_with_linked_payment_value_pct": 40.47,
   "finalizations_by_year": {
    "2024": 179,
    "2025": 241,
-   "2026": 3382
+   "2026": 3392
   }
  },
  "municipalities": {
   "funded": 325,
   "funding_total": 47500000.0,
   "with_contracts": 255,
-  "contracts": 1059,
-  "contracts_amount": 25787160.22,
+  "contracts": 1062,
+  "contracts_amount": 25820936.1,
   "with_payments": 293,
-  "payments": 2532,
-  "payments_amount": 30705756.92,
+  "payments": 2540,
+  "payments_amount": 30742735.18,
   "funded_without_contract": 70,
   "funded_without_contract_or_payment": 11,
   "funding_of_no_trace": 1179000.0,
@@ -2641,13 +2641,13 @@
    "ypen_amount": 63755225.5
   },
   "municipal_timing": {
-   "contracts": 1059,
-   "from_may_1": 925
+   "contracts": 1062,
+   "from_may_1": 928
   },
   "first_half": {
    "2024": 193095690.47,
    "2025": 217106198.45,
-   "2026": 105079777.37
+   "2026": 101684607.37
   },
   "first_half_complete": true,
   "west_attica_ypen_contract": {
@@ -2657,13 +2657,13 @@
    "amount": 4404191.75
   },
   "payroll_org_types": {
-   "ΔΗΜΟΣ": 634,
+   "ΔΗΜΟΣ": 635,
    "ΥΠΟΥΡΓΕΙΟ": 2
   },
   "civil_protection_ministry_payments": 7
  },
  "dataQuality": {
-  "superseded_or_duplicate_report_year_contract_rows": 98,
+  "superseded_or_duplicate_report_year_contract_rows": 100,
   "scope_excluded_contracts": [
    {
     "reference_number": "26SYMV018999204",
