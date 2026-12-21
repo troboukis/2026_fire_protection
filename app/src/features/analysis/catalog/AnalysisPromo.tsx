@@ -1,4 +1,6 @@
 import { useOverviewUi } from '../../../i18n/overview'
+import { useSectionPreferences } from '../../../lib/sectionPreferences'
+import { isPagePublished } from '../../../routing/localizedHref'
 import { LocalizedLink as Link } from '../../../routing/LocalizedLink'
 import ComponentTag from '../../../components/ComponentTag'
 import { fireSeasonReview } from './fireSeasonReview'
@@ -69,17 +71,19 @@ function PromoMeta({ item }: { item: PromoItem }) {
 
 export default function AnalysisPromo() {
   const ui = useOverviewUi()
-  const [lead, ...others] = items
+  const { unpublishedPages } = useSectionPreferences()
+  const [lead, ...others] = items.filter(item => isPagePublished(item.to, unpublishedPages))
+  if (!lead) return null
 
   return (
     <section className="analysis-promo" aria-label={ui('Προτεινόμενες αναλύσεις')}>
       <ComponentTag name="AnalysisPromo" />
-      <div className="analysis-promo__header">
+      {isPagePublished('/analysis', unpublishedPages) && <div className="analysis-promo__header">
         <Link className="analysis-promo__all" to="/analysis">
           <span>{ui('Όλες οι αναλύσεις')}</span>
           <span className="analysis-promo__arrow" aria-hidden="true">→</span>
         </Link>
-      </div>
+      </div>}
       <div className="analysis-promo__body">
         <Link className="analysis-promo__lead" to={lead.to} reloadDocument={lead.reloadDocument}>
           <PromoMeta item={lead} />

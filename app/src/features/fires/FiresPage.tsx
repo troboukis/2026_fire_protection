@@ -1,0 +1,87 @@
+import { useEffect, useState } from 'react'
+import PageSections, { PageSection } from '../../components/PageSections'
+import { useAppI18n } from '../../i18n/useAppI18n'
+import { translatedOrganizationName } from '../../i18n/organizationNames'
+import { useSectionPreferences } from '../../lib/sectionPreferences'
+import { isPagePublished } from '../../routing/localizedHref'
+import { sceneById, westAtticaId } from './scenes'
+import { LocalizedLink } from '../../routing/LocalizedLink'
+import greek from '../../i18n/catalogs/firePlaces.el.json'
+import english from '../../i18n/catalogs/firePlaces.en.json'
+import { fireEstimate, loadFires, sortFires, type Fire, type FireSort } from './catalogue'
+import { formatArea, messages } from './presentation'
+import './fires.css'
+
+const places = new Map(Object.entries(greek).map(([key, name]) => [name, english[key as keyof typeof english]]))
+
+function WildfireList() {
+  const { language, locale, t: translate } = useAppI18n()
+  const t = messages[language]
+  const { unpublishedPages } = useSectionPreferences()
+  const [rows, setRows] = useState<Fire[] | 'error' | null>(null)
+  const [sort, setSort] = useState<FireSort>({ field: 'date', ascending: false })
+  const [attempt, retry] = useState(0)
+  useEffect(() => {
+    const controller = new AbortController()
+    const { signal } = controller
+    loadFires(signal).then(data => {
+      if (!signal.aborted) setRows(data)
+    }).catch(() => {
+      if (!signal.aborted) setRows('error')
+    })
+    return () => controller.abort()
+  }, [attempt])
+  const date = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Athens' })
+
+  return <>
+    <header>
+      <h1>{t.fires}</h1>
+      <p>{t.intro}</p>
+    </header>
+    {Array.isArray(rows) && rows.length > 1 && <div className="fires-sort">
+      {(['date', 'area'] as const).map(field => {
+        const active = sort.field === field
+        return <button key={field} type="button" aria-pressed={active}
+          onClick={() => setSort({ field, ascending: active && !sort.ascending })}>
+          {field === 'date' ? translate('procurement:date') : t.burn}
+          <span>{active ? (sort.ascending ? '↑' : '↓') : '↕'}</span>
+        </button>
+      })}
+    </div>}
+    {rows === null ? <div role="status" aria-label={t.loading} className="fires-loading" /> :
+      rows === 'error' ? <p role="alert">{t.error} <button type="button" onClick={() => { setRows(null); retry(n => n + 1) }}>{t.again}</button></p> :
+      !rows.length ? <p>{t.none}</p> :
+      <ol>{sortFires(rows, sort).map(row => {
+        const isWestAttica = row.copernicus_id === westAtticaId
+        const scene = sceneById.get(row.copernicus_id)
+        const ready = scene && isPagePublished(scene.path, unpublishedPages)
+        const estimate = fireEstimate(row)
+        const local = row.commune ?? ''
+        const municipality = row.municipality_normalized_value ?? ''
+        const name = scene?.title?.[language] ?? (language === 'en' ? places.get(local) ?? local : local)
+        const region = language === 'en' ? translatedOrganizationName(municipality) ?? municipality : municipality
+        const content = <>
+          <time dateTime={row.firedate}>{date.format(new Date(row.firedate))}</time>
+          <div className="fire-location">
+            {ready && <img loading="lazy" decoding="async" width="180" height="95" src={import.meta.env.BASE_URL + scene.thumbnail.slice(1)} alt="" />}
+            <div><h2>{isWestAttica ? t.west : name || region || t.unknown}</h2>
+              {ready ? <span className="fire-open">{t.open}&nbsp;↗</span> : !isWestAttica && name && region && <small>{region}</small>}
+            </div>
+          </div>
+          <div className="fire-area">
+            <strong>{formatArea(estimate.areaHa, language)}</strong>
+            <small>{estimate.source}</small>
+          </div>
+        </>
+        return <li key={row.copernicus_id}>{ready
+          ? <LocalizedLink className="fires-row" to={scene.path}>{content}</LocalizedLink>
+          : <div className="fires-row">{content}</div>}</li>
+      })}</ol>}
+  </>
+}
+
+export default function FiresPage() {
+  return <main className="fires-page"><PageSections page="/fires">
+    <PageSection id="wildfires"><WildfireList /></PageSection>
+  </PageSections></main>
+}

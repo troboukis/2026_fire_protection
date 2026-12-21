@@ -4,13 +4,14 @@ import { act, create } from 'react-test-renderer'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import initialPreferences from '../config/section-preferences.json'
 import PageSections, { PageSection } from '../components/PageSections'
-import { moveSection, retrySectionPreferences, saveSectionPreferences } from './sectionPreferences'
+import { moveSection, pagePublished, retrySectionPreferences, savePagePublication, saveSectionPreferences } from './sectionPreferences'
 
 // Test behavior against a stable fixture so editing the site's real preferences
 // never changes the assertions or turns an intentional visibility choice into a failure.
 vi.mock('../config/section-preferences.json', () => ({
   default: {
     version: 1,
+    unpublishedPages: [],
     pages: {
       '/': [
         { id: 'analysis-promo', label: 'AnalysisPromo', visible: true },
@@ -27,6 +28,7 @@ vi.mock('../config/section-preferences.json', () => ({
 afterEach(async () => {
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true }))
   await Promise.all(Object.entries(initialPreferences.pages).map(([page, sections]) => saveSectionPreferences(page, sections)))
+  await savePagePublication('/media', true)
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
 })
@@ -35,6 +37,19 @@ const block = (id: string, text: string) => createElement(PageSection, { id, key
 const home = () => createElement(PageSections, { page: '/', children: [block('analysis-promo', 'Analysis'), block('hero', 'Spending'), block('about', 'About')] })
 
 describe('published section preferences', () => {
+  it('keeps publication and section retries independent for the same page', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    const fetch = vi.fn().mockResolvedValueOnce({ ok: false, status: 500 }).mockResolvedValue({ ok: true })
+    vi.stubGlobal('fetch', fetch)
+    await expect(savePagePublication('/media', false)).rejects.toThrow()
+    await saveSectionPreferences('/media', initialPreferences.pages['/media'])
+    expect(pagePublished('/en/media/?a=1#test')).toBe(false)
+    await retrySectionPreferences()
+    expect(JSON.parse(fetch.mock.calls[2][1].body)).toEqual({ page: '/media', published: false })
+    await savePagePublication('/media', true)
+    expect(pagePublished('/media')).toBe(true)
+  })
+
   it('preserves the original markup without introducing layout wrappers', () => {
     expect(renderToStaticMarkup(home())).toBe('<section>Analysis</section><section>Spending</section><section>About</section>')
   })

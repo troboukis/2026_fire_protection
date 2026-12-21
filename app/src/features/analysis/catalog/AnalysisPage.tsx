@@ -1,10 +1,10 @@
 import PageSections, { PageSection } from '../../../components/PageSections'
 import type { ComponentProps } from 'react'
+import { useSectionPreferences } from '../../../lib/sectionPreferences'
+import { isPagePublished } from '../../../routing/localizedHref'
 import AnalysisCard from './AnalysisCard'
 import { fireSeasonReview } from './fireSeasonReview'
 import './AnalysisCatalog.css'
-
-const SHOW_YEARLY_REPORT = true
 
 const cards: ComponentProps<typeof AnalysisCard>[] = [
   {
@@ -52,8 +52,9 @@ const cards: ComponentProps<typeof AnalysisCard>[] = [
 ]
 
 export default function AnalysisPage() {
+  const { unpublishedPages } = useSectionPreferences()
   const sortedCards = cards
-    .filter(card => SHOW_YEARLY_REPORT || card.to !== '/analysis/yearly_report')
+    .filter(card => isPagePublished(card.to, unpublishedPages))
     .sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''))
 
   return (

@@ -1,7 +1,7 @@
 import { useOverviewUi, greekOverviewUi, type OverviewUi } from '../i18n/overview'
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import * as d3 from 'd3'
-import { useLocalizedNavigate as useNavigate } from '../routing/useLocalizedNavigate'
+import { useOpenMunicipalityProfile } from '../routing/useLocalizedNavigate'
 import type { GeoData } from '../types'
 import { isAbortError } from '../lib/isAbortError'
 import { loadMunicipalitiesGeojson } from '../lib/municipalitiesGeojson'
@@ -359,7 +359,7 @@ function buildHillshadeTileOverlays(
 
 export default function HistoricalMap() {
   const ui = useOverviewUi()
-  const navigate = useNavigate()
+  const openMunicipalityProfile = useOpenMunicipalityProfile()
   const today = useMemo(() => toDayStart(new Date()), [])
   const mapTilerApiKey = useMemo(() => cleanText(import.meta.env.VITE_MAPTILER_API_KEY), [])
   const domainStart = useMemo(() => new Date(2024, 0, 1), [])
@@ -673,12 +673,6 @@ export default function HistoricalMap() {
 
     return points
   }, [mapData, showCopernicusFires, viewMode, ui])
-
-  const openMunicipalityProfile = useCallback((municipalityKey: string | null) => {
-    if (!municipalityKey) return false
-    navigate(`/municipalities?municipality=${encodeURIComponent(municipalityKey)}`)
-    return true
-  }, [navigate])
 
   useLayoutEffect(() => {
     if (!mapData || !svgRef.current) return

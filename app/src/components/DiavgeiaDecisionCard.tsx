@@ -64,6 +64,7 @@ export default function DiavgeiaDecisionCard({ item }: Props) {
         <p className="wire-item__subtitle">
           {isMunicipality ? (
             <Link
+              keepText
               className="wire-item__text-link"
               to={`/municipalities?municipality=${encodeURIComponent(item.municipalityKey!)}`}
               onClick={(e) => e.stopPropagation()}

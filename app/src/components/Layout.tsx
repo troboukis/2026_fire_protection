@@ -9,6 +9,7 @@ import DevViewToggle from './DevViewToggle'
 import { showCookiePreferences } from '../cookieConsent'
 import { supabase } from '../lib/supabase'
 import { useAppI18n } from '../i18n/useAppI18n'
+import { usePagePublished } from '../lib/sectionPreferences'
 
 declare const __LAST_COMMIT_ISO__: string
 
@@ -36,6 +37,10 @@ export default function Layout() {
   const navigate = useNavigate()
   const homeDocumentHref = documentHref(localizeHref('/', language), import.meta.env.BASE_URL)
   const pagePathname = stripLanguagePath(location.pathname)
+  const published = usePagePublished(location.pathname)
+  const homePublished = usePagePublished('/')
+  const termsPublished = usePagePublished('/terms')
+  const privacyPublished = usePagePublished('/privacy')
 
   useEffect(() => {
     let isCancelled = false
@@ -90,6 +95,18 @@ export default function Layout() {
     window.location.reload()
   }
 
+  const logo = (
+    <h1>
+      <img
+        className="brand-logo"
+        src={`${import.meta.env.BASE_URL}${language === 'en' ? 'FireWatch_EN_logo.svg' : 'FireWatch_logo.svg'}`}
+        alt={t('layout:brandAlt')}
+        width={2172}
+        height={724}
+      />
+    </h1>
+  )
+
   return (
     <div className="pyro-app">
       <DevViewToggle />
@@ -99,38 +116,38 @@ export default function Layout() {
       <header className="site-header">
         <div className="brand-block">
           <div className="brand-line">
-            <NavLink to="/" className="brand-home-link" onClick={handleHomeReload}>
-              <h1>
-                <img
-                  className="brand-logo"
-                  src={`${import.meta.env.BASE_URL}${language === 'en' ? 'FireWatch_EN_logo.svg' : 'FireWatch_logo.svg'}`}
-                  alt={t('layout:brandAlt')}
-                  width={2172}
-                  height={724}
-                />
-              </h1>
-            </NavLink>
-            <span className="brand-mark">{t('layout:lastUpdated')} / {lastUpdateLabel} <LanguageSwitcher /></span>
+            {homePublished
+              ? <NavLink to="/" className="brand-home-link" onClick={handleHomeReload}>{logo}</NavLink>
+              : <div className="brand-home-link">{logo}</div>}
+            <span className="brand-mark">{t('layout:lastUpdated')} / {lastUpdateLabel} {published && <LanguageSwitcher />}</span>
           </div>
         </div>
         <nav className="top-nav" aria-label={t('layout:mainNavigation')}>
-          <NavLink to="/" onClick={handleHomeReload} data-nav-item="home">{t('navigation:home')}</NavLink>
-          <NavLink to="/maps" onClick={reloadWhenAlreadyOn('/maps')} data-nav-item="maps">{t('navigation:maps')}</NavLink>
-          <NavLink to="/municipalities" onClick={reloadWhenAlreadyOn('/municipalities')} data-nav-item="municipalities">{t('navigation:municipalities')}</NavLink>
-          <NavLink to="/environment-ministry" onClick={reloadWhenAlreadyOn('/environment-ministry')} data-nav-item="environment">{t('navigation:environmentMinistry')}</NavLink>
-          <NavLink to="/contracts" onClick={reloadWhenAlreadyOn('/contracts')} data-nav-item="contracts">{t('navigation:contracts')}</NavLink>
-          <NavLink to="/diavgeia" onClick={reloadWhenAlreadyOn('/diavgeia')} data-nav-item="diavgeia">{t('navigation:diavgeia')}</NavLink>
-          <NavLink to="/analysis" onClick={reloadWhenAlreadyOn('/analysis')} data-nav-item="analysis">
-            {t('navigation:analysis')} <span className="top-nav__new">{t('navigation:new')}</span>
-          </NavLink>
-          <button type="button" onClick={handleAbout} data-nav-item="about">{t('navigation:about')}</button>
+          <div className="top-nav__row">
+            <NavLink to="/" onClick={handleHomeReload} data-nav-item="home">{t('navigation:home')}</NavLink>
+            <NavLink to="/maps" onClick={reloadWhenAlreadyOn('/maps')} data-nav-item="maps">{t('navigation:maps')}</NavLink>
+            <NavLink to="/fires" onClick={reloadWhenAlreadyOn('/fires')} data-nav-item="fires">
+              {t('navigation:fires')} <span className="top-nav__new">{t('navigation:new')}</span>
+            </NavLink>
+            <NavLink to="/municipalities" onClick={reloadWhenAlreadyOn('/municipalities')} data-nav-item="municipalities">{t('navigation:municipalities')}</NavLink>
+            <NavLink to="/environment-ministry" onClick={reloadWhenAlreadyOn('/environment-ministry')} data-nav-item="environment">{t('navigation:environmentMinistry')}</NavLink>
+          </div>
+          <div className="top-nav__row">
+            <NavLink to="/contracts" onClick={reloadWhenAlreadyOn('/contracts')} data-nav-item="contracts">{t('navigation:contracts')}</NavLink>
+            <NavLink to="/diavgeia" onClick={reloadWhenAlreadyOn('/diavgeia')} data-nav-item="diavgeia">{t('navigation:diavgeia')}</NavLink>
+            <NavLink to="/analysis" onClick={reloadWhenAlreadyOn('/analysis')} data-nav-item="analysis">{t('navigation:analysis')}</NavLink>
+            {homePublished && <button type="button" onClick={handleAbout} data-nav-item="about">{t('navigation:about')}</button>}
+          </div>
         </nav>
       </header>
 
-      <Outlet />
+      {published ? <Outlet /> : <main><h1>404</h1></main>}
 
       <footer className="site-footer">
-        © {latestYear} FireWatch · <a href="https://troboukis.gr/" target="_blank" rel="noreferrer">Thanasis Troboukis</a> · <NavLink to="/terms">{t('navigation:terms')}</NavLink> · <NavLink to="/privacy">{t('navigation:privacy')}</NavLink> · <button type="button" onClick={showCookiePreferences}>{t('navigation:cookiePreferences')}</button>
+        © {latestYear} FireWatch · <a href="https://troboukis.gr/" target="_blank" rel="noreferrer">Thanasis Troboukis</a>
+        {termsPublished && <> · <NavLink to="/terms">{t('navigation:terms')}</NavLink></>}
+        {privacyPublished && <> · <NavLink to="/privacy">{t('navigation:privacy')}</NavLink></>}
+        {' · '}<button type="button" onClick={showCookiePreferences}>{t('navigation:cookiePreferences')}</button>
       </footer>
     </div>
   )

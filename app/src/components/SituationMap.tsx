@@ -1,7 +1,7 @@
 import { useOverviewUi, greekOverviewUi, type OverviewUi } from '../i18n/overview'
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import * as d3 from 'd3'
-import { useLocalizedNavigate as useNavigate } from '../routing/useLocalizedNavigate'
+import { useOpenMunicipalityProfile } from '../routing/useLocalizedNavigate'
 import type { GeoData } from '../types'
 import { getCurrentFireStatusColor, normalizeCurrentFireStatus } from '../lib/currentFireStatus'
 import { isAbortError } from '../lib/isAbortError'
@@ -555,7 +555,7 @@ function buildHillshadeTileOverlays(
 
 export default function SituationMap() {
   const ui = useOverviewUi()
-  const navigate = useNavigate()
+  const openMunicipalityProfile = useOpenMunicipalityProfile()
   const currentYear = useMemo(() => new Date().getFullYear(), [])
   const today = useMemo(() => toDayStart(new Date()), [])
   const mapTilerApiKey = useMemo(() => cleanText(import.meta.env.VITE_MAPTILER_API_KEY), [])
@@ -1056,12 +1056,6 @@ export default function SituationMap() {
 
     return points
   }, [activeFires, mapData, showActiveFires, showCopernicusFires, showFirmsDetections, viewMode, ui])
-
-  const openMunicipalityProfile = useCallback((municipalityKey: string | null) => {
-    if (!municipalityKey) return false
-    navigate(`/municipalities?municipality=${encodeURIComponent(municipalityKey)}`)
-    return true
-  }, [navigate])
 
   useLayoutEffect(() => {
     if (!mapData || !svgRef.current) return

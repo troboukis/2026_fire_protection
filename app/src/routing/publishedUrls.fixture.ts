@@ -1,7 +1,19 @@
 // Compatibility baseline captured before adding English routes.
 // Keep published Greek paths and query names stable as language support grows.
+const regionalFires = [
+  584088, 581396, 577315, 577194, 278643, 278314, 278150, 278143, 278130, 278315, 275497,
+  275495, 275490, 275085, 272070, 244662, 239037, 237570, 237462, 234120, 232443, 232023,
+]
+
 export const publishedPages = [
   { path: '/', route: '/', html: 'index.html' },
+  { path: '/fires', route: '/fires', html: 'index.html' },
+  { path: '/fires/west-attica-2026', route: null, html: 'terrain/model.html' },
+  { path: '/fires/west-attica-2026/map', route: null, html: 'terrain/map.html' },
+  ...regionalFires.flatMap(id => [
+    { path: '/fires/' + id, route: null, html: 'terrain/model.html' },
+    { path: '/fires/' + id + '/map', route: null, html: 'terrain/map.html' },
+  ]),
   { path: '/maps', route: '/maps', html: 'index.html' },
   { path: '/municipalities', route: '/municipalities', html: 'index.html' },
   { path: '/environment-ministry', route: '/environment-ministry', html: 'index.html' },

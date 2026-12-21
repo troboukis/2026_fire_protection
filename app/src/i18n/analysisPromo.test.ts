@@ -6,6 +6,7 @@ import I18nProvider from './I18nProvider'
 import type { AppLanguage } from './languages'
 import AnalysisPromo from '../features/analysis/catalog/AnalysisPromo'
 
+vi.mock('../config/section-preferences.json', () => ({ default: { version: 1, pages: {}, unpublishedPages: [] } }))
 vi.mock('../lib/devView', () => ({ DEV_VIEW_AVAILABLE: false, useDevViewEnabled: () => [false], useDevView: () => ({ enabled: false }) }))
 function render(language: AppLanguage) {
   const page = (children: ReactNode) => createElement(I18nProvider, { language, children: createElement(MemoryRouter, {

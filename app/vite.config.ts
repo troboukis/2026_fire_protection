@@ -80,6 +80,8 @@ export default defineConfig(({ command }) => ({
       input: [
         resolve(appRoot, 'index.html'),
         resolve(appRoot, 'en/index.html'),
+        resolve(appRoot, 'terrain/model.html'),
+        resolve(appRoot, 'terrain/map.html'),
         resolve(appRoot, 'src/routing/standaloneNavigation.ts'),
         resolve(appRoot, 'analysis/index.html'),
         resolve(appRoot, 'analysis/statistics/index.html'),

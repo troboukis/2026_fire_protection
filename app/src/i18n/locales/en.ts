@@ -62,6 +62,7 @@ export const en = {
   navigation: {
     language: 'Language',
     home: 'Home',
+    fires: 'Wildfires',
     maps: 'Map',
     municipalities: 'Municipalities',
     environmentMinistry: 'Environment ministry',

@@ -2,13 +2,20 @@ import { readFile, rename, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { Plugin } from 'vite'
+import { publicationPath, updatePublication } from '../src/routing/localizedHref'
+import { metadataPages } from '../src/seo/pageMetadata'
 
 type Entry = { id: string; label: string; visible: boolean }
-type PageUpdate = { page: string; sections: Entry[] }
+type PageUpdate = { page: string; sections: Entry[] } | { page: string; published: boolean }
+const pagePaths = new Set(metadataPages.map(page => publicationPath(page.path)))
 
 export function validatePageUpdate(value: unknown): value is PageUpdate {
   if (!value || typeof value !== 'object') return false
-  const { page, sections } = value as PageUpdate
+  const update = value as PageUpdate
+  if ('published' in update) {
+    return !('sections' in update) && typeof update.published === 'boolean' && pagePaths.has(update.page)
+  }
+  const { page, sections } = update
   if (typeof page !== 'string' || !/^\/[a-z0-9_/-]{0,140}$/.test(page) || !Array.isArray(sections) || sections.length > 200) return false
   const seen = new Set<string>()
   return sections.every(section => {
@@ -30,13 +37,18 @@ export function isLocalPreferencesRequest(req: IncomingMessage): boolean {
 
 export async function writePagePreferences(file: string, update: PageUpdate): Promise<void> {
   const current = JSON.parse(await readFile(file, 'utf8'))
-  if (current.version !== 1 || !current.pages || !Object.prototype.hasOwnProperty.call(current.pages, update.page)) throw new Error('Unknown page')
-  const existing = current.pages[update.page] as Entry[]
-  // Only visibility and ordering are editable. A browser cannot invent, rename,
-  // or silently remove sections from the repository's catalogue.
-  if (existing.length !== update.sections.length || update.sections.some(section => !existing.some(item => item.id === section.id))) throw new Error('Invalid sections')
-  const labels = new Map(existing.map(section => [section.id, section.label]))
-  current.pages[update.page] = update.sections.map(({ id, visible }) => ({ id, label: labels.get(id), visible }))
+  if (current.version !== 1 || !current.pages || !validatePageUpdate(update)) throw new Error('Invalid preferences')
+  if ('published' in update) {
+    current.unpublishedPages = updatePublication(current.unpublishedPages, update.page, update.published)
+  } else {
+    if (!Object.prototype.hasOwnProperty.call(current.pages, update.page)) throw new Error('Unknown page')
+    const existing = current.pages[update.page] as Entry[]
+    // Only visibility and ordering are editable. A browser cannot invent, rename,
+    // or silently remove sections from the repository's catalogue.
+    if (existing.length !== update.sections.length || update.sections.some(section => !existing.some(item => item.id === section.id))) throw new Error('Invalid sections')
+    const labels = new Map(existing.map(section => [section.id, section.label]))
+    current.pages[update.page] = update.sections.map(({ id, visible }) => ({ id, label: labels.get(id), visible }))
+  }
   const temporary = `${file}.tmp`
   await writeFile(temporary, `${JSON.stringify(current, null, 2)}\n`, 'utf8')
   await rename(temporary, file)

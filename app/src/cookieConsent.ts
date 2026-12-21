@@ -1,5 +1,7 @@
+import { cookieConsentConfig } from './cookieConsentConfig'
 import { cookieConsentTranslation } from './i18n/cookieConsentTranslation'
 import { logError } from './lib/logger'
+import { pagePublished } from './lib/sectionPreferences'
 import * as CookieConsent from 'vanilla-cookieconsent'
 import 'vanilla-cookieconsent/dist/cookieconsent.css'
 import { disableGA, initGA, trackPageView } from './analytics'
@@ -26,12 +28,20 @@ export function syncCookieConsentLanguage(language: AppLanguage): Promise<void> 
 }
 
 export function localizeCookieConsentLinks(language: AppLanguage) {
-  for (const anchor of document.querySelectorAll<HTMLAnchorElement>('#cc-main a[href]')) {
-    const href = anchor.getAttribute('href')!
+  for (const anchor of document.querySelectorAll<HTMLAnchorElement>('#cc-main a[href], #cc-main a[data-withdrawn-href]')) {
+    const href = anchor.getAttribute('href') ?? anchor.dataset.withdrawnHref!
     const base = import.meta.env.BASE_URL.replace(/\/$/, '')
     const appHref = base && href.startsWith(`${base}/`) ? href.slice(base.length) : href
+    if (!pagePublished(appHref)) {
+      anchor.dataset.withdrawnHref = href
+      anchor.removeAttribute('href')
+      continue
+    }
     const localized = localizeHref(appHref, language)
-    if (localized !== appHref) anchor.setAttribute('href', documentHref(localized, import.meta.env.BASE_URL))
+    if (localized !== appHref || anchor.dataset?.withdrawnHref) {
+      anchor.setAttribute('href', documentHref(localized, import.meta.env.BASE_URL))
+      if (anchor.dataset) delete anchor.dataset.withdrawnHref
+    }
   }
 }
 
@@ -53,28 +63,10 @@ export function initCookieConsent() {
   const routePath = window.location.pathname.slice(import.meta.env.BASE_URL.replace(/\/$/, '').length) || '/'
 
   initialization = CookieConsent.run({
-    mode: 'opt-in',
-    revision: 1,
-    cookie: {
-      name: 'firewatch_consent',
-      path: '/',
-      sameSite: 'Lax',
-      secure: import.meta.env.PROD,
-      expiresAfterDays: 182,
-    },
-    guiOptions: {
-      consentModal: {
-        layout: 'box inline',
-        position: 'bottom center',
-        equalWeightButtons: true,
-        flipButtons: false,
-      },
-      preferencesModal: {
-        layout: 'box',
-        equalWeightButtons: true,
-        flipButtons: false,
-      },
-    },
+    ...cookieConsentConfig({
+      default: languageFromPath(routePath),
+      translations: { el: cookieConsentTranslation('el'), en: cookieConsentTranslation('en') },
+    }),
     onFirstConsent: () => syncGoogleAnalytics(true),
     onModalReady: () => {
       const pathname = window.location.pathname.slice(import.meta.env.BASE_URL.replace(/\/$/, '').length) || '/'
@@ -83,31 +75,6 @@ export function initCookieConsent() {
     onConsent: () => syncGoogleAnalytics(false),
     onChange: ({ changedCategories }) => {
       if (changedCategories.includes(ANALYTICS_CATEGORY)) syncGoogleAnalytics(true)
-    },
-    categories: {
-      necessary: {
-        enabled: true,
-        readOnly: true,
-      },
-      analytics: {
-        autoClear: {
-          cookies: [
-            { name: /^_ga/ },
-            { name: '_gid' },
-            { name: '_gat' },
-          ],
-          reloadPage: false,
-        },
-        services: {
-          googleAnalytics: {
-            label: 'Google Analytics',
-          },
-        },
-      },
-    },
-    language: {
-      default: languageFromPath(routePath),
-      translations: { el: cookieConsentTranslation('el'), en: cookieConsentTranslation('en') },
     },
   })
 

@@ -13,6 +13,7 @@ const ContractsPage = lazy(() => import('../pages/ContractsPage'))
 const DiavgeiaPage = lazy(() => import('../pages/DiavgeiaPage'))
 const EnvironmentMinistryPage = lazy(() => import('../pages/EnvironmentMinistryPage'))
 const MunicipalitiesPage = lazy(() => import('../pages/MunicipalitiesPage'))
+const FiresPage = lazy(() => import('../features/fires/FiresPage'))
 const MapsPage = lazy(() => import('../pages/MapsPage'))
 const MediaPage = lazy(() => import('../pages/MediaPage'))
 const PrivacyPage = lazy(() => import('../pages/PrivacyPage'))
@@ -30,6 +31,7 @@ const pages = [
   { path: '/diavgeia', element: <Suspense fallback={<PageLoading variant="table" columns={6} />}><DiavgeiaPage /></Suspense> },
   { path: '/environment-ministry', element: <Suspense fallback={<PageLoading variant="dashboard" />}><EnvironmentMinistryPage /></Suspense> },
   { path: '/municipalities', element: <Suspense fallback={<PageLoading variant="dashboard" />}><MunicipalitiesPage /></Suspense> },
+  { path: '/fires', element: <Suspense fallback={<PageLoading variant="table" columns={3} />}><FiresPage /></Suspense> },
   { path: '/maps', element: <Suspense fallback={<PageLoading variant="dashboard" />}><MapsPage /></Suspense> },
   { path: '/media', element: <Suspense fallback={<PageLoading variant="news" />}><MediaPage /></Suspense> },
   { path: '/privacy', element: <Suspense fallback={<PageLoading />}><PrivacyPage /></Suspense> },

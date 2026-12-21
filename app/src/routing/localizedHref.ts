@@ -3,7 +3,7 @@ import type { AppLanguage } from '../i18n/languages'
 
 export const STANDALONE_PATH = '/analysis/west-attica-fire-2026'
 export const APP_PAGE_PATHS = [
-  '/', '/maps', '/municipalities', '/environment-ministry', '/contracts', '/diavgeia',
+  '/', '/maps', '/fires', '/municipalities', '/environment-ministry', '/contracts', '/diavgeia',
   '/analysis', '/analysis/statistics', '/analysis/antinero-west-attica', '/analysis/yearly_report', '/analysis/methodology_guide',
   '/media', '/privacy', '/terms',
 ] as const
@@ -25,14 +25,40 @@ function splitHref(href: string) {
   return { origin, pathname, suffix }
 }
 
+// A page has a single publication setting across languages, document URLs
+// and legacy report links. Leave unrelated links (including external PDFs) alone.
+export function publicationPath(href: string): string {
+  const parts = splitHref(href)
+  if (!parts) return ''
+  let path = parts.pathname
+  try { path = decodeURI(path) } catch { return '' }
+  return stripLanguagePath(path.toLowerCase())
+    .replace(/\/index\.html$/, '/')
+    .replace(/\/+$/, '')
+    .replace(/^\/reports(?=\/|$)/, '/analysis') || '/'
+}
+
+export function isPagePublished(href: string, unpublishedPages: readonly string[]): boolean {
+  return !unpublishedPages.length || !unpublishedPages.includes(publicationPath(href))
+}
+
+export function updatePublication(unpublishedPages: string[], page: string, published: boolean): string[] {
+  if (published) return unpublishedPages.filter(path => path !== page)
+  return unpublishedPages.includes(page) ? unpublishedPages : [...unpublishedPages, page]
+}
+
 export function isAppPagePath(pathname: string): boolean {
   const path = stripLanguagePath(pathname).replace(/\/+$/, '') || '/'
   return (APP_PAGE_PATHS as readonly string[]).includes(path)
 }
 
+export function isFireViewer(pathname: string): boolean {
+  return /^\/fires\/[a-z0-9-]+(?:\/map)?\/?$/.test(stripLanguagePath(pathname))
+}
+
 export function isStandaloneHref(href: string): boolean {
   const parts = splitHref(href)
-  return !!parts && stripLanguagePath(parts.pathname).replace(/\/+$/, '') === STANDALONE_PATH
+  return !!parts && (isFireViewer(parts.pathname) || stripLanguagePath(parts.pathname).replace(/\/+$/, '') === STANDALONE_PATH)
 }
 
 export function localizeHref(href: string, language: AppLanguage): string {

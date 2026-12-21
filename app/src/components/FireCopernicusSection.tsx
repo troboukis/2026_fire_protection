@@ -1,7 +1,7 @@
 import { useOverviewUi, greekOverviewUi, type OverviewUi } from '../i18n/overview'
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import * as d3 from 'd3'
-import { useLocalizedNavigate as useNavigate } from '../routing/useLocalizedNavigate'
+import { useOpenMunicipalityProfile } from '../routing/useLocalizedNavigate'
 import type { GeoData } from '../types'
 import { excludeFirmsMapHotspots } from '../lib/firmsMapExclusions'
 import { isAbortError } from '../lib/isAbortError'
@@ -425,7 +425,7 @@ function buildHillshadeTileOverlays(
 
 export default function FireCopernicusSection() {
   const ui = useOverviewUi()
-  const navigate = useNavigate()
+  const openMunicipalityProfile = useOpenMunicipalityProfile()
   const currentYear = useMemo(() => new Date().getFullYear(), [])
   const today = useMemo(() => toDayStart(new Date()), [])
   const mapTilerApiKey = useMemo(() => cleanText(import.meta.env.VITE_MAPTILER_API_KEY), [])
@@ -779,12 +779,6 @@ export default function FireCopernicusSection() {
   const latestFire = [...fires]
     .filter((fire) => fire.date)
     .sort((a, b) => new Date(b.date!).getTime() - new Date(a.date!).getTime())[0] ?? null
-
-  const openMunicipalityProfile = useCallback((municipalityKey: string | null) => {
-    if (!municipalityKey) return false
-    navigate(`/municipalities?municipality=${encodeURIComponent(municipalityKey)}`)
-    return true
-  }, [navigate])
 
   useEffect(() => {
     if (!mapData || !svgRef.current) return

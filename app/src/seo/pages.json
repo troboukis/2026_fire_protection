@@ -29,6 +29,48 @@
     "type": "website"
   },
   {
+    "path": "/fires",
+    "title": "Πυρκαγιές | FireWatch",
+    "description": "Πυρκαγιές στην Ελλάδα από το 2024 που έκαψαν τουλάχιστον 10.000 στρέμματα. Δείτε τις καμένες εκτάσεις και τους διαθέσιμους τρισδιάστατους χάρτες.",
+    "socialTitle": "Πυρκαγιές | FireWatch",
+    "image": "/social/west-attica-model.webp",
+    "imageWidth": 1200,
+    "imageHeight": 630,
+    "imageAlt": "Τρισδιάστατη απεικόνιση της καμένης έκτασης στη Δυτική Αττική και τη Βοιωτία",
+    "changefreq": "weekly",
+    "priority": 0.8,
+    "navigation": true,
+    "type": "website"
+  },
+  {
+    "path": "/fires/west-attica-2026",
+    "title": "Δυτική Αττική και Βοιωτία 2026 – Η καμένη έκταση σε 3D | FireWatch",
+    "description": "Δείτε σε 3D την έκταση που έκαψε η πυρκαγιά της 31ης Ιουλίου 2026 στη Δυτική Αττική και τη Βοιωτία.",
+    "socialTitle": "Δυτική Αττική και Βοιωτία 2026 – Η καμένη έκταση σε 3D | FireWatch",
+    "image": "/social/west-attica-model.webp",
+    "imageWidth": 1200,
+    "imageHeight": 630,
+    "imageAlt": "Τρισδιάστατη απεικόνιση της καμένης έκτασης στη Δυτική Αττική και τη Βοιωτία",
+    "changefreq": "monthly",
+    "priority": 0.6,
+    "navigation": false,
+    "type": "website"
+  },
+  {
+    "path": "/fires/west-attica-2026/map",
+    "title": "Δυτική Αττική και Βοιωτία 2026 – Πλήρης χάρτης | FireWatch",
+    "description": "Δείτε σε τρισδιάστατο χάρτη την καμένη έκταση, τη δριμύτητα καύσης και τα έργα AntiNERO στην ευρύτερη περιοχή της πυρκαγιάς.",
+    "socialTitle": "Δυτική Αττική και Βοιωτία 2026 – Πλήρης χάρτης | FireWatch",
+    "image": "/social/west-attica-model.webp",
+    "imageWidth": 1200,
+    "imageHeight": 630,
+    "imageAlt": "Τρισδιάστατη απεικόνιση της καμένης έκτασης στη Δυτική Αττική και τη Βοιωτία",
+    "changefreq": "monthly",
+    "priority": 0.6,
+    "navigation": false,
+    "type": "website"
+  },
+  {
     "path": "/municipalities",
     "title": "Δήμοι | FireWatch",
     "description": "Στοιχεία πυροπροστασίας ανά δήμο: κρατική χρηματοδότηση, δημόσιες συμβάσεις, πληρωμές και ιστορικό δασικών πυρκαγιών.",

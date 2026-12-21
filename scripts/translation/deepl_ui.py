@@ -32,6 +32,16 @@ MAX_BATCH_CHARACTERS = 20_000
 # Add reviewed UI-only sources here. Never accept arbitrary input paths or
 # database fields. Contract/document titles must never enter text OR context.
 CATALOGUES = {
+    'firePlaces': {
+        'path': ROOT / 'app/src/i18n/catalogs/firePlaces.el.json',
+        'kind': 'ui',
+        'context': 'Greek community place names for the FireWatch wildfire catalogue. Preserve the toponym as a proper name in English.',
+    },
+    'fires': {
+        'path': ROOT / 'app/src/i18n/catalogs/fires.el.json',
+        'kind': 'ui',
+        'context': 'Δίγλωσσος κατάλογος δασικών πυρκαγιών στην Ελλάδα και διαδραστική τρισδιάστατη μακέτα FireWatch. Σύντομες ετικέτες χαρτών, γεωγραφικά ονόματα και οδηγίες πλοήγησης. Use Wildfires, Full map, Burn severity, WWF Greece. English areas are in hectares (ha).',
+    },
     'analysisMethodology1': {
         'path': ROOT / 'app/src/i18n/catalogs/analysisMethodology1.el.json',
         'kind': 'ui',

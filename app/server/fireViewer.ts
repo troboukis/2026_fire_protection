@@ -1,0 +1,84 @@
+import { readFile, stat } from 'node:fs/promises'
+import { join } from 'node:path'
+import placesEl from '../src/i18n/catalogs/places.el.json'
+import placesEn from '../src/i18n/catalogs/places.en.json'
+import { el } from '../src/i18n/locales/el'
+import { en } from '../src/i18n/locales/en'
+import { messages } from '../src/features/fires/presentation'
+import { scenes } from '../src/features/fires/scenes'
+import { documentHref, isPagePublished, localizeHref, STANDALONE_PATH } from '../src/routing/localizedHref'
+import { applyPageMetadata, escapeHtml } from '../src/seo/metadataHtml'
+import type { PageMetadata } from '../src/seo/pageMetadata'
+
+export function viewerTemplate(path: string) {
+  return path.endsWith('/map') ? 'terrain/map.html' : 'terrain/model.html'
+}
+
+// Do not ship links to an incomplete terrain set or a missing preview.
+export async function checkFireAssets(appRoot: string, hidden: string[]) {
+  const publicDir = join(appRoot, 'public')
+  for (const scene of scenes) {
+    const model = isPagePublished(scene.path, hidden)
+    const map = isPagePublished(scene.path + '/map', hidden)
+    if (!model && !map) continue
+    const folder = join(publicDir, 'fire-terrain', scene.version)
+    const data = JSON.parse(await readFile(join(folder, 'scene.json'), 'utf8'))
+    const files = ['ground.bin.gz', 'terrain.bin.gz', 'burn.png', 'detail.webp', 'boundary.jpg', 'satellite.jpg']
+    if ((data.satellite.detailSize ?? 4096) > 2048) files.push('detail-mobile.webp')
+    if (map) files.push('context.webp', 'shade.webp')
+    if (data.overlays?.dnbr) files.push('dnbr.png', 'dnbr.jpg')
+    if (map && data.overlays?.antinero) files.push('antinero.json.gz', 'antinero.jpg')
+    const paths = files.map(file => join(folder, file))
+    paths.push(join(publicDir, scene.image))
+    if (model) paths.push(join(publicDir, scene.thumbnail))
+    for (const file of paths) {
+      const info = await stat(file)
+      if (!info.isFile() || !info.size) throw Error('Invalid wildfire asset ' + file)
+    }
+  }
+}
+
+// These are standalone documents. Only their own Vite entry and styles are loaded.
+export function fireViewerHtml(template: string, metadata: PageMetadata, hidden: string[], base = '/') {
+  const { language, page: { path } } = metadata
+  const alternate = language === 'el' ? 'en' : 'el'
+  const { terms, privacy, cookiePreferences } = (language === 'el' ? el : en).navigation
+  const scene = scenes.find(item => item.path === path.replace(/\/map$/, ''))
+  if (!scene) throw Error('Missing fire scene ' + path)
+  const text = {
+    ...messages[language], back: (language === 'el' ? placesEl : placesEn).m_7159784f539f, terms, privacy, cookiePreferences,
+    location: scene.title?.[language] ?? messages[language].west, version: scene.version,
+    preview: base + scene.image.slice(1), product: scene.title ? 'EFFIS' : 'EMS',
+  }
+  const paths: Record<string, string> = {
+    home: '/', list: '/fires', analysis: STANDALONE_PATH + '/', terms: '/terms', privacy: '/privacy',
+    peer: path.endsWith('/map') ? path.slice(0, -4) : path + '/map',
+    back: path.endsWith('/map') && isPagePublished(path.slice(0, -4), hidden) ? path.slice(0, -4) : '/fires',
+    language: path,
+  }
+  const html = template
+    .replace('{{placesCredit}}', scene.title
+      ? '<p class="notice"><a href="https://www.geonames.org/" target="_blank" rel="noopener">© GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>' : '')
+    .replace('{{siteFooter}}', `<div class="site-footer">
+        <span>© ${new Date().getFullYear()} FireWatch · <a href="https://troboukis.gr/" target="_blank" rel="noreferrer">Thanasis Troboukis</a></span>
+        <div class="site-policies">
+          <a data-destination="terms">{{terms}}</a>
+          <a data-destination="privacy" id="privacy-link">{{privacy}}</a>
+          <button type="button" id="cookie-preferences" aria-haspopup="dialog">{{cookiePreferences}}</button>
+        </div>
+      </div>`)
+    .replace(/{{(\w+)}}/g, (_, key: keyof typeof text) => escapeHtml(text[key]))
+    .replace(/WWF Greece/g, language === 'el' ? 'WWF Ελλάς' : 'WWF Greece')
+    .replace('FireWatch_logo.svg', language === 'en' ? 'FireWatch_EN_logo.svg' : 'FireWatch_logo.svg')
+    .replace(/<a ([^>]*?)data-destination="(\w+)"([^>]*)>([\s\S]*?)<\/a>/g,
+      (_, before, key, after, content) => {
+        if (key === 'analysis' && scene.title) return ''
+        if (!isPagePublished(paths[key], hidden)) return key === 'home' ? content : ''
+        const target = key === 'language' ? alternate : language
+        const url = documentHref(localizeHref(paths[key], target), base)
+        const link = key === 'language' ? ` lang="${target}" hreflang="${target}"` : ''
+        const label = key === 'language' ? (target === 'en' ? 'English' : 'Ελληνικά') : content
+        return `<a ${before}href="${escapeHtml(url)}"${after}${link}>${label}</a>`
+      })
+  return applyPageMetadata(html, metadata)
+}

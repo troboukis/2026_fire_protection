@@ -1,6 +1,7 @@
 import { useProcurementI18n } from '../i18n/useProcurementI18n'
 import type { KeyboardEvent } from 'react'
 import { useLocalizedNavigate as useNavigate } from '../routing/useLocalizedNavigate'
+import { usePagePublished } from '../lib/sectionPreferences'
 import BeneficiaryLink from './BeneficiaryLink'
 import type { ContractModalContract } from './ContractModal'
 
@@ -39,7 +40,7 @@ export default function LatestContractCard({ item, onOpen, onMunicipalityClick, 
   const navigate = useNavigate()
   const clickable = typeof onOpen === 'function'
   const transformedContractType = contractTypeTransform ? contractTypeTransform(item.contractType) : item.contractType
-  const municipalityClickable = (item.orgIsMunicipality === true || isMunicipalityOrgLabel(item.who)) && !!item.municipalityKey
+  const municipalityClickable = usePagePublished('/municipalities') && (item.orgIsMunicipality === true || isMunicipalityOrgLabel(item.who)) && !!item.municipalityKey
   const visibleTitle = item.what.trim() || '—'
 
   const openMunicipality = () => {

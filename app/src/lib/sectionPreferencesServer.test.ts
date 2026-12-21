@@ -4,6 +4,8 @@ import { join } from 'node:path'
 import type { IncomingMessage } from 'node:http'
 import { afterEach, describe, expect, it } from 'vitest'
 import { isLocalPreferencesRequest, validatePageUpdate, writePagePreferences } from '../../server/sectionPreferences'
+import { publicationPath, STANDALONE_PATH } from '../routing/localizedHref'
+import { publishedPages } from '../routing/publishedUrls.fixture'
 
 const first = { id: 'hero', label: 'HeroSection', visible: true }
 const second = { id: 'map', label: 'HistoricalMap', visible: true }
@@ -11,6 +13,31 @@ const directories: string[] = []
 afterEach(async () => { await Promise.all(directories.splice(0).map(directory => rm(directory, { recursive: true, force: true }))) })
 
 describe('dev-only section preference persistence', () => {
+  it('only accepts boolean publication updates for the canonical pages, including the standalone map', () => {
+    for (const { path } of publishedPages) expect(validatePageUpdate({ page: publicationPath(path), published: false })).toBe(true)
+    for (const page of ['/unknown', '/en/maps', '/maps?q=test', '/reports/statistics', 'https://example.com']) {
+      expect(validatePageUpdate({ page, published: true })).toBe(false)
+    }
+    expect(validatePageUpdate({ page: '/', published: false, sections: [] })).toBe(false)
+    expect(validatePageUpdate({ page: '/', published: 'false' })).toBe(false)
+  })
+
+  it('unpublishes and restores individual pages without changing their sections or other choices', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'firewatch-pages-'))
+    directories.push(directory)
+    const file = join(directory, 'preferences.json')
+    const original = { version: 1, unpublishedPages: [STANDALONE_PATH], pages: { '/': [second, first] } }
+    await writeFile(file, JSON.stringify(original))
+    for (const published of [false, false, true]) {
+      await writePagePreferences(file, { page: '/', published })
+      expect(JSON.parse(await readFile(file, 'utf8'))).toEqual({
+        ...original, unpublishedPages: published ? [STANDALONE_PATH] : [STANDALONE_PATH, '/'],
+      })
+    }
+    await writePagePreferences(file, { page: STANDALONE_PATH, published: true })
+    expect(JSON.parse(await readFile(file, 'utf8')).unpublishedPages).toEqual([])
+  })
+
   it('rejects invalid paths, duplicate identifiers and malformed visibility', () => {
     expect(validatePageUpdate({ page: '/', sections: [first] })).toBe(true)
     expect(validatePageUpdate({ page: '/analysis/yearly_report', sections: [first] })).toBe(true)

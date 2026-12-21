@@ -1,0 +1,77 @@
+.cutaway {
+  --bg: #eff0ef;
+  --paper: #fcfcfa;
+  --paper-2: #eef0ef;
+  --line: #d3d5d4;
+  --line-strong: #b7bbb9;
+  --shadow-paper: 0 3px 12px #11172c0b;
+  --gap: clamp(14px, 2.2vw, 36px);
+  --control: 38px;
+}
+.cutaway .paper { background: #fcfcfaf2; border-color: #1112 }
+.cutaway .brand { padding: 0 .45rem 0 0 }
+.cutaway .viewer-links { background: #eff0efed }
+.cutaway .brand .analysis { min-height: 24px; border-color: #acafac; color: #24292c }
+.cutaway :is(.brand,.summary) { border: none; background: transparent }
+.cutaway.exploring .summary { background: #fcfcfaf2; backdrop-filter: blur(7px) }
+.cutaway #layer-toggle { width: auto; margin-left: auto; display: flex }
+.cutaway #layer-list { position: absolute; right: 0; top: calc(100% + 6px); max-height: calc(100dvh - 135px); max-width: calc(100vw - var(--left) - var(--right)) }
+.cutaway .summary {
+  width: max-content;
+  max-width: calc(100% - var(--left) - var(--right) - 100px);
+  padding: .8rem 1rem;
+  right: calc(var(--right) + 106px);
+  left: auto;
+  bottom: calc(var(--gap) - .8rem);
+  text-align: right;
+}
+.cutaway :is(.meta,.estimate) { justify-content: flex-end }
+.cutaway h1 { margin: .25rem 0 .5rem; font-size: clamp(1.7rem,2.4vw,2.5rem); letter-spacing: -.05em }
+.cutaway .meta { padding: 0 }
+.cutaway .estimate::before { background: #ea5925; border-color: #c54c22 }
+.cutaway #legend { margin-top: .9rem; font-size: .79rem; font-weight: 500 }
+.cutaway #severity-key { padding: .4rem 0 0 }
+.cutaway #scale { color: #1e2429; text-shadow: 0 0 4px white, 0 0 2px white }
+.cutaway #scale::after { filter: drop-shadow(0 0 2px white) }
+.cutaway footer { background: #ffffff55 }
+.cutaway #view:focus-visible { outline-color: #303338 }
+@media (max-width: 760px), (max-height: 610px) {
+  .cutaway { --gap: 12px; --control: 35px }
+  .cutaway .summary { right: 68px; padding: 11px 12px; bottom: 0; max-width: calc(100% - 72px) }
+  .cutaway h1 { font-size: clamp(1.18rem,5.9vw,1.66rem) }
+  .cutaway #legend { margin-top: .45rem }
+  .cutaway #severity-key { font-size: .62rem }
+  .cutaway .navigation { bottom: 48px }
+}
+@media (max-height: 610px) and (orientation: landscape) {
+  .cutaway .navigation { bottom: 9px }
+  .cutaway .brand, .cutaway .summary { background: #fcfcfaf2 }
+  .cutaway #layer-list { right: 52px; max-width: calc(100vw - 80px) }
+  .cutaway #scale { display: none }
+  .cutaway .summary { max-width: 275px }
+  .cutaway h1 { font-size: 1.24rem }
+}
+@media (max-height: 360px) {
+  .cutaway { --control: 30px }
+  .cutaway .navigation { display: grid; gap: 4px }
+  .cutaway .meta { display: none }
+}
+@media (max-height: 340px) and (orientation: landscape) {
+  .cutaway #north { position: absolute; right: calc(100% + 4px); top: 0 }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .cutaway .navigation, .cutaway:fullscreen .navigation {
+    display: flex;
+    right: auto;
+    left: var(--left);
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    align-items: center;
+  }
+  .cutaway .navigation .paper { display: flex }
+  .cutaway #north { height: calc(var(--control) + 2px) }
+  .cutaway .navigation button + button { border-top: 0; border-left: 1px solid var(--line) }
+  .cutaway .summary { left: 0; bottom: 52px; right: auto; max-width: 100%; text-align: left }
+  .cutaway :is(.meta,.estimate) { justify-content: flex-start }
+  .cutaway #scale { right: var(--right); bottom: 17px }
+  .cutaway:has(#dnbr[aria-checked=true]) .meta { display: none }
+}

@@ -35,5 +35,16 @@
   "m_cf0dab631f3b": "FireWatch sections",
   "m_30ee497e63a0": "Methodology guide | FireWatch",
   "m_4c81b940ef92": "Guide | FireWatch",
-  "m_fb96573d7300": "How we collect fire protection contracts: CPV codes, positive and negative keywords, fire data and research questions, for journalists who wish to apply the FireWatch methodology in their own country."
+  "m_fb96573d7300": "How we collect fire protection contracts: CPV codes, positive and negative keywords, fire data and research questions, for journalists who wish to apply the FireWatch methodology in their own country.",
+  "firesTitle": "Wildfires | FireWatch",
+  "firesDescription": "Wildfires in Greece since 2024 that burned at least 1,000 hectares. See the burned areas and explore the available 3D maps.",
+  "modelTitle": "West Attica and Boeotia 2026 – The burned area in 3D | FireWatch",
+  "modelDescription": "See the area burned by the 31 July 2026 wildfire in West Attica and Boeotia in 3D.",
+  "mapTitle": "West Attica and Boeotia 2026 – Full map | FireWatch",
+  "mapDescription": "Explore the burned area, burn severity and AntiNERO works on a 3D map of the region affected by the wildfire.",
+  "modelAlt": "3D view of the burned area in West Attica and Boeotia",
+  "fireModelTitle": "{{place}} ({{year}}) – Burned area in 3D | FireWatch",
+  "fireMapTitle": "{{place}} ({{year}}) – Full map | FireWatch",
+  "fireDescription": "{{place}}, {{year}}. See the burned area mapped by Copernicus EFFIS on a satellite image taken before the fire.",
+  "fireImageAlt": "{{place}}, {{year}} – 3D view of the burned area"
 }

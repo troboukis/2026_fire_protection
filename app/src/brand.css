@@ -1,0 +1,3 @@
+:root {
+  --brand-logo-width: clamp(14rem, 28vw, 21rem);
+}

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { getPageMetadata, metadataDocument, metadataElements, metadataPages, SITE_ORIGIN } from './pageMetadata'
-import { applyPageMetadata, fillStaticFallback, metadataSitemap, staticFallback } from './metadataHtml'
+import { applyPageMetadata, fillStaticFallback, filterStaticLinks, metadataSitemap, staticFallback } from './metadataHtml'
 import { publishedPages, publishedDeepLinks, legacyReportLinks } from '../routing/publishedUrls.fixture'
 import { localizeHref } from '../routing/localizedHref'
 import { standaloneHtml } from '../../server/localizedPages'
@@ -106,12 +106,26 @@ describe('server-delivered metadata', () => {
 })
 
 describe('bilingual sitemap', () => {
+  it('excludes withdrawn pages from both languages and static teasers while keeping independent pages and PDFs', () => {
+    const hidden = ['/analysis', '/analysis/yearly_report', '/analysis/west-attica-fire-2026', '/maps']
+    const sitemap = metadataSitemap(hidden)
+    expect(sitemap.match(/<loc>/g)).toHaveLength((metadataPages.length - hidden.length) * 2)
+    expect(sitemap).not.toMatch(/\/analysis[<"]|yearly_report|west-attica-fire-2026|\/maps/)
+    expect(sitemap).toContain('/en/analysis/statistics')
+    const greek = filterStaticLinks(file('analysis/index.html'), hidden)
+    expect(greek).not.toMatch(/yearly_report|west-attica-fire-2026|21 Οκτωβρίου 2026/)
+    expect(greek).toContain('anaskopisi2026f2.pdf')
+    const english = filterStaticLinks(staticFallback(getPageMetadata('/en/contracts')!, '/site/'), hidden, '/site/')
+    expect(english).not.toMatch(/href="\/site\/en\/(maps|analysis)"/)
+    expect(english).toContain('href="/site/en/analysis/statistics"')
+  })
+
   it('retains all Greek URLs and includes exactly one English peer with reciprocal alternate links', () => {
     const sitemap = metadataSitemap()
     const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m => m[1])
     const urls = entries.map(entry => entry.match(/<loc>(.*?)<\/loc>/)![1])
-    expect(entries).toHaveLength(30)
-    expect(new Set(urls).size).toBe(30)
+    expect(entries).toHaveLength(publishedPages.length * 2)
+    expect(new Set(urls).size).toBe(publishedPages.length * 2)
     for (const page of publishedPages) {
       expect(urls).toContain(SITE_ORIGIN + page.path)
       expect(urls).toContain(SITE_ORIGIN + localizeHref(page.path, 'en'))

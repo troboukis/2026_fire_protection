@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { localizeCookieConsentLinks } from '../cookieConsent'
 
+vi.mock('../config/section-preferences.json', () => ({ default: { version: 1, pages: {}, unpublishedPages: [] } }))
 vi.mock('vanilla-cookieconsent', () => ({ run: vi.fn(), showPreferences: vi.fn() }))
 vi.mock('../analytics', () => ({ disableGA: vi.fn(), initGA: vi.fn(), trackPageView: vi.fn() }))
 

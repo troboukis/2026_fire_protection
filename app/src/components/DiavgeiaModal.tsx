@@ -91,6 +91,7 @@ export default function DiavgeiaModal({ decision, onClose }: Props) {
   const isMunicipality = isMunicipalityOrgType(decision.orgType) && !!decision.municipalityKey
   const organizationValue = isMunicipality ? (
     <Link
+      keepText
       className="contract-modal__text-link"
       to={`/municipalities?municipality=${encodeURIComponent(decision.municipalityKey!)}`}
     >

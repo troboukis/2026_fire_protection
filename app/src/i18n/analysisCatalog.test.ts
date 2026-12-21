@@ -6,7 +6,9 @@ import I18nProvider from './I18nProvider'
 import type { AppLanguage } from './languages'
 import AnalysisPage from '../features/analysis/catalog/AnalysisPage'
 import { fireSeasonReview } from '../features/analysis/catalog/fireSeasonReview'
+import { savePagePublication } from '../lib/sectionPreferences'
 
+vi.mock('../config/section-preferences.json', () => ({ default: { version: 1, pages: {}, unpublishedPages: [] } }))
 vi.mock('../lib/devView', () => ({ DEV_VIEW_AVAILABLE: false, useDevViewEnabled: () => [false], useDevView: () => ({ enabled: false }) }))
 function page(language: AppLanguage, children: ReactNode) {
   return createElement(I18nProvider, { language, children: createElement(MemoryRouter, {
@@ -15,6 +17,22 @@ function page(language: AppLanguage, children: ReactNode) {
 }
 
 describe('bilingual analysis catalogue', () => {
+  it('removes withdrawn analysis cards in both languages and keeps the external PDF', async () => {
+    const save = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response())
+    try {
+      await savePagePublication('/analysis/yearly_report', false)
+      for (const language of ['el', 'en'] as const) {
+        const html = renderToStaticMarkup(page(language, createElement(AnalysisPage)))
+        expect(html).not.toContain('yearly_report')
+        expect(html).toContain(fireSeasonReview.to)
+        expect(html.match(/class="analysis-card section-rule"/g)).toHaveLength(5)
+      }
+    } finally {
+      await savePagePublication('/analysis/yearly_report', true)
+      save.mockRestore()
+    }
+  })
+
   it('sorts the cards newest first, retains destinations/images/dates and shows the yearly report in both languages', () => {
     const english = renderToStaticMarkup(page('en', createElement(AnalysisPage)))
     const greek = renderToStaticMarkup(page('el', createElement(AnalysisPage)))

@@ -1,11 +1,11 @@
 import pages from './pages.json'
+import { regionalScenes } from '../features/fires/scenes'
 import greek from '../i18n/catalogs/metadata.el.json'
 import english from '../i18n/catalogs/metadata.en.json'
 import type { AppLanguage } from '../i18n/languages'
 import { documentHref, languageFromPath, localizeHref, stripLanguagePath } from '../routing/localizedHref'
 
 export const SITE_ORIGIN = 'https://www.fire-watch-app.gr'
-export const metadataPages = pages
 export type MetadataPage = (typeof pages)[number]
 export type PageMetadata = {
   page: MetadataPage
@@ -24,6 +24,24 @@ export type PageMetadata = {
 }
 
 const targets = new Map(Object.entries(greek).map(([key, source]) => [source, english[key as keyof typeof english]]))
+// Use the same reviewed names and templates for sharing, navigation and Pages.
+const firePages = regionalScenes.flatMap(scene => {
+  const text = (key: 'fireModelTitle' | 'fireMapTitle' | 'fireDescription' | 'fireImageAlt') => {
+    const fill = (template: string, place: string) => template.replace('{{place}}', place).replace('{{year}}', String(scene.year))
+    const source = fill(greek[key], scene.title.el)
+    targets.set(source, fill(english[key], scene.title.en))
+    return source
+  }
+  return ['', '/map'].map((suffix): MetadataPage => {
+    const title = text(suffix ? 'fireMapTitle' : 'fireModelTitle')
+    return {
+      path: scene.path + suffix, title, socialTitle: title, description: text('fireDescription'),
+      image: scene.image, imageAlt: text('fireImageAlt'), imageWidth: 1200, imageHeight: 630,
+      changefreq: 'monthly', priority: 0.6, navigation: false, type: 'website',
+    }
+  })
+})
+export const metadataPages = [...pages, ...firePages]
 export function metadataText(source: string, language: AppLanguage): string {
   return language === 'en' ? targets.get(source) ?? source : source
 }
@@ -35,7 +53,7 @@ export function getPageMetadata(pathname: string): PageMetadata | null {
   const language = languageFromPath(path)
   const stripped = stripLanguagePath(path).replace(/\/+$/, '') || '/'
   const current = stripped.replace(/^\/reports(?=\/|$)/, '/analysis')
-  const page = pages.find(item => (item.path.replace(/\/$/, '') || '/') === current)
+  const page = metadataPages.find(item => (item.path.replace(/\/$/, '') || '/') === current)
   if (!page) return null
   const url = (target: AppLanguage) => SITE_ORIGIN + localizeHref(page.path, target)
   return {

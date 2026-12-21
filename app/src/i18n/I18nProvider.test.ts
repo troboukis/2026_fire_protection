@@ -11,6 +11,7 @@ import I18nProvider from './I18nProvider'
 import { type AppLanguage } from './languages'
 import { useAppI18n } from './useAppI18n'
 
+vi.mock('../config/section-preferences.json', () => ({ default: { version: 1, pages: {}, unpublishedPages: [] } }))
 vi.mock('../lib/supabase', () => ({ supabase: {} }))
 vi.mock('../cookieConsent', () => ({ showCookiePreferences: vi.fn() }))
 

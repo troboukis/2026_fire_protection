@@ -9,7 +9,9 @@ import { pageRoutes } from './pageRoutes'
 import { LocalizedLink } from './LocalizedLink'
 import { useLocalizedNavigate } from './useLocalizedNavigate'
 import { LocalizedNavLink } from './LocalizedLink'
+import { savePagePublication } from '../lib/sectionPreferences'
 
+vi.mock('../config/section-preferences.json', () => ({ default: { version: 1, pages: {}, unpublishedPages: [] } }))
 vi.mock('../cookieConsent', () => ({ localizeCookieConsentLinks: vi.fn(), syncCookieConsentLanguage: vi.fn(), showCookiePreferences: vi.fn() }))
 vi.mock('../lib/devView', () => ({ DEV_VIEW_AVAILABLE: false, useDevViewEnabled: () => [false, () => {}] }))
 vi.mock('../lib/supabase', () => {
@@ -77,6 +79,29 @@ afterEach(async () => {
 })
 
 describe('real page language navigation', () => {
+  it('unmounts the current page and hides its navigation until republished without changing the URL', async () => {
+    const url = '/en/contracts?tag=one&tag=two#results'
+    const save = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response())
+    try {
+      await open(url)
+      const tab = () => tree!.root.findAllByType('a').find(anchor => anchor.props['data-nav-item'] === 'contracts')
+      expect(tab()).toBeDefined()
+      await act(async () => { await savePagePublication('/contracts', false) })
+      expect(tab()).toBeUndefined()
+      expect(input('contracts-filter--search')).toBeUndefined()
+      expect(tree!.root.findByType('main').findByType('h1').children).toEqual(['404'])
+      await act(async () => navigate('/contracts'))
+      expect(input('contracts-filter--search')).toBeUndefined()
+      await act(async () => navigate(-1))
+      expect(currentLocation).toBe(url)
+    } finally {
+      await act(async () => { await savePagePublication('/contracts', true) })
+      save.mockRestore()
+    }
+    expect(input('contracts-filter--search')).toBeDefined()
+    expect(currentLocation).toBe(url)
+  })
+
   it('keeps edited contract filters across the language switch, back and forward', async () => {
     const suffix = '?q=original&dateFrom=2026-11-01&dateTo=2026-11-17&organizationKey=100&organizationKey=200&tag=a%20b&tag=a+b#sources'
     await open(`/contracts${suffix}`)

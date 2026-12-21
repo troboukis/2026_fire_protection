@@ -2,6 +2,7 @@ import { useOverviewUi, greekOverviewUi, type OverviewUi } from '../i18n/overvie
 import type { CSSProperties } from 'react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useLocalizedNavigate as useNavigate } from '../routing/useLocalizedNavigate'
+import { usePagePublished } from '../lib/sectionPreferences'
 import ComponentTag from './ComponentTag'
 import DataLoadingCard from './DataLoadingCard'
 import { dispatchCurrentFireHover } from '../lib/currentFireHover'
@@ -293,7 +294,7 @@ function renderTickerEntries(
     </span>,
     <article
       key={`${keyPrefix}${item.id}`}
-      className={`fire-ticker__entry fire-ticker__entry--${item.kind}${item.id === 'loading' ? ' fire-ticker__entry--loading' : ''}${item.municipalityKey ? ' fire-ticker__entry--clickable' : ''}`}
+      className={`fire-ticker__entry fire-ticker__entry--${item.kind}${item.id === 'loading' ? ' fire-ticker__entry--loading' : ''}${item.municipalityKey && onClickMunicipality ? ' fire-ticker__entry--clickable' : ''}`}
       onClick={item.municipalityKey && onClickMunicipality ? () => onClickMunicipality(item.municipalityKey!) : undefined}
       onMouseEnter={item.hasLocation && item.hoverIncidentKey && onHoverFire ? () => onHoverFire(item.hoverIncidentKey) : undefined}
       onMouseLeave={item.hasLocation && onHoverFire ? () => onHoverFire(null) : undefined}
@@ -527,9 +528,9 @@ export default function FireNowTicker() {
 
   const titleCount = loading || activeCount == null ? '—' : String(activeCount)
 
-  const handleMunicipalityClick = (key: string) => {
+  const handleMunicipalityClick = usePagePublished('/municipalities') ? (key: string) => {
     navigate(`/municipalities?municipality=${encodeURIComponent(key)}`)
-  }
+  } : undefined
 
   const handleFireHover = (incidentKey: string | null) => {
     dispatchCurrentFireHover(incidentKey)

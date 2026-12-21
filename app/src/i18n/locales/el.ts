@@ -61,6 +61,7 @@ export const el = {
   navigation: {
     language: 'Γλώσσα',
     home: 'Αρχική',
+    fires: 'Πυρκαγιές',
     maps: 'Χάρτης',
     municipalities: 'Δήμοι',
     environmentMinistry: 'Υπ. Περιβάλλοντος',

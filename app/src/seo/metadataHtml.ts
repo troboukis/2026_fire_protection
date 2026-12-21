@@ -1,4 +1,5 @@
 import { fallbackNavigation, getPageMetadata, metadataElements, metadataPages, metadataText, SITE_ORIGIN, type PageMetadata } from './pageMetadata'
+import { isPagePublished } from '../routing/localizedHref'
 
 export const escapeHtml = (text: string) => text.replace(/[&<>"']/g, value => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[value]!)
 const attribute = (tag: string, name: string) => tag.match(new RegExp(`\\b${name}\\s*=\\s*(["'])(.*?)\\1`, 'i'))?.[2]
@@ -34,8 +35,18 @@ export function fillStaticFallback(html: string, metadata: PageMetadata, base = 
   return html.replace(/<div id="root">\s*(?:<main(?: class="page-loading"| data-firewatch-static-fallback)[^>]*>[\s\S]*?<\/main>)?\s*<\/div>/, `<div id="root">${staticFallback(metadata, base)}</div>`)
 }
 
-export function metadataSitemap(): string {
-  const entries = metadataPages.flatMap(page => (['el', 'en'] as const).map(language => {
+// Both the hand-written Greek entries and generated fallback documents use
+// one list item per destination. Remove the entire item, including its teaser.
+export function filterStaticLinks(html: string, unpublished: string[], base = '/'): string {
+  if (!unpublished.length) return html
+  return html.replace(/<li>\s*<a href="([^"]+)"[^>]*>[\s\S]*?<\/li>/g, (item, href: string) => {
+    const path = href.startsWith(base) ? href.slice(base.length - 1) : href
+    return isPagePublished(path, unpublished) ? item : ''
+  })
+}
+
+export function metadataSitemap(unpublished: string[] = []): string {
+  const entries = metadataPages.filter(page => isPagePublished(page.path, unpublished)).flatMap(page => (['el', 'en'] as const).map(language => {
     const metadata = getPageMetadata(language === 'en' ? `/en${page.path}` : page.path)!
     const links = metadata.alternates.map(({ language: alternate, href }) => `    <xhtml:link rel="alternate" hreflang="${alternate}" href="${escapeHtml(href)}" />`).join('\n')
     return `  <url>\n    <loc>${escapeHtml(metadata.canonical)}</loc>\n${links}\n    <changefreq>${page.changefreq}</changefreq>\n    <priority>${page.priority.toFixed(1)}</priority>\n  </url>`

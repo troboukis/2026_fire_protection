@@ -1,11 +1,15 @@
 import { useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import { moveSection, retrySectionPreferences, saveSectionPreferences, useSectionPreferences, useSectionSaveStatus } from '../lib/sectionPreferences'
+import { moveSection, retrySectionPreferences, savePagePublication, saveSectionPreferences, useSectionPreferences, useSectionSaveStatus } from '../lib/sectionPreferences'
+import { useAppI18n } from '../i18n/useAppI18n'
+import { publicationPath } from '../routing/localizedHref'
+import { metadataPages, metadataText } from '../seo/pageMetadata'
 
 export default function DevPreferences() {
   const { pathname } = useLocation()
-  const page = pathname.replace(/^\/en(?=\/|$)/, '').replace(/\/$/, '') || '/'
-  const { pages } = useSectionPreferences()
+  const { t, language } = useAppI18n()
+  const page = publicationPath(pathname)
+  const { pages, unpublishedPages } = useSectionPreferences()
   const status = useSectionSaveStatus()
   const [draggedId, setDraggedId] = useState<string | null>(null)
   const sections = pages[page] ?? []
@@ -16,6 +20,28 @@ export default function DevPreferences() {
     <details className="dev-preferences">
       <summary>Preferences</summary>
       <div className="dev-preferences__body">
+        <details className="dev-preferences__pages">
+          <summary>Pages</summary>
+          <p>Checked pages are published in both languages on the next deployment.</p>
+          <ul>
+            {metadataPages.map(({ path, title }) => {
+              const key = publicationPath(path)
+              return (
+                <li key={key}>
+                  <label title={path}>
+                    <input
+                      type="checkbox"
+                      value={key}
+                      checked={!unpublishedPages.includes(key)}
+                      onChange={event => { void savePagePublication(key, event.target.checked).catch(() => {}) }}
+                    />
+                    <span>{key === '/' ? t('navigation:home') : metadataText(title, language).replace(/\s*\|\s*FireWatch$/, '')}</span>
+                  </label>
+                </li>
+              )
+            })}
+          </ul>
+        </details>
         <p>Show or hide sections. Drag to reorder, or use the arrows.</p>
         <ol>
           {sections.map((section, index) => (
@@ -54,8 +80,8 @@ export default function DevPreferences() {
         {!sections.length && <p>No configurable sections on this page.</p>}
         <p className="dev-preferences__status" role="status" aria-live="polite">
           {status === 'saving' ? 'Saving…' : status === 'error' ? 'Changes could not be saved.' : 'Saved. Include these changes in your next commit and push.'}
+          {status === 'error' && <button type="button" onClick={() => { void retrySectionPreferences().catch(() => {}) }}>Retry save</button>}
         </p>
-        {status === 'error' && <button type="button" onClick={() => { void retrySectionPreferences().catch(() => {}) }}>Retry save</button>}
       </div>
     </details>
   )

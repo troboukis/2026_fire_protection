@@ -33,6 +33,54 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.fire-watch-app.gr/fires</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/west-attica-2026</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/west-attica-2026" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/west-attica-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/west-attica-2026" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/west-attica-2026</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/west-attica-2026" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/west-attica-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/west-attica-2026" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/west-attica-2026/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/west-attica-2026/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/west-attica-2026/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/west-attica-2026/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/west-attica-2026/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/west-attica-2026/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/west-attica-2026/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/west-attica-2026/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.fire-watch-app.gr/municipalities</loc>
     <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/municipalities" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/municipalities" />
@@ -239,5 +287,709 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/media" />
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/232023</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/232023" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/232023" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/232023" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/232023</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/232023" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/232023" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/232023" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/232023/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/232023/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/232023/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/232023/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/232023/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/232023/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/232023/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/232023/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/232443</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/232443" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/232443" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/232443" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/232443</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/232443" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/232443" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/232443" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/232443/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/232443/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/232443/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/232443/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/232443/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/232443/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/232443/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/232443/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/234120</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/234120" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/234120" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/234120" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/234120</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/234120" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/234120" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/234120" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/234120/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/234120/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/234120/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/234120/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/234120/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/234120/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/234120/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/234120/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/237462</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/237462" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/237462" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/237462" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/237462</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/237462" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/237462" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/237462" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/237462/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/237462/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/237462/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/237462/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/237462/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/237462/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/237462/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/237462/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/237570</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/237570" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/237570" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/237570" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/237570</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/237570" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/237570" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/237570" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/237570/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/237570/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/237570/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/237570/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/237570/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/237570/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/237570/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/237570/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/239037</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/239037" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/239037" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/239037" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/239037</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/239037" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/239037" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/239037" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/239037/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/239037/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/239037/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/239037/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/239037/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/239037/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/239037/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/239037/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/244662</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/244662" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/244662" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/244662" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/244662</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/244662" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/244662" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/244662" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/244662/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/244662/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/244662/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/244662/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/244662/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/244662/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/244662/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/244662/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/272070</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/272070" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/272070" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/272070" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/272070</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/272070" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/272070" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/272070" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/272070/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/272070/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/272070/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/272070/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/272070/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/272070/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/272070/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/272070/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/275085</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/275085" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/275085" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/275085" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/275085</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/275085" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/275085" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/275085" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/275085/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/275085/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/275085/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/275085/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/275085/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/275085/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/275085/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/275085/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/275490</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/275490" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/275490" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/275490" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/275490</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/275490" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/275490" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/275490" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/275490/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/275490/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/275490/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/275490/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/275490/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/275490/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/275490/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/275490/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/275495</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/275495" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/275495" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/275495" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/275495</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/275495" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/275495" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/275495" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/275495/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/275495/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/275495/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/275495/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/275495/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/275495/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/275495/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/275495/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/275497</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/275497" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/275497" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/275497" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/275497</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/275497" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/275497" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/275497" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/275497/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/275497/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/275497/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/275497/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/275497/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/275497/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/275497/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/275497/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/278130</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/278130" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/278130" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/278130" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/278130</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/278130" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/278130" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/278130" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/278130/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/278130/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/278130/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/278130/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/278130/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/278130/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/278130/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/278130/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/278143</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/278143" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/278143" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/278143" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/278143</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/278143" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/278143" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/278143" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/278143/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/278143/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/278143/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/278143/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/278143/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/278143/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/278143/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/278143/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/278150</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/278150" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/278150" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/278150" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/278150</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/278150" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/278150" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/278150" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/278150/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/278150/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/278150/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/278150/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/278150/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/278150/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/278150/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/278150/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/278314</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/278314" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/278314" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/278314" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/278314</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/278314" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/278314" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/278314" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/278314/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/278314/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/278314/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/278314/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/278314/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/278314/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/278314/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/278314/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/278315</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/278315" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/278315" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/278315" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/278315</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/278315" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/278315" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/278315" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/278315/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/278315/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/278315/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/278315/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/278315/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/278315/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/278315/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/278315/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/278643</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/278643" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/278643" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/278643" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/278643</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/278643" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/278643" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/278643" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/278643/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/278643/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/278643/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/278643/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/278643/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/278643/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/278643/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/278643/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/577194</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/577194" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/577194" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/577194" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/577194</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/577194" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/577194" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/577194" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/577194/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/577194/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/577194/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/577194/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/577194/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/577194/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/577194/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/577194/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/577315</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/577315" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/577315" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/577315" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/577315</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/577315" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/577315" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/577315" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/577315/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/577315/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/577315/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/577315/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/577315/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/577315/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/577315/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/577315/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/581396</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/581396" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/581396" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/581396" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/581396</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/581396" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/581396" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/581396" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/581396/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/581396/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/581396/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/581396/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/581396/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/581396/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/581396/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/581396/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/584088</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/584088" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/584088" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/584088" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/584088</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/584088" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/584088" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/584088" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/fires/584088/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/584088/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/584088/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/584088/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.fire-watch-app.gr/en/fires/584088/map</loc>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.fire-watch-app.gr/fires/584088/map" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fire-watch-app.gr/en/fires/584088/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fire-watch-app.gr/fires/584088/map" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>

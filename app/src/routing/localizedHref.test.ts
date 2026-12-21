@@ -1,5 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { APP_PAGE_PATHS, documentHref, isStandaloneHref, languageFromPath, localizeHref, localizeTo, stripLanguagePath } from './localizedHref'
+import { APP_PAGE_PATHS, documentHref, isPagePublished, isStandaloneHref, languageFromPath, localizeHref, localizeTo, stripLanguagePath } from './localizedHref'
+
+describe('shared page publication', () => {
+  const hidden = ['/', '/analysis/statistics', '/analysis/west-attica-fire-2026']
+  it.each(['/en', '/#about', '/index.html', '/en/reports/statistics?tag=1#test', '/analysis/statistics/',
+    '/en/analysis/statistics/index.html', '/analysis/west-attica-fire-2026/', 'https://www.fire-watch-app.gr/en/analysis/statistics',
+  ])('recognizes the withdrawn destination of %s', href => {
+    expect(isPagePublished(href, hidden)).toBe(false)
+  })
+  it.each(['/en/analysis', '/maps', 'https://example.com/analysis/statistics', '#sources', '/assets/test.js'])('keeps unrelated links available at %s', href => {
+    expect(isPagePublished(href, hidden)).toBe(true)
+  })
+})
 
 describe('explicit URL languages', () => {
   it.each(['/en', '/en/', '/en/contracts', '/en/reports/statistics'])('recognizes the English prefix in %s', path => {

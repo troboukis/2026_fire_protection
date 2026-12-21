@@ -1,5 +1,6 @@
 import { syncDocumentMetadata } from '../seo/documentMetadata'
-import { isStandaloneHref, languageFromPath, localizeHref } from './localizedHref'
+import { isPagePublished, isStandaloneHref, languageFromPath, localizeHref } from './localizedHref'
+import { unpublishedPages } from '../config/section-preferences.json'
 
 // The archived map is a separate application. Add only language/navigation
 // behavior around it; keep its compiled map, data, assets and React tree intact.
@@ -15,6 +16,10 @@ export function installStandaloneNavigation() {
     for (const anchor of document.querySelectorAll<HTMLAnchorElement>('a[href]')) {
       if (anchor.closest(selector)) continue
       const href = anchor.getAttribute('href')!
+      if (!isPagePublished(href, unpublishedPages)) {
+        anchor.removeAttribute('href')
+        continue
+      }
       const next = localizeHref(href, language)
       if (href !== next) anchor.setAttribute('href', next)
     }
@@ -63,6 +68,11 @@ export function installStandaloneNavigation() {
     window.dispatchEvent(new CustomEvent('firewatch-language-change', { detail: languageFromPath(window.location.pathname) }))
   })
   window.addEventListener('popstate', update)
+  if (import.meta.hot) {
+    import.meta.hot.on('section-preferences-saved', (next: { unpublishedPages: string[] }) => {
+      if (JSON.stringify(next.unpublishedPages) !== JSON.stringify(unpublishedPages)) window.location.reload()
+    })
+  }
   new MutationObserver(update).observe(document.body, { childList: true, subtree: true })
   update()
 }

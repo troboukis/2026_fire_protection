@@ -1,11 +1,17 @@
 import type { Translation } from 'vanilla-cookieconsent'
-import { getOverviewUi } from './overview'
+import el from './catalogs/publicInfo.el.json'
+import en from './catalogs/publicInfo.en.json'
 import type { AppLanguage } from './languages'
 import { documentHref, localizeHref } from '../routing/localizedHref'
 
-export function cookieConsentTranslation(language: AppLanguage): Translation {
-  const ui = getOverviewUi(language)
+// The maps can open the same dialog without loading React and the full i18n runtime.
+const translations = new Map(Object.entries(el).map(([key, text]) => [text, en[key as keyof typeof en]]))
+
+export function cookieConsentTranslation(language: AppLanguage, privacyPublished = true): Translation {
+  const ui = (source: string) => language === 'en' ? translations.get(source) ?? source : source
   const privacyHref = documentHref(localizeHref('/privacy', language), import.meta.env.BASE_URL)
+  const policy = ui("Πολιτική απορρήτου και cookies")
+  const privacyLink = privacyPublished ? `<a href="${privacyHref}">${policy}</a>` : policy
   return {
     consentModal: {
       title: ui("Επιλογές απορρήτου"),
@@ -13,7 +19,7 @@ export function cookieConsentTranslation(language: AppLanguage): Translation {
       acceptAllBtn: ui("Αποδοχη ολων"),
       acceptNecessaryBtn: ui("Απορριψη ολων"),
       showPreferencesBtn: ui("Ρυθμισεις"),
-      footer: `<a href="${privacyHref}">${ui("Πολιτική απορρήτου και cookies")}</a>`,
+      footer: privacyLink,
     },
     preferencesModal: {
       title: ui("Ρυθμίσεις απορρήτου"),
@@ -74,7 +80,7 @@ export function cookieConsentTranslation(language: AppLanguage): Translation {
         },
         {
           title: ui("Περισσότερες πληροφορίες"),
-          description: ui("Δείτε την {{v0}} ή επικοινωνήστε στο troboukis[at]gmail[dot]com.", { v0: `<a href="${privacyHref}">${ui("Πολιτική απορρήτου και cookies")}</a>` }),
+          description: ui("Δείτε την {{v0}} ή επικοινωνήστε στο troboukis[at]gmail[dot]com.").replace("{{v0}}", privacyLink),
         },
       ],
     },

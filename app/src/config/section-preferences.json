@@ -1,5 +1,8 @@
 {
   "version": 1,
+  "unpublishedPages": [
+    "/maps"
+  ],
   "pages": {
     "/": [
       {
@@ -104,6 +107,13 @@
       {
         "id": "results",
         "label": "DiavgeiaResults",
+        "visible": true
+      }
+    ],
+    "/fires": [
+      {
+        "id": "wildfires",
+        "label": "WildfireList",
         "visible": true
       }
     ],

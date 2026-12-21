@@ -1,7 +1,7 @@
 import { useOverviewUi, greekOverviewUi, type OverviewUi } from '../i18n/overview'
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import * as d3 from 'd3'
-import { useLocalizedNavigate as useNavigate } from '../routing/useLocalizedNavigate'
+import { useOpenMunicipalityProfile } from '../routing/useLocalizedNavigate'
 import type { GeoData } from '../types'
 import { excludeFirmsMapHotspots } from '../lib/firmsMapExclusions'
 import { isAbortError } from '../lib/isAbortError'
@@ -255,7 +255,7 @@ function buildFootprint(
 
 export default function FireFirmsSection() {
   const ui = useOverviewUi()
-  const navigate = useNavigate()
+  const openMunicipalityProfile = useOpenMunicipalityProfile()
   const mapTilerApiKey = useMemo(() => cleanText(import.meta.env.VITE_MAPTILER_API_KEY), [])
   const [geojson, setGeojson] = useState<GeoData | null>(null)
   const [detections, setDetections] = useState<FirmsDetection[]>([])
@@ -473,12 +473,6 @@ export default function FireFirmsSection() {
       .filter(({ count }) => count > 0)
       .sort((a, b) => new Date(b.detection.acquiredAt ?? 0).getTime() - new Date(a.detection.acquiredAt ?? 0).getTime())
   }, [detections])
-
-  const openMunicipalityProfile = useCallback((municipalityKey: string | null) => {
-    if (!municipalityKey) return false
-    navigate(`/municipalities?municipality=${encodeURIComponent(municipalityKey)}`)
-    return true
-  }, [navigate])
 
   if (loading) {
     return (

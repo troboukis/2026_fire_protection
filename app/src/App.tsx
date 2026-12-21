@@ -25,6 +25,7 @@ import { logError } from './lib/logger'
 import type { AuthorityScope } from './lib/latestContractCard'
 import { supabase } from './lib/supabase'
 import AnalysisPromo from './features/analysis/catalog/AnalysisPromo'
+import { usePagePublished } from './lib/sectionPreferences'
 
 const ContractModal = lazy(() => import('./components/ContractModal'))
 const HistoricalMap = lazy(() => import('./components/HistoricalMap'))
@@ -587,6 +588,8 @@ function createEmptyOrganizationSectionData(name: string, currentYear: number, c
 
 export default function App() {
   const ui = useOverviewUi()
+  const guidePublished = usePagePublished('/analysis/methodology_guide')
+  const mediaPublished = usePagePublished('/media')
   const { category } = useProcurementI18n()
   const currentYear = new Date().getFullYear()
   const featuredRecordsYear = String(currentYear)
@@ -2376,23 +2379,23 @@ export default function App() {
                 <span className="label">{ui("ΓΙΑΤΙ")}</span>
                 <strong>{ui("Διότι η λογοδοσία είναι θεμέλιο της δημοκρατίας")}</strong>
               </div>
-              <div>
+              {guidePublished && <div>
                 <span className="label">Open Source</span>
                 <strong>
                   <Link to="/analysis/methodology_guide">{ui("Οδηγός μεθοδολογίας: πώς συλλέγουμε τις συμβάσεις πυροπροστασίας")}</Link>
                 </strong>
-              </div>
+              </div>}
               <div>
                 <span className="label">Disclaimer</span>
                 <strong>{ui("Η παρούσα εφαρμογή είναι προϊόν συνεργασίας ανθρώπινης και τεχνητής νοημοσύνης")}</strong>
               </div>
-              <div className="about-media-link">
+              {mediaPublished && <div className="about-media-link">
                 <span className="label">{ui("ΔΗΜΟΣΙΕΥΜΑΤΑ")}</span>
                 <strong>{ui("Το FireWatch στα μέσα ενημέρωσης")}</strong>
                 <span className="about-stats__sub">
                   <Link to="/media">{ui("Άρθρα, συνεντεύξεις και εμφανίσεις →")}</Link>
                 </span>
-              </div>
+              </div>}
             </div>
           </div>
         </section></PageSection>
