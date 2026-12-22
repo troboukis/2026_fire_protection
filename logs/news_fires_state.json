@@ -1,15 +1,18 @@
 {
   "sources": {
     "kathimerini": {
-      "url": "https://www.kathimerini.gr/society/reportaz/564617644/treis-imeres-choris-ton-kosmo-poy-xeroyme/",
-      "title": "Τρεις ημέρες χωρίς τον κόσμο που ξέρουμε",
-      "normalized_title": "ΤΡΕΙΣ ΗΜΕΡΕΣ ΧΩΡΙΣ ΤΟΝ ΚΟΣΜΟ ΠΟΥ ΞΕΡΟΥΜΕ",
+      "url": "https://www.kathimerini.gr/politics/564670456/mitsotakis-kleinoyme-ta-matia-kai-ta-aytia-se-fones-poy-theloyn-na-pane-ti-dimosia-syzitisi-alloy/",
+      "title": "Μητσοτάκης: «Κλείνουμε τα μάτια και τα αυτιά σε φωνές που θέλουν να πάνε τη δημόσια συζήτηση αλλού»",
+      "normalized_title": "ΜΗΤΣΟΤΑΚΗΣ: «ΚΛΕΙΝΟΥΜΕ ΤΑ ΜΑΤΙΑ ΚΑΙ ΤΑ ΑΥΤΙΑ ΣΕ ΦΩΝΕΣ ΠΟΥ ΘΕΛΟΥΝ ΝΑ ΠΑΝΕ ΤΗ ΔΗΜΟΣΙΑ ΣΥΖΗΤΗΣΗ ΑΛΛΟΥ»",
       "seen_urls": [
-        "https://www.kathimerini.gr/society/reportaz/564617644/treis-imeres-choris-ton-kosmo-poy-xeroyme/",
-        "https://www.kathimerini.gr/economy/international/564669469/to-eyro-ypo-piesi-kai-i-skia-tis-dimosionomikis-anarchias/",
-        "https://www.kathimerini.gr/visual/infographics/564669481/me-chamiloteroys-rythmoys-ayxanontai-oi-times-katoikion/"
+        "https://www.kathimerini.gr/politics/564670456/mitsotakis-kleinoyme-ta-matia-kai-ta-aytia-se-fones-poy-theloyn-na-pane-ti-dimosia-syzitisi-alloy/",
+        "https://www.kathimerini.gr/world/564670459/spacex-to-stoichima-toy-elon-mask-gia-epanachrisimopoioymenoys-pyrayloys-kai-epistrofi-sti-selini/",
+        "https://www.kathimerini.gr/society/564670444/ypoklopes-to-paketo-550-selidon-ntilian-gia-to-predator/",
+        "https://www.kathimerini.gr/economy/international/564669625/pagkosmia-koyrsa-gia-mikroys-pyrinikoys-antidrastires/",
+        "https://www.kathimerini.gr/world/564670387/mystagogia-kai-katanyxi-sto-stooynchetz-o-ilios-anatellei-meta-to-cheimerino-iliostasio/",
+        "https://www.kathimerini.gr/world/564670453/israilino-stratiotiko-radiodono-i-prospatheia-netaniachoy-na-epitethei-sto-iran-sto-telos-tis-thiteias-toy-apetyche/"
       ],
-      "seen_at_utc": "2026-12-22T10:30:21.031381+00:00"
+      "seen_at_utc": "2026-12-22T10:51:32.526887+00:00"
     },
     "news247": {
       "url": "https://www.news247.gr/politiki/androulakis-oi-epta-desmefseis-tou-pasok-gia-tis-mikromesaies-epixeiriseis/",
@@ -1261,34 +1264,45 @@
       "seen_at_utc": "2026-07-13T16:41:36.396004+00:00"
     },
     "protothema": {
-      "url": "https://www.protothema.gr/greece/article/1931197/aithalomihli-athina-thessaloniki-poleis-upsiles-sugedroseis-aioroumenon-somatidion-tis-teleutaies-duo-evdomades/?utm_source=rss",
-      "title": "Αιθαλομίχλη σε Αθήνα, Θεσσαλονίκη και άλλες πόλεις: Υψηλές συγκεντρώσεις σωματιδίων τις τελευταίες δύο εβδομάδες",
-      "normalized_title": "ΑΙΘΑΛΟΜΙΧΛΗ ΣΕ ΑΘΗΝΑ, ΘΕΣΣΑΛΟΝΙΚΗ ΚΑΙ ΑΛΛΕΣ ΠΟΛΕΙΣ: ΥΨΗΛΕΣ ΣΥΓΚΕΝΤΡΩΣΕΙΣ ΣΩΜΑΤΙΔΙΩΝ ΤΙΣ ΤΕΛΕΥΤΑΙΕΣ ΔΥΟ ΕΒΔΟΜΑΔΕΣ",
+      "url": "https://www.protothema.gr/greece/article/1931211/tha-paro-auta-pou-den-mou-edose-o-andras-sou-i-marturia-tis-83hronis-gia-ti-listeia-sto-halandri/?utm_source=rss",
+      "title": "«Θα πάρω αυτά που δεν μου έδωσε ο άνδρας σου»: Η μαρτυρία της 83χρονης για τη ληστεία στο Χαλάνδρι",
+      "normalized_title": "«ΘΑ ΠΑΡΩ ΑΥΤΑ ΠΟΥ ΔΕΝ ΜΟΥ ΕΔΩΣΕ Ο ΑΝΔΡΑΣ ΣΟΥ»: Η ΜΑΡΤΥΡΙΑ ΤΗΣ 83ΧΡΟΝΗΣ ΓΙΑ ΤΗ ΛΗΣΤΕΙΑ ΣΤΟ ΧΑΛΑΝΔΡΙ",
       "seen_urls": [
-        "https://www.protothema.gr/greece/article/1931197/aithalomihli-athina-thessaloniki-poleis-upsiles-sugedroseis-aioroumenon-somatidion-tis-teleutaies-duo-evdomades/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1931193/auxiseis-apodohon-kai-nees-parohes-gia-ta-stelehi-ton-enoplon-dunameon-aurio-oi-anakoinoseis-dendia/?utm_source=rss"
+        "https://www.protothema.gr/greece/article/1931211/tha-paro-auta-pou-den-mou-edose-o-andras-sou-i-marturia-tis-83hronis-gia-ti-listeia-sto-halandri/?utm_source=rss",
+        "https://www.protothema.gr/greece/article/1931207/simera-plironodai-oi-protoi-200-dikaiouhoi-tou-programmatos-metegatastasis-1-ekat-euro-i-proti-katavoli/?utm_source=rss"
       ],
-      "seen_at_utc": "2026-12-22T10:30:21.031513+00:00"
+      "seen_at_utc": "2026-12-22T10:51:32.526972+00:00"
     },
     "efsyn": {
-      "url": "https://www.efsyn.gr/ellada/1535825/irakleio-thlipsi-sti-mesara-gia-ton-25hrono-erion-moysakoy-poy-skotothike-sto-trohaio/",
-      "title": "Ηράκλειο: Θλίψη στη Μεσαρά για τον 25χρονο Εριόν Μουσάκου που σκοτώθηκε στο τροχαίο",
-      "normalized_title": "ΗΡΑΚΛΕΙΟ: ΘΛΙΨΗ ΣΤΗ ΜΕΣΑΡΑ ΓΙΑ ΤΟΝ 25ΧΡΟΝΟ ΕΡΙΟΝ ΜΟΥΣΑΚΟΥ ΠΟΥ ΣΚΟΤΩΘΗΚΕ ΣΤΟ ΤΡΟΧΑΙΟ",
+      "url": "https://www.efsyn.gr/stiles/1535709/to-fos-kai-i-elpida/",
+      "title": "Το φως και η ελπίδα",
+      "normalized_title": "ΤΟ ΦΩΣ ΚΑΙ Η ΕΛΠΙΔΑ",
       "seen_urls": [
-        "https://www.efsyn.gr/ellada/1535825/irakleio-thlipsi-sti-mesara-gia-ton-25hrono-erion-moysakoy-poy-skotothike-sto-trohaio/",
-        "https://www.efsyn.gr/kosmos/1535855/komision-ellada-gallia-kai-italia-apetyhan-na-efarmosoyn-to-systima-eisodoy-exodoy-tis-ee/"
+        "https://www.efsyn.gr/stiles/1535709/to-fos-kai-i-elpida/",
+        "https://www.efsyn.gr/stiles/1535703/gymni-zoi/",
+        "https://www.efsyn.gr/stiles/1535701/nemesis-tisis/",
+        "https://www.efsyn.gr/stiles/1535690/i-ypoklopi-tis-politikis/",
+        "https://www.efsyn.gr/stiles/1535682/ypoklopes-kai-kratos-dikaioy/",
+        "https://www.efsyn.gr/politiki/1535850/arvanitis-koyntoyra-stin-komision-protathlitria-i-ellada-sto-ergasiako-aghos-na-thespistei-eyropaiki-nomothesia/",
+        "https://www.efsyn.gr/life/1535869/tsaroyhas-gia-notopoyloy-ehei-enan-apythmeno-psyhiko-kosmo-me-xetrelainei-vinteo/",
+        "https://www.efsyn.gr/kosmos/1535860/politico-se-dyskoli-thesi-i-eyropi-meta-ti-foniki-ekrixi-sti-servia-anisyhia-gia-tis-anafores-peri-rosikis-emplokis/",
+        "https://www.efsyn.gr/politiki/1535849/i-parakoloythoymeni-sdoykoy-eironeyetai-kai-apo-pano-to-pasok-na-kanei-proedro-ton-ntilian/"
       ],
-      "seen_at_utc": "2026-12-22T10:30:21.031482+00:00"
+      "seen_at_utc": "2026-12-22T10:51:32.526943+00:00"
     },
     "in_gr": {
-      "url": "https://www.in.gr/2026/12/22/sports/football/i-pae-paok-apexei-apo-tis-psifofories-tis-epo/",
-      "title": "Η ΠΑΕ ΠΑΟΚ απέχει από τις ψηφοφορίες της ΕΠΟ",
-      "normalized_title": "Η ΠΑΕ ΠΑΟΚ ΑΠΕΧΕΙ ΑΠΟ ΤΙΣ ΨΗΦΟΦΟΡΙΕΣ ΤΗΣ ΕΠΟ",
+      "url": "https://www.in.gr/2026/12/22/economy/dimografiko-i-megalyteri-apeili-gia-apasxolisi-kai-asfalistiko/",
+      "title": "Δημογραφικό: Η μεγαλύτερη απειλή για απασχόληση και ασφαλιστικό",
+      "normalized_title": "ΔΗΜΟΓΡΑΦΙΚΟ: Η ΜΕΓΑΛΥΤΕΡΗ ΑΠΕΙΛΗ ΓΙΑ ΑΠΑΣΧΟΛΗΣΗ ΚΑΙ ΑΣΦΑΛΙΣΤΙΚΟ",
       "seen_urls": [
-        "https://www.in.gr/2026/12/22/sports/football/i-pae-paok-apexei-apo-tis-psifofories-tis-epo/"
+        "https://www.in.gr/2026/12/22/economy/dimografiko-i-megalyteri-apeili-gia-apasxolisi-kai-asfalistiko/",
+        "https://www.in.gr/2026/12/22/sports/football/mpeos-ypovivasmos-kai-oxi-afairesi-vathmon-gia-stimena/",
+        "https://www.in.gr/2026/12/22/in-science/ai/i-ai-syntoma-tha-veltionei-ton-eayto-tis-leei-i-anthropic/",
+        "https://www.in.gr/2026/12/22/plus/medianews/kampingk-alytes-ypotheseis-kai-mia-periergi-eksafanisi/",
+        "https://www.in.gr/2026/12/22/greece/kriti-thrinos-gia-ton-25xrono-podosfairisti-pou-exase-ti-zoi-tou-se-troxaio/"
       ],
-      "seen_at_utc": "2026-12-22T10:30:21.031432+00:00"
+      "seen_at_utc": "2026-12-22T10:51:32.526923+00:00"
     }
   },
-  "updated_at_utc": "2026-12-22T10:30:21.031586+00:00"
+  "updated_at_utc": "2026-12-22T10:51:32.527035+00:00"
 }
