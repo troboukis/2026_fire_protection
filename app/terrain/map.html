@@ -21,6 +21,7 @@
         </a>
         <div class="viewer-links">
           <a data-back data-destination="back">{{back}}</a>
+          <a data-destination="language" title="{{language}}"></a>
         </div>
       </nav>
 
@@ -71,56 +72,51 @@
           <button id="tilt" title="{{above}}" aria-label="{{above}}">2D</button>
           <button id="home" title="{{reset}}" aria-label="{{reset}}"><i data-lucide="rotate-ccw"></i></button>
           <button id="fullscreen" aria-label="{{screen}}" title="{{screen}}"><i data-lucide="maximize"></i><i data-lucide="minimize"></i></button>
+          <button id="help" title="{{help}}" aria-label="{{help}}" aria-haspopup="dialog" aria-controls="help-dialog"><i data-lucide="circle-question-mark"></i></button>
         </div>
       </div>
+      <button id="sources" title="{{sources}}" aria-label="{{sources}}" aria-describedby="credit-label" aria-haspopup="dialog" aria-controls="help-dialog">
+        <span id="credit-label">© Copernicus <span id="attribution">{{product}} · Sentinel-2 · GLO-30</span></span>
+        <i data-lucide="info"></i>
+      </button>
       <div id="scale" title="{{scale}}"></div>
 
       <figcaption class="summary paper">
-        <div class="meta"><span id="country"></span><span id="period"></span></div>
+        <div class="meta">
+          <div class="fire-date"><span id="country"></span><span id="period"></span></div>
+          {{firePager}}
+        </div>
         <h1>{{location}}</h1>
         <div class="estimate"><strong id="area"></strong> {{estimate}}</div>
+        <a class="municipality-profile" data-destination="municipality">{{profile}}<i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
         <p id="description" aria-live="polite"></p>
         <button id="summary-toggle" aria-expanded="true" aria-controls="description" aria-label="{{collapse}}">
           <i data-lucide="chevron-down"></i>
         </button>
       </figcaption>
     </figure>
-
-    <footer>
-      <span class="credit">© Copernicus <span id="attribution"></span></span>
-      <span class="gestures">
-        <span><i data-lucide="rotate-3d"></i>{{rotate}}</span>
-        <span><i data-lucide="hand"></i>{{pan}}</span>
-        <span><i data-lucide="mouse"></i>{{scroll}}</span>
-      </span>
-      <div class="utilities">
-        <a data-destination="list">{{fires}}</a>
-        <a data-destination="language" aria-label="{{language}}"></a>
-        <button id="sources"><i data-lucide="database"></i>{{sources}}</button>
-        <button id="help"><i data-lucide="circle-question-mark"></i>{{help}}</button>
-      </div>
-      {{siteFooter}}
-    </footer>
-    <dialog id="data-dialog" aria-labelledby="data-title">
-      <form method="dialog"><button aria-label="{{close}}"><i data-lucide="x"></i></button></form>
-      <h2 id="data-title">{{sources}}</h2>
-      <h3><a id="product-link" target="_blank" rel="noopener"></a></h3>
-      <p id="perimeter-info"></p><p id="credit"></p>
-      <section id="analysis-info" hidden>
-        <h3><a id="analysis-link" data-destination="analysis" target="_blank" rel="noopener">{{analysis}} ↗</a></h3>
-        <p id="dnbr-info" hidden>{{severityInfo}}</p>
-        <p id="works-info" hidden></p>
+    {{siteFooter}}
+    <dialog id="help-dialog" aria-labelledby="data-title help-title">
+      <form method="dialog">
+        <h2 id="data-title"><button type="button" id="sources-toggle" aria-expanded="true" aria-controls="data-sources">{{sources}}<i data-lucide="chevron-down"></i></button></h2>
+        <button type="submit" aria-label="{{close}}" autofocus><i data-lucide="x"></i></button>
+      </form>
+      <section id="data-sources" aria-labelledby="data-title">
+        <h3><a id="product-link" target="_blank" rel="noopener"></a></h3>
+        <p id="perimeter-info"></p><p id="credit"></p>
+        <section id="analysis-info" hidden>
+          <h3><a id="analysis-link" data-destination="analysis" target="_blank" rel="noopener">{{analysis}} ↗</a></h3>
+          <p id="dnbr-info" hidden>{{severityInfo}}</p>
+          <p id="works-info" hidden></p>
+        </section>
+        <h3><a href="https://registry.opendata.aws/sentinel-2-l2a-cogs/" target="_blank" rel="noopener">{{imageSource}}</a></h3>
+        <p id="image-info"></p>
+        <h3><a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus DEM GLO-30</a></h3>
+        <p>{{terrainInfo}}</p>
+        {{placesCredit}}
+        <p class="notice">Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA&#59; all rights reserved.</p>
+        <p class="notice">The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.</p>
       </section>
-      <h3><a href="https://registry.opendata.aws/sentinel-2-l2a-cogs/" target="_blank" rel="noopener">{{imageSource}}</a></h3>
-      <p id="image-info"></p>
-      <h3><a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus DEM GLO-30</a></h3>
-      <p>{{terrainInfo}}</p>
-      {{placesCredit}}
-      <p class="notice">Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA&#59; all rights reserved.</p>
-      <p class="notice">The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.</p>
-    </dialog>
-    <dialog id="help-dialog" aria-labelledby="help-title">
-      <form method="dialog"><button aria-label="{{close}}"><i data-lucide="x"></i></button></form>
       <h2 id="help-title">{{helpTitle}}</h2>
       <h3>{{reading}}</h3>
       <p>{{readingInfo}}</p>
@@ -128,7 +124,6 @@
       <p id="works-help" hidden>{{worksHelp}}</p>
       <h3>{{move}}</h3><p>{{moveInfo}}</p>
       <h3>{{keys}}</h3><p>{{keyInfo}}</p>
-      <p><a data-destination="peer">{{model}} ↗</a></p>
     </dialog>
   </main>
   <script type="module" src="/src/features/fires/viewer/main.ts"></script>

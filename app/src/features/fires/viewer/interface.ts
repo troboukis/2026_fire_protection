@@ -1,4 +1,12 @@
+import {
+  createIcons, ArrowUpRight, Check, ChevronDown, CircleQuestionMark, Info, Layers,
+  Maximize, Minimize, Plus, Minus, RotateCcw, X,
+} from 'lucide'
 import { formatArea, messages } from '../presentation'
+import { loadFires } from '../catalogue'
+import { fireNeighbours, fireSortSearch, readFireSort } from '../navigation'
+import { sceneById } from '../scenes'
+import { documentHref, localizeHref } from '../../../routing/localizedHref'
 import { LOCALES } from '../../../i18n/languages'
 import type { Case } from './terrain'
 
@@ -10,6 +18,11 @@ export const base = import.meta.env.BASE_URL + 'fire-terrain/' + main.dataset.ve
 const locale = LOCALES[language]
 const wwf = language === 'el' ? 'WWF Ελλάς' : 'WWF Greece'
 const date = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+
+createIcons({ icons: {
+  ArrowUpRight, Check, ChevronDown, CircleQuestionMark, Info, Layers,
+  Maximize, Minimize, Plus, Minus, RotateCcw, X,
+} })
 
 el('cookie-preferences').addEventListener('click', async () => {
   const privacy = document.querySelector<HTMLAnchorElement>('#privacy-link')
@@ -25,11 +38,39 @@ el('cookie-preferences').addEventListener('click', async () => {
 const alternate = document.querySelector<HTMLAnchorElement>('a[hreflang]')!
 alternate.href += location.search + location.hash
 
+const sort = readFireSort(location.search)
+const sortQuery = fireSortSearch(sort)
+for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-back], .viewer-links .analysis')) {
+  link.search = sortQuery
+}
+
+async function setupFirePager() {
+  const pager = document.querySelector<HTMLElement>('.news-wire__pager')!
+  const published = new Set(pager.dataset.published!.split(',').map(Number))
+  const rows = await loadFires(new AbortController().signal)
+  const neighbours = fireNeighbours(rows, sort, Number(pager.dataset.current), published)
+  const suffix = main.classList.contains('cutaway') ? '' : '/map'
+  for (const direction of ['previous', 'next'] as const) {
+    const id = neighbours[direction]
+    const scene = id && sceneById.get(id)
+    if (!scene) continue
+    const button = el(direction + '-fire') as HTMLButtonElement
+    const label = scene.title?.[language] ?? t.west
+    const href = documentHref(localizeHref(scene.path + suffix, language), import.meta.env.BASE_URL)
+    button.title = label
+    button.setAttribute('aria-label', button.getAttribute('aria-label') + ' · ' + label)
+    button.onclick = () => location.assign(href + sortQuery)
+    button.disabled = false
+  }
+}
+void setupFirePager().catch(error => console.error(error))
+
 // Plain links provide a meaningful destination for direct arrivals and new tabs.
 const back = document.querySelector<HTMLAnchorElement>('[data-back]')
 if (back && document.referrer && history.length > 1) {
   const previous = new URL(document.referrer)
-  if (previous.origin === location.origin && previous.pathname.replace(/\/$/, '') === back.pathname) {
+  if (previous.origin === location.origin && previous.pathname.replace(/\/$/, '') === back.pathname
+    && fireSortSearch(readFireSort(previous.search)) === sortQuery) {
     back.onclick = event => {
       if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
       event.preventDefault()
@@ -126,12 +167,22 @@ document.addEventListener('fullscreenchange', () => {
   fullscreen.setAttribute('aria-label', fullscreen.title)
 })
 
-for (const id of ['help', 'sources']) {
-  const dialog = el(id === 'help' ? 'help-dialog' : 'data-dialog') as HTMLDialogElement
-  el(id).onclick = () => dialog.showModal()
-  dialog.onclick = event => {
-    if (event.target !== dialog) return
-    const box = dialog.getBoundingClientRect()
-    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close()
-  }
+const helpDialog = el('help-dialog') as HTMLDialogElement
+const sourcesToggle = el('sources-toggle')
+function showSources(open: boolean) {
+  el('data-sources').hidden = !open
+  sourcesToggle.setAttribute('aria-expanded', String(open))
+  helpDialog.scrollTop = 0
+}
+sourcesToggle.onclick = () => showSources(el('data-sources').hidden)
+function openHelp() {
+  helpDialog.showModal()
+  showSources(true)
+}
+el('help').onclick = openHelp
+el('sources').onclick = openHelp
+helpDialog.onclick = event => {
+  if (event.target !== helpDialog) return
+  const box = helpDialog.getBoundingClientRect()
+  if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) helpDialog.close()
 }

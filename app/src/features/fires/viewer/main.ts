@@ -1,16 +1,7 @@
-import {
-  createIcons, ArrowUpRight, Check, ChevronDown, CircleQuestionMark, Database, Hand, Layers,
-  Maximize, Minimize, Mouse, Plus, Minus, Rotate3d, RotateCcw, X,
-} from 'lucide'
 import { type Case } from './terrain'
 import { viewer, type Layers as LayerState } from './viewer'
 
 import { attribution, base, el, main, readScene, t, unavailable } from './interface'
-
-createIcons({ icons: {
-  ArrowUpRight, Check, ChevronDown, CircleQuestionMark, Database, Hand, Layers,
-  Maximize, Minimize, Mouse, Plus, Minus, Rotate3d, RotateCcw, X,
-} })
 
 function caption(data: Case, {imagery, boundary, dnbr, antinero}: LayerState) {
   const source = data.burn.source.split(' · ')[0]
@@ -34,7 +25,7 @@ function disclose(id: string, open: boolean) {
 // Constrain the scrollable legend to the free space above the map controls.
 const panel = el('layer-list')
 const map = document.querySelector('.map')!
-const obstacles = document.querySelectorAll('.summary, .navigation, #scale')
+const obstacles = document.querySelectorAll('.summary, .navigation, #scale, #sources')
 function fitLayerMenu() {
   if (panel.hidden) return
   const {left, top, right} = panel.getBoundingClientRect()

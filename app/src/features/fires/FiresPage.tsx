@@ -1,14 +1,16 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import PageSections, { PageSection } from '../../components/PageSections'
 import { useAppI18n } from '../../i18n/useAppI18n'
 import { translatedOrganizationName } from '../../i18n/organizationNames'
 import { useSectionPreferences } from '../../lib/sectionPreferences'
-import { isPagePublished } from '../../routing/localizedHref'
+import { isFireViewer, isPagePublished } from '../../routing/localizedHref'
 import { sceneById, westAtticaId } from './scenes'
 import { LocalizedLink } from '../../routing/LocalizedLink'
 import greek from '../../i18n/catalogs/firePlaces.el.json'
 import english from '../../i18n/catalogs/firePlaces.en.json'
-import { fireEstimate, loadFires, sortFires, type Fire, type FireSort } from './catalogue'
+import { fireEstimate, loadFires, sortFires, type Fire } from './catalogue'
+import { fireSortSearch, readFireSort } from './navigation'
 import { formatArea, messages } from './presentation'
 import './fires.css'
 
@@ -19,7 +21,11 @@ function WildfireList() {
   const t = messages[language]
   const { unpublishedPages } = useSectionPreferences()
   const [rows, setRows] = useState<Fire[] | 'error' | null>(null)
-  const [sort, setSort] = useState<FireSort>({ field: 'date', ascending: false })
+  const { search, hash } = useLocation()
+  const navigate = useNavigate()
+  const sort = readFireSort(search)
+  const sortQuery = fireSortSearch(sort)
+  const scrollKey = 'fires:scroll' + sortQuery
   const [attempt, retry] = useState(0)
   useEffect(() => {
     const controller = new AbortController()
@@ -31,6 +37,20 @@ function WildfireList() {
     })
     return () => controller.abort()
   }, [attempt])
+  useLayoutEffect(() => {
+    if (!Array.isArray(rows)) return
+    try {
+      const saved = sessionStorage.getItem(scrollKey)
+      sessionStorage.removeItem(scrollKey)
+      if (!saved || !Number.isFinite(Number(saved))) return
+      // History traversal retains the original list referrer, even when it reloads the document.
+      const [navigation] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
+      const previous = document.referrer && new URL(document.referrer)
+      const fromViewer = previous && previous.origin === location.origin &&
+        isFireViewer(previous.pathname.slice(import.meta.env.BASE_URL.length - 1))
+      if (fromViewer || navigation?.type === 'back_forward') window.scrollTo(0, Number(saved))
+    } catch { /* The browser may disable session storage. */ }
+  }, [rows, scrollKey])
   const date = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Athens' })
 
   return <>
@@ -42,7 +62,9 @@ function WildfireList() {
       {(['date', 'area'] as const).map(field => {
         const active = sort.field === field
         return <button key={field} type="button" aria-pressed={active}
-          onClick={() => setSort({ field, ascending: active && !sort.ascending })}>
+          onClick={() => navigate({
+            search: fireSortSearch({ field, ascending: active && !sort.ascending }, search), hash,
+          }, { replace: true, preventScrollReset: true })}>
           {field === 'date' ? translate('procurement:date') : t.burn}
           <span>{active ? (sort.ascending ? '↑' : '↓') : '↕'}</span>
         </button>
@@ -63,7 +85,7 @@ function WildfireList() {
         const content = <>
           <time dateTime={row.firedate}>{date.format(new Date(row.firedate))}</time>
           <div className="fire-location">
-            {ready && <img loading="lazy" decoding="async" width="180" height="95" src={import.meta.env.BASE_URL + scene.thumbnail.slice(1)} alt="" />}
+            {ready && <img loading="lazy" decoding="async" width="400" height="210" src={import.meta.env.BASE_URL + scene.thumbnail.slice(1)} alt="" />}
             <div><h2>{isWestAttica ? t.west : name || region || t.unknown}</h2>
               {ready ? <span className="fire-open">{t.open}&nbsp;↗</span> : !isWestAttica && name && region && <small>{region}</small>}
             </div>
@@ -74,7 +96,10 @@ function WildfireList() {
           </div>
         </>
         return <li key={row.copernicus_id}>{ready
-          ? <LocalizedLink className="fires-row" to={scene.path}>{content}</LocalizedLink>
+          ? <LocalizedLink className="fires-row" to={scene.path + sortQuery} onClick={event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+            try { sessionStorage.setItem(scrollKey, String(window.scrollY)) } catch { /* Optional scroll restoration. */ }
+          }}>{content}</LocalizedLink>
           : <div className="fires-row">{content}</div>}</li>
       })}</ol>}
   </>

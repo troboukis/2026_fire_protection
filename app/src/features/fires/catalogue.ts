@@ -1,5 +1,4 @@
 import { loadCachedHomepageRpc } from '../../lib/homepageRpcCache'
-import { supabase } from '../../lib/supabase'
 import { westAtticaId } from './scenes'
 import westAttica from './westAttica.generated.json'
 
@@ -43,6 +42,9 @@ export function validCatalogue(value: unknown): value is Fire[] {
 
 export function loadFires(signal: AbortSignal) {
   return loadCachedHomepageRpc<Fire[]>('fires:effis:el:2024:1000ha:v1', async () => {
+    // The standalone viewers usually have the list in cache and need no DB client.
+    const { supabase } = await import('../../lib/supabase')
+    signal.throwIfAborted()
     const rows: Fire[] = []
     let total: number | null = null
     do {

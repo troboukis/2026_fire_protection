@@ -1,6 +1,7 @@
 import { readFileSync, statSync } from 'node:fs'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { fireViewerHtml, viewerTemplate } from '../../../server/fireViewer'
+import { fireOrigin } from '../../../server/fireOrigins'
 import { getPageMetadata } from '../../seo/pageMetadata'
 import { isStandaloneHref, localizeHref } from '../../routing/localizedHref'
 import { cookieConsentTranslation } from '../../i18n/cookieConsentTranslation'
@@ -8,6 +9,7 @@ import { formatArea } from './presentation'
 import { regionalScenes, scenes, sceneById } from './scenes'
 import type { Case } from './viewer/terrain'
 import { validCatalogue, loadFires, sortFires } from './catalogue'
+import { fireNeighbours, fireSortSearch, readFireSort } from './navigation'
 import { supabase } from '../../lib/supabase'
 
 vi.mock('../../lib/supabase', () => ({ supabase: { from: vi.fn() } }))
@@ -15,10 +17,52 @@ vi.mock('../../lib/supabase', () => ({ supabase: { from: vi.fn() } }))
 const row = { copernicus_id: 1, firedate: '2026-07-31T08:43:00Z', area_ha: '1000.00',
   commune: 'Τοπική Κοινότητα Βιλίων', municipality_normalized_value: 'ΜΑΝΔΡΑΣ - ΕΙΔΥΛΛΙΑΣ' }
 const root = '/fires/west-attica-2026'
-const html = (path: string, hidden: string[] = []) => fireViewerHtml(
+const html = (path: string, hidden: string[] = [], base = '/') => fireViewerHtml(
   readFileSync(new URL('../../../' + viewerTemplate(path), import.meta.url), 'utf8'),
-  getPageMetadata(path)!, hidden,
+  getPageMetadata(path)!, hidden, base,
 )
+
+describe('wildfire navigation', () => {
+  const rows = [
+    { ...row, copernicus_id: 1, firedate: '2024-01-01', area_ha: 4000 },
+    { ...row, copernicus_id: 2, firedate: '2025-01-01', area_ha: 2000 },
+    { ...row, copernicus_id: 3, firedate: '2026-01-01', area_ha: 3000 },
+  ]
+  it.each([
+    ['', [3, 2, 1]],
+    ['?sort=date-asc', [1, 2, 3]],
+    ['?sort=area-desc', [1, 3, 2]],
+    ['?sort=area-asc', [2, 3, 1]],
+  ] as const)('uses the list order and stops at both ends for %s', (search, ids) => {
+    const sort = readFireSort(search)
+    expect(fireSortSearch(sort)).toBe(search)
+    ids.forEach((id, i) => {
+      expect(fireNeighbours(rows, sort, id, new Set(ids))).toEqual({ previous: ids[i - 1], next: ids[i + 1] })
+    })
+  })
+
+  it('skips unavailable scenes and preserves unrelated query values', () => {
+    const sort = readFireSort('?sort=invalid')
+    expect(sort).toEqual({ field: 'date', ascending: false })
+    expect(fireSortSearch(sort, '?q=a%20b&sort=area-desc&q=x+y')).toBe('?q=a%20b&q=x+y')
+    expect(fireNeighbours(rows, sort, 3, new Set([3, 1])).next).toBe(1)
+    expect(fireNeighbours(rows, sort, 9, new Set([1, 3]))).toEqual({ previous: undefined, next: undefined })
+  })
+
+  it.each(['', '/en'])('publishes the matching controls and only eligible destinations in %s', prefix => {
+    const [hiddenModel, hiddenMap] = regionalScenes
+    const hidden = [hiddenModel.path, hiddenMap.path + '/map']
+    for (const suffix of ['', '/map']) {
+      const page = html(prefix + root + suffix, hidden)
+      const ids = page.match(/data-published="([\d,]+)"/)?.[1].split(',').map(Number)
+      expect(ids).toContain(601665)
+      expect(ids).not.toContain(hiddenModel.id)
+      expect(ids?.includes(hiddenMap.id)).toBe(!suffix)
+      expect(page).toContain('aria-label="' + (prefix ? 'Previous' : 'Προηγούμενη') + '" disabled>‹</button>')
+      expect(page).toContain('aria-label="' + (prefix ? 'Next' : 'Επόμενη') + '" disabled>›</button>')
+    }
+  })
+})
 
 describe('database wildfire catalogue', () => {
   afterEach(() => vi.useRealTimers())
@@ -71,6 +115,33 @@ describe('database wildfire catalogue', () => {
 })
 
 describe('standalone wildfire pages', () => {
+  it('uses the reported origin even when a different municipality had the most burned land', () => {
+    expect(fireOrigin(601665)?.municipality_id).toBe('9144')
+    expect(fireOrigin(278643)?.municipality_id).toBe('9132')
+    expect(fireOrigin(278315)?.municipality_id).toBe('9219')
+    expect(fireOrigin(275495)?.municipality_id).toBe('9148')
+    expect(fireOrigin(234120)?.municipality_id).toBe('9005')
+    expect(fireOrigin(-1)).toBeUndefined()
+  })
+
+  it.each(['', '/en'])('links each model and map to its municipality profile in %s', prefix => {
+    for (const scene of scenes) {
+      const key = fireOrigin(scene.id)?.municipality_id
+      expect(key).toMatch(/^\d+$/)
+      for (const suffix of ['', '/map']) {
+        const path = prefix + scene.path + suffix
+        const link = html(path).match(/<a class="municipality-profile"[^>]*>[^<]+/g)
+        expect(link).toHaveLength(1)
+        expect(link![0]).toContain(`href="${prefix}/municipalities?municipality=${key}"`)
+        if (prefix) expect(link![0]).not.toMatch(/[Α-Ωα-ω]/)
+        expect(html(path, ['/municipalities'])).not.toMatch(/municipality-profile|municipalities\?/)
+      }
+    }
+    const page = html(prefix + root, [], '/fire_protection/')
+    expect(page).toContain(`href="/fire_protection${prefix}/municipalities?municipality=9144"`)
+    expect(page).toContain(prefix ? 'Municipality profile · Thebes' : 'Προφίλ δήμου Θηβαίων')
+  })
+
   it('uses a distinct preview and version for each fire', () => {
     expect(scenes.length).toBe(23)
     expect(sceneById.size).toBe(scenes.length)
@@ -111,6 +182,24 @@ describe('standalone wildfire pages', () => {
       expect(map).toContain(`data-back href="${path}"`)
       expect(html(path, [scene.path + '/map'])).not.toContain(`href="${path}/map"`)
       expect(html(path + '/map', [scene.path])).toContain(`data-back href="${localizeHref('/fires', language)}"`)
+    }
+  })
+
+  it.each(['', '/en'])('keeps viewer controls inside the map and one FireWatch footer in %s', prefix => {
+    for (const path of [prefix + root, prefix + root + '/map']) {
+      const page = html(path)
+      const figure = page.match(/<figure\b[\s\S]*?<\/figure>/)?.[0]
+      const footer = page.match(/<footer\b[\s\S]*?<\/footer>/g)
+      expect(footer).toHaveLength(1)
+      expect(footer?.[0]).toContain('id="cookie-preferences"')
+      expect(footer?.[0]).not.toMatch(/id="(?:sources|help)"|hreflang=/)
+      expect(figure).toMatch(/class="viewer-links">[^]*?<a [^>]*hreflang=/)
+      expect(figure).toMatch(/id="sources"[^>]+aria-controls="help-dialog"/)
+      expect(figure).toMatch(/class="navigation"[^]*?id="help"[^>]+aria-controls="help-dialog"/)
+      const help = page.match(/<dialog id="help-dialog"[^]*?<\/dialog>/)?.[0]
+      expect(help).toMatch(/id="data-title"[^]*?id="product-link"[^]*?id="help-title"/)
+      expect(help).not.toMatch(/href="(?:\/en)?\/fires(?:\/|"|\?)/)
+      expect(page).not.toContain('class="gestures"')
     }
   })
 

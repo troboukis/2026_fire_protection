@@ -1,4 +1,5 @@
 @import '../../../brand.css';
+@import '../../../newsWirePager.css';
 @import '@fontsource/ibm-plex-sans/greek-400.css';
 @import '@fontsource/ibm-plex-sans/greek-500.css';
 @import '@fontsource/ibm-plex-sans/greek-600.css';
@@ -29,6 +30,7 @@ body { margin: 0 }
   --left: calc(var(--gap) + env(safe-area-inset-left));
   --right: calc(var(--gap) + env(safe-area-inset-right));
   --control: 40px;
+  --credit-height: 30px;
   position: fixed;
   inset: 0;
   display: grid;
@@ -136,12 +138,14 @@ body { margin: 0 }
 .firewatch-map .brand { flex-direction: column; align-items: flex-start }
 .firewatch-map .brand a { display: inline-flex; align-items: center; text-decoration: none }
 .firewatch-map .brand img { display: block; width: var(--brand-logo-width); height: auto }
-.firewatch-map .brand .analysis {
+.firewatch-map .viewer-links a + a {
   border-left: 1px solid var(--line);
-  padding-left: .95rem;
-  margin-left: .42rem;
+  padding-left: .65rem;
+  margin-left: .65rem;
+  min-height: 24px;
+}
+.firewatch-map .brand .analysis {
   gap: .55rem;
-  min-height: 30px;
   color: var(--ink-soft);
   font: 500 .72rem/1.2 var(--font-mono);
   letter-spacing: .05em;
@@ -153,21 +157,30 @@ body { margin: 0 }
 .firewatch-map .summary {
   position: absolute;
   left: var(--left);
-  bottom: var(--gap);
+  bottom: calc(var(--gap) + var(--credit-height) + 5px);
   width: min(374px, calc(100% - var(--left) - var(--right) - 70px));
   border-top: 3px solid var(--accent);
   padding: 1rem 1.22rem 1.1rem;
 }
 .firewatch-map .meta {
   display: flex;
-  flex-wrap: wrap;
-  gap: .4rem;
-  padding-right: 1.2rem;
-  align-items: baseline;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  padding-right: 1.65rem;
   color: var(--ink-soft);
   font: 500 .72rem/1.4 var(--font-mono);
   text-transform: uppercase;
   letter-spacing: .055em;
+}
+.fire-date { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .4rem }
+.firewatch-map .news-wire__pager {
+  --paper: #f7f5ee;
+  --paper-2: #f1eee5;
+  --line: #cfc8bb;
+  flex: none;
+  font-weight: 400;
+  letter-spacing: normal;
 }
 #country { color: #b93e25 }
 #country::after { content: '/'; color: var(--line-strong); margin-left: .45rem }
@@ -188,6 +201,19 @@ body { margin: 0 }
   line-height: 1.3;
 }
 #area { color: var(--ink); font-size: 1.06rem; font-weight: 600; white-space: nowrap }
+.firewatch-map .municipality-profile {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  min-height: 32px;
+  margin-top: .25rem;
+  font-size: .85rem;
+  font-weight: 500;
+  text-wrap: balance;
+  text-decoration: none;
+}
+.municipality-profile .lucide { color: var(--accent); width: 15px; height: 15px }
+.municipality-profile:is(:hover, :focus-visible) { text-decoration: underline; outline-offset: 2px }
 .firewatch-map .estimate::before {
   content: '';
   width: 14px;
@@ -301,27 +327,35 @@ body { margin: 0 }
 .firewatch-map:fullscreen .navigation { bottom: calc(var(--gap) + env(safe-area-inset-bottom) + 52px) }
 .firewatch-map:fullscreen #scale { bottom: calc(var(--gap) + env(safe-area-inset-bottom)) }
 
-.firewatch-map footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 var(--right) env(safe-area-inset-bottom) var(--left);
-  background: var(--bg);
-  border-top: 1px solid var(--line);
+#sources {
+  position: absolute;
+  bottom: var(--gap);
+  left: var(--left);
+  max-width: calc(100% - var(--left) - var(--right) - min(14vw, 105px) - 12px);
+  min-height: var(--credit-height);
+  padding: 2px .5rem;
+  gap: .4rem;
+  text-align: left;
+  background: rgba(247,245,238,.93);
   color: var(--ink-soft);
-  font: .725rem/1.4 var(--font-mono);
+  font: .68rem/1.2 var(--font-mono);
 }
-.firewatch-map footer .lucide { width: 14px; height: 14px }
+#sources .lucide { width: 15px; height: 15px }
+#credit-label { text-wrap: balance }
+#sources:hover, .firewatch-map dialog a:hover { color: var(--accent) }
+.firewatch-map:fullscreen #sources { bottom: calc(var(--gap) + env(safe-area-inset-bottom)) }
+
 .firewatch-map .site-footer {
-  width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  border-top: 1px solid var(--line);
-  padding: 3px 0;
   column-gap: 1.25rem;
+  border-top: 1px solid var(--line);
+  padding: 3px var(--right) calc(3px + env(safe-area-inset-bottom)) var(--left);
+  background: var(--bg);
+  color: var(--ink-soft);
+  font: .725rem/1.4 var(--font-mono);
 }
 .site-policies { display: flex; align-items: center; gap: .85rem }
 .firewatch-map .site-footer :is(a, button) {
@@ -332,32 +366,39 @@ body { margin: 0 }
   text-underline-offset: .18em;
 }
 .firewatch-map .site-footer :is(a, button):hover { color: var(--accent) }
-.gestures, .gestures span, .utilities { display: flex; align-items: center }
-.gestures, .utilities { gap: 1.3rem }
-.gestures span, .utilities button { gap: .45rem }
-.utilities button { min-height: 38px; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: .22em }
-.utilities button:hover, .firewatch-map dialog a:hover { color: var(--accent) }
 
 .firewatch-map dialog {
   width: min(460px, 92vw);
   max-height: 86dvh;
   background: var(--paper);
   color: inherit;
-  padding: 1.4rem;
+  padding: 0 1.4rem 1.4rem;
+  scroll-padding-top: 5rem;
   border: 1px solid var(--line-strong);
   border-top: 3px solid var(--accent);
   box-shadow: var(--shadow-paper);
 }
 .firewatch-map dialog::backdrop { background: #1116; backdrop-filter: blur(3px) }
-.firewatch-map dialog button { float: right; width: 36px; height: 36px }
-.firewatch-map h2 { font-size: 1.65rem; font-weight: 600; line-height: 1.2; margin: 0 0 1.2rem; letter-spacing: -.035em }
+.firewatch-map dialog form {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding-block: 1rem;
+}
+.firewatch-map dialog button[type="submit"] { width: 36px; height: 36px; flex: none }
+.firewatch-map h2 { font-size: clamp(1.15rem, 5.8vw, 1.65rem); font-weight: 600; line-height: 1.2; margin: 0; letter-spacing: -.035em }
+#sources-toggle { gap: .45rem; min-height: 36px; letter-spacing: inherit; text-align: left }
+#sources-toggle[aria-expanded=true] svg { transform: rotate(180deg) }
+#data-sources > h3:first-child { margin-top: 0; border-top: 0 }
+#help-title { margin-top: 1.25rem }
 .firewatch-map h3 { font: 500 .8rem/1.4 var(--font-mono); border-top: 1px solid var(--line); padding-top: 1rem; margin: 1rem 0 .5rem; letter-spacing: .025em; text-transform: uppercase }
 .firewatch-map dialog p { color: var(--ink-soft); font-size: .925rem; line-height: 1.5; margin-top: .45rem }
 .firewatch-map dialog .notice { font-size: .76rem }
 
-@media (max-width: 1170px) {
-  .gestures { display: none }
-}
 @media (min-width: 761px) and (min-height: 611px) and (max-height: 855px) {
   #layers:has(#layer-toggle[aria-expanded=true]) { right: calc(var(--right) + 52px) }
 }
@@ -365,7 +406,8 @@ body { margin: 0 }
   .firewatch-map { --gap: 10px; --control: 36px }
   .firewatch-map .brand { padding: .125rem .42rem }
   .firewatch-map .viewer-links { font-size: .75rem }
-  .firewatch-map .brand .analysis { padding-left: .5rem; gap: .25rem; font-size: .68rem }
+  .firewatch-map .viewer-links a + a { padding-left: .4rem; margin-left: .4rem }
+  .firewatch-map .brand .analysis { gap: .25rem; font-size: .68rem }
   .firewatch-map #layer-toggle { font-size: 0; gap: 0; min-width: 44px; width: 44px; height: 40px; padding: 0; justify-content: center }
   #layer-toggle .lucide-chevron-down { display: none }
   #layer-toggle { padding-inline: .7rem; font-size: .7rem; gap: .5rem }
@@ -382,6 +424,8 @@ body { margin: 0 }
   .firewatch-map .summary { width: min(335px, calc(100% - var(--left) - var(--right) - 64px)); padding: .75rem .85rem .82rem }
   .firewatch-map h1 { font-size: clamp(1.18rem, 5.7vw, 1.55rem); margin: .3rem 0 .48rem }
   .firewatch-map .meta { font-size: .625rem; gap: .3rem; letter-spacing: .025em }
+  .firewatch-map:not(.cutaway) .fire-date { flex-direction: column; letter-spacing: normal }
+  .firewatch-map:not(.cutaway) #country::after { display: none }
   #country::after { margin-left: .3rem }
   .firewatch-map .estimate { font-size: .81rem; gap: .32rem }
   #area { font-size: .93rem }
@@ -390,17 +434,14 @@ body { margin: 0 }
   #description { font-size: .85rem; padding-top: .55rem; margin-top: .55rem }
   #places span { font-size: 12px }
   .firewatch-map .navigation { bottom: calc(var(--gap) + 43px) }
-  .firewatch-map footer { font-size: .67rem }
-  .utilities { gap: 1rem }
-  .utilities button { gap: .25rem; min-height: 40px }
-  #attribution { display: none }
+  .firewatch-map .site-footer { font-size: .67rem }
+  #sources { font-size: .625rem; padding-inline: .35rem; gap: .25rem }
 }
 @media (max-width: 760px) and (max-height: 900px), (max-height: 560px) {
   #layer-list { right: 44px; max-width: calc(100vw - var(--left) - var(--right) - 45px) }
 }
 @media (max-width: 380px) {
-  .utilities { gap: .7rem }
-  .utilities .lucide { display: none }
+  .firewatch-map:not(.cutaway) #period { font-size: .6rem }
   .firewatch-map .summary { width: calc(100% - var(--left) - var(--right) - 50px) }
   .firewatch-map .estimate { font-size: .76rem }
   #area { font-size: .88rem }
@@ -411,7 +452,19 @@ body { margin: 0 }
   #scale, .firewatch-map:fullscreen #scale { right: calc(var(--right) + 54px); bottom: 10px }
   .firewatch-map .summary { max-width: 276px; padding: .55rem .75rem }
   .firewatch-map h1 { font-size: 1.25rem }
-  .utilities button { min-height: 30px }
+  #sources { max-width: calc(100% - var(--left) - var(--right) - min(14vw, 105px) - 64px) }
+}
+@media (max-height: 380px) and (orientation: landscape) {
+  /* Keep the profile and the return link reachable on short screens. */
+  .firewatch-map:has(.municipality-profile) { --brand-logo-width: clamp(7rem, 100vw - 360px, 12rem) }
+  .firewatch-map:has(.municipality-profile) .brand { flex-direction: row; align-items: center }
+  .firewatch-map .summary:has(.municipality-profile) {
+    max-width: 335px;
+    max-height: calc(100% - var(--top) - var(--brand-logo-width) / 3 - var(--gap) - var(--credit-height) - 18px);
+    overflow-y: auto;
+  }
+  .firewatch-map h1 { margin-bottom: .2rem }
+  .firewatch-map .municipality-profile { min-height: 26px; font-size: .8rem; margin-top: 0 }
 }
 @media (max-height: 340px) {
   .firewatch-map .navigation { display: flex; flex-direction: row; align-items: end }
@@ -419,31 +472,24 @@ body { margin: 0 }
   #scale { display: none }
 }
 
-.firewatch-map .utilities a { display: inline-flex; min-height: 34px; align-items: center }
-.firewatch-map .utilities a:hover { color: var(--accent) }
 .firewatch-map .estimate { flex-wrap: wrap }
 .unavailable :is(.navigation, #layers, .summary, #scale, #view, #places) { display: none }
 .unavailable #status { align-content: center; gap: .8rem }
 .unavailable #status img { width: min(94%, 900px); max-height: 60vh; object-fit: contain }
-@media (max-width: 1360px) { .gestures { display: none } }
 @media (max-width: 700px) {
-  .firewatch-map footer { text-align: center; font-size: .65rem }
-  .firewatch-map .site-footer { column-gap: .7rem }
+  .firewatch-map .site-footer { column-gap: .7rem; font-size: .65rem; text-align: center }
   .site-policies { gap: .5rem }
-  .utilities { gap: .45rem; justify-content: space-between }
-  .utilities .lucide { display: none }
-  .firewatch-map .credit { font-size: .57rem; line-height: 1.15; padding-top: 3px }
-  .utilities button { min-height: 32px }
 }
 @media (max-width: 559px), (max-width: 700px) and (orientation: portrait) {
-  .firewatch-map footer { display: grid; grid-template-columns: minmax(0, 1fr) }
   .firewatch-map .site-footer { flex-direction: column-reverse }
-  .site-policies { width: 100%; justify-content: space-between; gap: .3rem }
+  .site-policies { width: 100%; justify-content: space-between; gap: .3rem; flex-wrap: wrap }
   .firewatch-map .site-footer span { font-size: .6rem }
   .firewatch-map .site-footer span a { min-height: 24px }
 }
 @media (max-width: 370px) {
   .firewatch-map .brand .analysis { font-size: .62rem }
+  .firewatch-map .viewer-links a + a { margin-left: .3rem; padding-left: .3rem }
+  #sources { font-size: .6rem; letter-spacing: -.02em }
 }
 
 @media (max-width: 760px) and (orientation: portrait) {

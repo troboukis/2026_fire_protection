@@ -11,6 +11,11 @@
         "visible": false
       },
       {
+        "id": "fire-now-ticker",
+        "label": "FireNowTicker",
+        "visible": false
+      },
+      {
         "id": "situation-map",
         "label": "SituationMap",
         "visible": false
@@ -23,11 +28,6 @@
       {
         "id": "fire-copernicus",
         "label": "FireCopernicusSection",
-        "visible": false
-      },
-      {
-        "id": "fire-now-ticker",
-        "label": "FireNowTicker",
         "visible": false
       },
       {

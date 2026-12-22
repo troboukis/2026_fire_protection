@@ -46,7 +46,7 @@ export async function viewer(
     return false
   }
 
-  const overlays = document.querySelectorAll<HTMLElement>('.brand, #layers, #layer-list, .summary, .navigation, #scale')
+  const overlays = document.querySelectorAll<HTMLElement>('.brand, #layers, #layer-list, .summary, .navigation, #scale, #sources')
   function drawLabels() {
     const {width, height, left, top} = canvas.getBoundingClientRect()
     const taken = Array.from(overlays, element => {

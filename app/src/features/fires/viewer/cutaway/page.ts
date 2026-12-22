@@ -1,7 +1,3 @@
-import {
-  createIcons, ArrowUpRight, Check, ChevronDown, CircleQuestionMark, Database, Hand, Layers,
-  Maximize, Minimize, Mouse, Plus, Minus, Rotate3d, RotateCcw, X,
-} from 'lucide'
 import { MathUtils, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { loadTerrain } from '../terrain'
@@ -11,10 +7,6 @@ import { attribution, base, el, main, readScene, t, unavailable } from '../inter
 
 const canvas = el('view') as HTMLCanvasElement
 const rad = MathUtils.degToRad
-createIcons({icons: {
-  ArrowUpRight, Check, ChevronDown, CircleQuestionMark, Database, Hand, Layers,
-  Maximize, Minimize, Mouse, Plus, Minus, Rotate3d, RotateCcw, X,
-}})
 
 function controls(surface: Awaited<ReturnType<typeof loadTerrain>>, redraw: () => void) {
   const toggle = el('layer-toggle'), list = el('layer-list')
@@ -86,7 +78,7 @@ async function start() {
     el('places').append(tag)
     return { point:new Vector3(place.x,place.y,place.z), tag }
   })
-  const obstacles = document.querySelectorAll<HTMLElement>('.brand, #layers, #layer-list, .summary, .navigation, #scale')
+  const obstacles = document.querySelectorAll<HTMLElement>('.brand, #layers, #layer-list, .summary, .navigation, #scale, #sources')
   function visible(point: Vector3) {
     if (camera.position.y > data.elevation.max*3) return true
     const ray = camera.position.clone().sub(point)
@@ -179,6 +171,15 @@ async function start() {
     const horizontal = portrait ? .92 : reserveCaption ? .78 : .86
     let vertical = portrait ? .63 : flat ? .76 : .868
     let offsetY = portrait ? .13 : flat ? .065 : .019
+    // Keep the initial terrain between the logo and the date/pager on short phones.
+    if (portrait && compact.matches && !document.fullscreenElement && canvas.clientHeight < 660) {
+      const top = main.querySelector('.brand')!.getBoundingClientRect().bottom + 4
+      const bottom = main.querySelector('.summary')!.getBoundingClientRect().top - 4
+      const { clientWidth: w, clientHeight: h } = canvas
+      vertical = MathUtils.clamp((bottom - top) / h, .25, vertical)
+      offsetY = 0
+      camera.setViewOffset(w, h, 0, (h - top - bottom) / 2, w, h)
+    }
     if (reserveCaption) {
       // Narrow landscape screens also need clearance below the logo and menu.
       vertical = camera.aspect < 2.2 ? .56 : .67
@@ -212,6 +213,7 @@ async function start() {
     if (!w || !h) return
     camera.aspect = w/h
     camera.fov = Math.min(36,44/camera.aspect)
+    if (camera.view?.enabled) camera.clearViewOffset()
     camera.updateProjectionMatrix()
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1,2,Math.sqrt(4_000_000/(w*h))))
     renderer.setSize(w,h,false)

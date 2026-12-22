@@ -25,7 +25,7 @@
   bottom: calc(var(--gap) - .8rem);
   text-align: right;
 }
-.cutaway :is(.meta,.estimate) { justify-content: flex-end }
+.cutaway :is(.meta,.fire-date,.estimate) { justify-content: flex-end }
 .cutaway h1 { margin: .25rem 0 .5rem; font-size: clamp(1.7rem,2.4vw,2.5rem); letter-spacing: -.05em }
 .cutaway .meta { padding: 0 }
 .cutaway .estimate::before { background: #ea5925; border-color: #c54c22 }
@@ -33,45 +33,55 @@
 .cutaway #severity-key { padding: .4rem 0 0 }
 .cutaway #scale { color: #1e2429; text-shadow: 0 0 4px white, 0 0 2px white }
 .cutaway #scale::after { filter: drop-shadow(0 0 2px white) }
-.cutaway footer { background: #ffffff55 }
+.cutaway #sources { background: #eff0efed; padding-inline: 0 }
+.cutaway .site-footer { background: #ffffff55 }
+@media (max-width: 1150px) {
+  .cutaway .summary { bottom: calc(var(--gap) + var(--credit-height)) }
+}
 .cutaway #view:focus-visible { outline-color: #303338 }
 @media (max-width: 760px), (max-height: 610px) {
   .cutaway { --gap: 12px; --control: 35px }
-  .cutaway .summary { right: 68px; padding: 11px 12px; bottom: 0; max-width: calc(100% - 72px) }
+  .cutaway .summary { right: 68px; padding: 11px 12px; max-width: calc(100% - 72px) }
   .cutaway h1 { font-size: clamp(1.18rem,5.9vw,1.66rem) }
   .cutaway #legend { margin-top: .45rem }
   .cutaway #severity-key { font-size: .62rem }
   .cutaway .navigation { bottom: 48px }
 }
 @media (max-height: 610px) and (orientation: landscape) {
-  .cutaway .navigation { bottom: 9px }
+  .cutaway .navigation { bottom: 9px; gap: 4px }
   .cutaway .brand, .cutaway .summary { background: #fcfcfaf2 }
   .cutaway #layer-list { right: 52px; max-width: calc(100vw - 80px) }
   .cutaway #scale { display: none }
   .cutaway .summary { max-width: 275px }
   .cutaway h1 { font-size: 1.24rem }
 }
+@media (max-width: 350px) {
+  .cutaway .brand { padding: 0 }
+  .cutaway .viewer-links { font-size: .69rem }
+  .cutaway .brand .analysis { letter-spacing: .02em }
+}
 @media (max-height: 360px) {
   .cutaway { --control: 30px }
   .cutaway .navigation { display: grid; gap: 4px }
-  .cutaway .meta { display: none }
+  .cutaway .meta #country { display: none }
 }
 @media (max-height: 340px) and (orientation: landscape) {
   .cutaway #north { position: absolute; right: calc(100% + 4px); top: 0 }
+  .cutaway .summary { right: calc(var(--right) + 2 * var(--control) + 20px) }
 }
 @media (max-width: 760px) and (orientation: portrait) {
   .cutaway .navigation, .cutaway:fullscreen .navigation {
     display: flex;
-    right: auto;
     left: var(--left);
-    bottom: calc(12px + env(safe-area-inset-bottom));
+    justify-content: space-between;
+    bottom: calc(var(--gap) + var(--credit-height) + 4px);
     align-items: center;
   }
   .cutaway .navigation .paper { display: flex }
   .cutaway #north { height: calc(var(--control) + 2px) }
   .cutaway .navigation button + button { border-top: 0; border-left: 1px solid var(--line) }
-  .cutaway .summary { left: 0; bottom: 52px; right: auto; max-width: 100%; text-align: left }
-  .cutaway :is(.meta,.estimate) { justify-content: flex-start }
-  .cutaway #scale { right: var(--right); bottom: 17px }
-  .cutaway:has(#dnbr[aria-checked=true]) .meta { display: none }
+  .cutaway .summary { left: 0; bottom: calc(var(--gap) + var(--credit-height) + var(--control) + 10px); right: auto; max-width: 100%; text-align: left }
+  .cutaway :is(.meta,.fire-date,.estimate) { justify-content: flex-start }
+  .cutaway #scale { bottom: calc(var(--gap) + 4px) }
+  .cutaway:fullscreen .navigation { bottom: calc(var(--gap) + var(--credit-height) + 4px + env(safe-area-inset-bottom)) }
 }
