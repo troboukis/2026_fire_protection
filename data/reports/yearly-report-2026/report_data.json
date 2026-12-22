@@ -1,10 +1,10 @@
 {
  "meta": {
-  "built_at": "2026-12-22T10:27:40+00:00",
-  "database_now": "2026-12-22T10:27:35.198820+00:00",
-  "snapshot_at": "2026-12-22T12:27:34+02:00",
+  "built_at": "2026-12-22T16:27:13+00:00",
+  "database_now": "2026-12-22T16:27:09.113237+00:00",
+  "snapshot_at": "2026-12-22T18:27:08+02:00",
   "snapshot_date": "2026-12-22",
-  "snapshot_time": "12:27",
+  "snapshot_time": "18:27",
   "report_year": 2026,
   "period_start": "2026-01-01",
   "period_end": "2026-12-22",
@@ -16,9 +16,9 @@
  "total": {
   "contracts": 2486,
   "contracts_amount": 149119550.93,
-  "payments": 2710,
-  "payments_amount": 29325537.76,
-  "amount": 178445088.69
+  "payments": 2721,
+  "payments_amount": 29496252.6,
+  "amount": 178615803.53
  },
  "contracts": {
   "contracts": 2486,
@@ -2050,21 +2050,21 @@
   ]
  },
  "payments": {
-  "records": 3451,
-  "valid": 3277,
-  "valid_amount": 226342624.64,
-  "counted": 2710,
-  "amount": 29325537.76,
-  "linked": 567,
-  "linked_amount": 197017086.88,
+  "records": 3465,
+  "valid": 3289,
+  "valid_amount": 226516275.12,
+  "counted": 2721,
+  "amount": 29496252.6,
+  "linked": 568,
+  "linked_amount": 197020022.52,
   "linked_by_method": {
    "database": {
-    "payments": 567,
-    "amount": 197017086.88
+    "payments": 568,
+    "amount": 197020022.52
    }
   },
   "linked_to_report_year": 260,
-  "vat_removed": 1972,
+  "vat_removed": 1983,
   "vat_free": 738,
   "cancellations": 8,
   "positive_cancellations_by_org": {
@@ -2084,8 +2084,8 @@
    }
   ],
   "report_excluded_payroll": {
-   "payments": 164,
-   "amount": 931876.02
+   "payments": 166,
+   "amount": 953066.16
   },
   "by_category": [
    {
@@ -2116,9 +2116,9 @@
     "category": "vegetation",
     "label": "Αντιπυρικές ζώνες, καθαρισμοί, κλαδέματα",
     "rule": "Αντιπυρικές/περιμετρικές ζώνες, αποψιλώσεις, καθαρισμοί, κοπή χόρτων, κλαδέματα, καύσιμη ύλη, δασικοί/αγροτικοί δρόμοι, οικόπεδα.",
-    "payments": 768,
-    "amount": 9748470.75,
-    "bodies": 187
+    "payments": 774,
+    "amount": 9850873.75,
+    "bodies": 189
    },
    {
     "category": "machinery",
@@ -2148,16 +2148,16 @@
     "category": "other",
     "label": "Λοιπές δαπάνες πυροπροστασίας",
     "rule": "Όλα τα υπόλοιπα.",
-    "payments": 610,
-    "amount": 9655273.24,
-    "bodies": 203
+    "payments": 615,
+    "amount": 9723585.08,
+    "bodies": 204
    }
   ],
   "by_org_type": [
    {
     "org_type": "ΔΗΜΟΣ",
-    "payments": 2313,
-    "amount": 25250795.84
+    "payments": 2324,
+    "amount": 25421510.68
    },
    {
     "org_type": "ΑΛΛΟΣ ΦΟΡΕΑΣ",
@@ -2207,9 +2207,9 @@
   ],
   "payroll_bodies": 108,
   "municipal": {
-   "payments": 2313,
-   "amount": 25250795.84,
-   "from_may_1": 1913,
+   "payments": 2324,
+   "amount": 25421510.68,
+   "from_may_1": 1924,
    "payroll": 641,
    "by_month": [
     {
@@ -2269,8 +2269,8 @@
     },
     {
      "month": 12,
-     "payments": 221,
-     "amount": 2207994.62
+     "payments": 232,
+     "amount": 2378709.46
     }
    ]
   },
@@ -2327,10 +2327,10 @@
   "vat_evidence": {
    "equals_with_vat": 154,
    "equals_without_vat": 1,
-   "other": 404
+   "other": 405
   },
-  "subject_refs_not_in_db": 66,
-  "without_beneficiary_vat": 689,
+  "subject_refs_not_in_db": 70,
+  "without_beneficiary_vat": 691,
   "exact_duplicate_groups": 53,
   "exact_duplicates_extra_amount": 430633.98,
   "report_year_contracts_with_linked_payment": 189,
@@ -2338,7 +2338,7 @@
   "finalizations_by_year": {
    "2024": 179,
    "2025": 241,
-   "2026": 3451
+   "2026": 3465
   }
  },
  "municipalities": {
@@ -2348,8 +2348,8 @@
   "contracts": 1075,
   "contracts_amount": 25974534.1,
   "with_payments": 294,
-  "payments": 2584,
-  "payments_amount": 31287996.29,
+  "payments": 2595,
+  "payments_amount": 31458711.13,
   "funded_without_contract": 70,
   "funded_without_contract_or_payment": 10,
   "funding_of_no_trace": 858000.0,
