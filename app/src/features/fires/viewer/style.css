@@ -1,3 +1,4 @@
+@import '../../../siteFrame.css';
 @import '../../../brand.css';
 @import '../../../newsWirePager.css';
 @import '@fontsource/ibm-plex-sans/greek-400.css';
@@ -6,22 +7,31 @@
 @import '@fontsource/ibm-plex-sans/latin-400.css';
 @import '@fontsource/ibm-plex-sans/latin-500.css';
 @import '@fontsource/ibm-plex-sans/latin-600.css';
-@import '@fontsource/ibm-plex-mono/latin-400.css';
-@import '@fontsource/ibm-plex-mono/latin-500.css';
 
-body { margin: 0 }
+/* Keep the viewer's bundled font local to its controls. Registering it under
+   the global family name changes the font used by the shared site footer. */
+@font-face {
+  font-family: "FireWatch Map Mono";
+  font-weight: 400;
+  font-display: swap;
+  src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: "FireWatch Map Mono";
+  font-weight: 500;
+  font-display: swap;
+  src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+}
+
+body {
+  margin: 0;
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
 .firewatch-map, #cc-main {
-  /* Shared names and values from FireWatch's app/src/index.css. */
-  --bg: #efede4;
-  --paper: #f7f5ee;
-  --paper-2: #f1eee5;
-  --ink: #111111;
-  --ink-soft: #4d4d4d;
-  --line: #cfc8bb;
-  --line-strong: #9d9688;
-  --accent: #d3482d;
-  --font-sans: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-mono: "IBM Plex Mono", "IBM Plex Sans", "SFMono-Regular", ui-monospace, Menlo, monospace;
+  --font-mono: "FireWatch Map Mono", "IBM Plex Sans", "SFMono-Regular", ui-monospace, Menlo, monospace;
 }
 .firewatch-map {
   --shadow-paper: 0 12px 36px rgba(17,17,17,.08);
@@ -31,10 +41,11 @@ body { margin: 0 }
   --right: calc(var(--gap) + env(safe-area-inset-right));
   --control: 40px;
   --credit-height: 30px;
-  position: fixed;
-  inset: 0;
+  container: viewer / size;
+  position: relative;
+  min-height: 0;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr);
   color-scheme: light;
   color: var(--ink);
   background: var(--bg);
@@ -42,7 +53,6 @@ body { margin: 0 }
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-.firewatch-map *, .firewatch-map *::before, .firewatch-map *::after { box-sizing: border-box }
 .firewatch-map [hidden] { display: none !important }
 .firewatch-map :is(h1, figure, p) { margin: 0 }
 .firewatch-map a { color: inherit; text-underline-offset: .22em }
@@ -323,7 +333,7 @@ body { margin: 0 }
 #scale::after { display: block; content: ''; width: var(--bar-width); margin: 3px auto 0; height: 6px; border: solid currentColor; border-width: 0 2px 2px; filter: drop-shadow(0 1px 2px #000) }
 .firewatch-map:fullscreen .lucide-maximize, .firewatch-map:not(:fullscreen) .lucide-minimize { display: none }
 .firewatch-map:fullscreen { grid-template-rows: 1fr }
-.firewatch-map:fullscreen :is(.brand, .summary, footer) { display: none }
+.firewatch-map:fullscreen :is(.brand, .summary) { display: none }
 .firewatch-map:fullscreen .navigation { bottom: calc(var(--gap) + env(safe-area-inset-bottom) + 52px) }
 .firewatch-map:fullscreen #scale { bottom: calc(var(--gap) + env(safe-area-inset-bottom)) }
 
@@ -344,28 +354,6 @@ body { margin: 0 }
 #credit-label { text-wrap: balance }
 #sources:hover, .firewatch-map dialog a:hover { color: var(--accent) }
 .firewatch-map:fullscreen #sources { bottom: calc(var(--gap) + env(safe-area-inset-bottom)) }
-
-.firewatch-map .site-footer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  column-gap: 1.25rem;
-  border-top: 1px solid var(--line);
-  padding: 3px var(--right) calc(3px + env(safe-area-inset-bottom)) var(--left);
-  background: var(--bg);
-  color: var(--ink-soft);
-  font: .725rem/1.4 var(--font-mono);
-}
-.site-policies { display: flex; align-items: center; gap: .85rem }
-.firewatch-map .site-footer :is(a, button) {
-  display: inline-flex;
-  align-items: center;
-  min-height: 28px;
-  text-decoration: underline;
-  text-underline-offset: .18em;
-}
-.firewatch-map .site-footer :is(a, button):hover { color: var(--accent) }
 
 .firewatch-map dialog {
   width: min(460px, 92vw);
@@ -403,17 +391,93 @@ body { margin: 0 }
   #layers:has(#layer-toggle[aria-expanded=true]) { right: calc(var(--right) + 52px) }
 }
 @media (max-width: 760px), (max-height: 610px) {
-  .firewatch-map { --gap: 10px; --control: 36px }
-  .firewatch-map .brand { padding: .125rem .42rem }
+  .firewatch-map {
+    --gap: 10px;
+    --control: 36px;
+    --toolbar: rgba(22,28,30,.86);
+    --toolbar-ink: #fffefa;
+    --toolbar-line: #ffffff36;
+    --shade: 13 23 26;
+    --credit-row: calc(var(--credit-height) + 6px);
+    --brand-clearance: calc(var(--top) + var(--brand-logo-width) / 3 + 48px);
+  }
+  /* The fade shares the caption's grid row so it follows wrapped text and the
+     expanded description. The canvas and controls still use the whole figure. */
+  .firewatch-map .map {
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows: minmax(var(--brand-clearance), 1fr) auto var(--credit-row);
+  }
+  .firewatch-map .map::after {
+    content: '';
+    grid-area: 2 / 1 / 4;
+    z-index: 0;
+    margin-top: -65px;
+    pointer-events: none;
+    background: linear-gradient(to top, rgb(var(--shade) / .99), rgb(var(--shade) / .88) 42%,
+      rgb(var(--shade) / .76) calc(100% - 78px), rgb(var(--shade) / .4) calc(100% - 46px), transparent);
+  }
+  .firewatch-map:fullscreen { --credit-row: calc(var(--credit-height) + var(--gap) + env(safe-area-inset-bottom)) }
+  .firewatch-map.unavailable .map::after { display: none }
+  .firewatch-map :is(#places, .brand, .summary, .navigation, #sources, #scale) { z-index: 1 }
+  .firewatch-map .brand, .firewatch-map .summary {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .firewatch-map .brand { padding: 0 }
+  .firewatch-map .brand::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    top: calc(-1 * var(--top));
+    left: calc(-1 * var(--left));
+    width: calc(155% + var(--left));
+    height: calc(150% + var(--top));
+    background: radial-gradient(ellipse 100% 100% at top left, rgb(var(--shade) / .94),
+      rgb(var(--shade) / .8) 55%, rgb(var(--shade) / .6) 72%, transparent);
+  }
+  .firewatch-map:not(.cutaway) :is(.brand, .summary, #sources) {
+    --ink: #fffefa;
+    --ink-soft: #e0e3e3;
+    --line: #ffffff69;
+    --accent: #ff966f;
+    color: var(--ink);
+    text-shadow: 0 1px 3px #0008;
+  }
+  .firewatch-map:not(.cutaway) #country { color: var(--accent) }
+  .firewatch-map:not(.cutaway) .estimate::before { background-color: #f05c32 }
+  .firewatch-map:not(.cutaway) .news-wire__pager {
+    --paper: #14212591;
+    --paper-2: #344449;
+    --line: #ffffff75;
+    background: transparent;
+  }
+  .firewatch-map:not(.cutaway) .news-wire__pager-button + button { border-left: 1px solid var(--line) }
+  .firewatch-map:not(.cutaway) .news-wire__pager-button:disabled { color: #aaa }
   .firewatch-map .viewer-links { font-size: .75rem }
   .firewatch-map .viewer-links a + a { padding-left: .4rem; margin-left: .4rem }
   .firewatch-map .brand .analysis { gap: .25rem; font-size: .68rem }
+  .firewatch-map .navigation, .firewatch-map #layers {
+    background: var(--toolbar);
+    color: var(--toolbar-ink);
+    border: 1px solid var(--toolbar-line);
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .firewatch-map .navigation { bottom: var(--credit-row); gap: 0 }
+  .firewatch-map .navigation .paper { background: transparent; border: 0; box-shadow: none; backdrop-filter: none }
+  .navigation button + button, .firewatch-map .navigation .paper + .paper { border-top: 1px solid var(--toolbar-line) }
+  .firewatch-map .navigation button:hover, #layer-toggle:hover { background: #9e9e9e33; color: inherit }
+  .firewatch-map #north { width: var(--control); --ink: var(--toolbar-ink); --accent: #f05c32 }
   .firewatch-map #layer-toggle { font-size: 0; gap: 0; min-width: 44px; width: 44px; height: 40px; padding: 0; justify-content: center }
   #layer-toggle .lucide-chevron-down { display: none }
-  #layer-toggle { padding-inline: .7rem; font-size: .7rem; gap: .5rem }
   #work-types label { min-height: 34px }
   #layer-list {
     position: absolute;
+    color: var(--ink);
     right: -1px;
     top: calc(100% + 7px);
     width: 274px;
@@ -421,54 +485,62 @@ body { margin: 0 }
     box-shadow: var(--shadow-paper);
     background: var(--paper);
   }
-  .firewatch-map .summary { width: min(335px, calc(100% - var(--left) - var(--right) - 64px)); padding: .75rem .85rem .82rem }
-  .firewatch-map h1 { font-size: clamp(1.18rem, 5.7vw, 1.55rem); margin: .3rem 0 .48rem }
+  .firewatch-map .summary {
+    grid-area: 2 / 1;
+    position: relative;
+    bottom: auto;
+    overflow-y: auto;
+    width: min(335px, calc(100% - var(--left) - var(--right) - 52px));
+    padding: .5rem .625rem .375rem 0;
+  }
+  .firewatch-map h1 { font-size: clamp(1.18rem, 5.7vw, 1.55rem); margin: .2rem 0 .3rem }
   .firewatch-map .meta { font-size: .625rem; gap: .3rem; letter-spacing: .025em }
-  .firewatch-map:not(.cutaway) .fire-date { flex-direction: column; letter-spacing: normal }
-  .firewatch-map:not(.cutaway) #country::after { display: none }
-  #country::after { margin-left: .3rem }
-  .firewatch-map .estimate { font-size: .81rem; gap: .32rem }
+  .firewatch-map .news-wire__pager, .firewatch-map .municipality-profile { margin-top: 0 }
+  .firewatch-map .fire-date { flex-direction: column; row-gap: 0; letter-spacing: normal }
+  #country::after { display: none }
+  .firewatch-map .estimate { font-size: .81rem; gap: 1px .25rem }
   #area { font-size: .93rem }
   .firewatch-map .estimate::before { width: 12px; height: 12px }
   #summary-toggle { top: 0; right: 0; width: 34px; height: 34px }
-  #description { font-size: .85rem; padding-top: .55rem; margin-top: .55rem }
+  #description { font-size: .85rem; padding-top: .35rem; margin-top: .25rem }
   #places span { font-size: 12px }
-  .firewatch-map .navigation { bottom: calc(var(--gap) + 43px) }
-  .firewatch-map .site-footer { font-size: .67rem }
-  #sources { font-size: .625rem; padding-inline: .35rem; gap: .25rem }
+  #sources { bottom: 2px; background: transparent; font-size: .625rem; padding-inline: 0 .35rem; gap: .25rem }
+  #scale { bottom: 5px }
+}
+@media (max-height: 610px) and (orientation: landscape) {
+  .firewatch-map .map::after { mask-image: linear-gradient(to right, #000 310px, transparent 460px) }
 }
 @media (max-width: 760px) and (max-height: 900px), (max-height: 560px) {
   #layer-list { right: 44px; max-width: calc(100vw - var(--left) - var(--right) - 45px) }
 }
 @media (max-width: 380px) {
-  .firewatch-map:not(.cutaway) #period { font-size: .6rem }
+  #period { font-size: .6rem }
   .firewatch-map .summary { width: calc(100% - var(--left) - var(--right) - 50px) }
   .firewatch-map .estimate { font-size: .76rem }
   #area { font-size: .88rem }
 }
 @media (max-height: 560px) {
   .firewatch-map { --gap: 8px; --control: 32px }
-  .firewatch-map .navigation, .firewatch-map:fullscreen .navigation { bottom: 10px; gap: 5px }
+  .firewatch-map .navigation, .firewatch-map:fullscreen .navigation { bottom: 10px }
   #scale, .firewatch-map:fullscreen #scale { right: calc(var(--right) + 54px); bottom: 10px }
-  .firewatch-map .summary { max-width: 276px; padding: .55rem .75rem }
+  .firewatch-map .summary { max-width: 276px }
   .firewatch-map h1 { font-size: 1.25rem }
   #sources { max-width: calc(100% - var(--left) - var(--right) - min(14vw, 105px) - 64px) }
 }
-@media (max-height: 380px) and (orientation: landscape) {
-  /* Keep the profile and the return link reachable on short screens. */
-  .firewatch-map:has(.municipality-profile) { --brand-logo-width: clamp(7rem, 100vw - 360px, 12rem) }
-  .firewatch-map:has(.municipality-profile) .brand { flex-direction: row; align-items: center }
-  .firewatch-map .summary:has(.municipality-profile) {
-    max-width: 335px;
-    max-height: calc(100% - var(--top) - var(--brand-logo-width) / 3 - var(--gap) - var(--credit-height) - 18px);
-    overflow-y: auto;
+/* Use the space left above the footer when its links wrap to another line. */
+@container viewer (max-height: 350px) and (orientation: landscape) {
+  .firewatch-map .map:has(.municipality-profile) {
+    --brand-logo-width: clamp(7rem, 100vw - 360px, 12rem);
+    --brand-clearance: calc(var(--top) + var(--brand-logo-width) / 3 + 12px);
   }
+  .firewatch-map:has(.municipality-profile) .brand { flex-direction: row; align-items: center }
+  .firewatch-map .summary:has(.municipality-profile) { max-width: 335px }
   .firewatch-map h1 { margin-bottom: .2rem }
   .firewatch-map .municipality-profile { min-height: 26px; font-size: .8rem; margin-top: 0 }
 }
-@media (max-height: 340px) {
+@container viewer (max-height: 310px) {
   .firewatch-map .navigation { display: flex; flex-direction: row; align-items: end }
-  #north { margin-right: 2px }
+  .firewatch-map .navigation .paper + .paper { border-top: 0; border-left: 1px solid var(--toolbar-line) }
   #scale { display: none }
 }
 
@@ -476,16 +548,6 @@ body { margin: 0 }
 .unavailable :is(.navigation, #layers, .summary, #scale, #view, #places) { display: none }
 .unavailable #status { align-content: center; gap: .8rem }
 .unavailable #status img { width: min(94%, 900px); max-height: 60vh; object-fit: contain }
-@media (max-width: 700px) {
-  .firewatch-map .site-footer { column-gap: .7rem; font-size: .65rem; text-align: center }
-  .site-policies { gap: .5rem }
-}
-@media (max-width: 559px), (max-width: 700px) and (orientation: portrait) {
-  .firewatch-map .site-footer { flex-direction: column-reverse }
-  .site-policies { width: 100%; justify-content: space-between; gap: .3rem; flex-wrap: wrap }
-  .firewatch-map .site-footer span { font-size: .6rem }
-  .firewatch-map .site-footer span a { min-height: 24px }
-}
 @media (max-width: 370px) {
   .firewatch-map .brand .analysis { font-size: .62rem }
   .firewatch-map .viewer-links a + a { margin-left: .3rem; padding-left: .3rem }

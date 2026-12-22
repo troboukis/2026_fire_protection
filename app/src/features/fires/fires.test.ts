@@ -115,6 +115,15 @@ describe('database wildfire catalogue', () => {
 })
 
 describe('standalone wildfire pages', () => {
+  it.each(['', '/en'])('uses light lettering only on compact full maps in %s', prefix => {
+    const logo = prefix ? 'FireWatch_EN_logo.svg' : 'FireWatch_logo.svg'
+    const model = html(prefix + root)
+    const map = html(prefix + root + '/map')
+    for (const page of [model, map]) expect(page).toContain(`<img data-logo src="/${logo}"`)
+    expect(map).toContain(`media="(max-width: 760px), (max-height: 610px)" srcset="/${logo}#light"`)
+    expect(model).not.toContain('#light')
+  })
+
   it('uses the reported origin even when a different municipality had the most burned land', () => {
     expect(fireOrigin(601665)?.municipality_id).toBe('9144')
     expect(fireOrigin(278643)?.municipality_id).toBe('9132')
@@ -185,12 +194,22 @@ describe('standalone wildfire pages', () => {
     }
   })
 
+  it('uses the app stylesheet without viewer-specific footer styles', () => {
+    const shared = readFileSync(new URL('../../index.css', import.meta.url), 'utf8')
+    const viewer = readFileSync(new URL('viewer/style.css', import.meta.url), 'utf8')
+    const model = readFileSync(new URL('viewer/cutaway/page.css', import.meta.url), 'utf8')
+    for (const css of [shared, viewer]) expect(css).toContain("siteFrame.css'")
+    expect(viewer + model).not.toMatch(/\.site-footer\b|\.site-policies\b/)
+  })
+
   it.each(['', '/en'])('keeps viewer controls inside the map and one FireWatch footer in %s', prefix => {
     for (const path of [prefix + root, prefix + root + '/map']) {
       const page = html(path)
       const figure = page.match(/<figure\b[\s\S]*?<\/figure>/)?.[0]
       const footer = page.match(/<footer\b[\s\S]*?<\/footer>/g)
       expect(footer).toHaveLength(1)
+      expect(page).toMatch(/<\/main>\s*<div class="pyro-app"><footer class="site-footer">/)
+      expect(footer?.[0]).toMatch(/© \d{4} FireWatch · <a [^>]+>Thanasis Troboukis<\/a> · <a [^>]+>[^<]+<\/a> · <a [^>]+>[^<]+<\/a> · <button /)
       expect(footer?.[0]).toContain('id="cookie-preferences"')
       expect(footer?.[0]).not.toMatch(/id="(?:sources|help)"|hreflang=/)
       expect(figure).toMatch(/class="viewer-links">[^]*?<a [^>]*hreflang=/)
@@ -212,6 +231,7 @@ describe('standalone wildfire pages', () => {
       expect(page).toContain(`aria-haspopup="dialog">${prefix ? 'Cookie settings' : 'Ρυθμίσεις cookies'}</button>`)
       const withdrawn = html(path, ['/terms', '/privacy'])
       expect(withdrawn).not.toMatch(/href="(?:\/en)?\/(terms|privacy)"|id="privacy-link"/)
+      expect(withdrawn).toContain('Thanasis Troboukis</a> · <button')
       expect(withdrawn).toContain('id="cookie-preferences"')
     }
     const dialog = cookieConsentTranslation(language).preferencesModal

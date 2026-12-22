@@ -1,5 +1,8 @@
 import { readFile, stat } from 'node:fs/promises'
 import { join } from 'node:path'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import SiteFooter from '../src/components/SiteFooter'
 import placesEl from '../src/i18n/catalogs/places.el.json'
 import placesEn from '../src/i18n/catalogs/places.en.json'
 import procurementEl from '../src/i18n/catalogs/procurement.el.json'
@@ -57,18 +60,27 @@ export function fireViewerHtml(template: string, metadata: PageMetadata, hidden:
   const origin = fireOrigin(scene.id)
   const name = origin?.municipality_name ?? ''
   const text = {
-    ...messages[language], back: places.m_7159784f539f, terms, privacy, cookiePreferences,
+    ...messages[language], back: places.m_7159784f539f,
     profile: places.m_c72dc07ecd86 + (language === 'el' ? ' ' + name : ' · ' + (translatedOrganizationName(name) ?? name)),
     location: scene.title?.[language] ?? messages[language].west, version: scene.version,
     preview: base + scene.image.slice(1), product: scene.title ? 'EFFIS' : 'EMS',
   }
   const paths: Record<string, string> = {
-    home: '/', analysis: STANDALONE_PATH + '/', terms: '/terms', privacy: '/privacy',
+    home: '/', analysis: STANDALONE_PATH + '/',
     municipality: origin ? `/municipalities?municipality=${encodeURIComponent(origin.municipality_id)}` : '',
     peer: path.endsWith('/map') ? path.slice(0, -4) : path + '/map',
     back: path.endsWith('/map') && isPagePublished(path.slice(0, -4), hidden) ? path.slice(0, -4) : '/fires',
     language: path,
   }
+  const footerLink = (path: string, label: string, id?: string) => isPagePublished(path, hidden)
+    ? createElement('a', { href: documentHref(localizeHref(path, language), base), id }, label)
+    : null
+  const footer = renderToStaticMarkup(createElement(SiteFooter, {
+    year: new Date().getFullYear(),
+    terms: footerLink('/terms', terms),
+    privacy: footerLink('/privacy', privacy, 'privacy-link'),
+    cookiePreferences,
+  }))
   const html = template
     .replace('{{firePager}}', `<div class="news-wire__pager" role="group" aria-label="{{fires}}" data-current="${scene.id}" data-published="${publishedIds.join(',')}">
         <button type="button" class="news-wire__pager-button" id="previous-fire" aria-label="${escapeHtml(previous)}" disabled>‹</button>
@@ -76,17 +88,10 @@ export function fireViewerHtml(template: string, metadata: PageMetadata, hidden:
       </div>`)
     .replace('{{placesCredit}}', scene.title
       ? '<p class="notice"><a href="https://www.geonames.org/" target="_blank" rel="noopener">© GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>' : '')
-    .replace('{{siteFooter}}', `<footer class="site-footer">
-        <span>© ${new Date().getFullYear()} FireWatch · <a href="https://troboukis.gr/" target="_blank" rel="noreferrer">Thanasis Troboukis</a></span>
-        <div class="site-policies">
-          <a data-destination="terms">{{terms}}</a>
-          <a data-destination="privacy" id="privacy-link">{{privacy}}</a>
-          <button type="button" id="cookie-preferences" aria-haspopup="dialog">{{cookiePreferences}}</button>
-        </div>
-      </footer>`)
+    .replace('{{siteFooter}}', footer)
     .replace(/{{(\w+)}}/g, (_, key: keyof typeof text) => escapeHtml(text[key]))
     .replace(/WWF Greece/g, language === 'el' ? 'WWF Ελλάς' : 'WWF Greece')
-    .replace('FireWatch_logo.svg', language === 'en' ? 'FireWatch_EN_logo.svg' : 'FireWatch_logo.svg')
+    .replace(/FireWatch_logo\.svg/g, language === 'en' ? 'FireWatch_EN_logo.svg' : 'FireWatch_logo.svg')
     .replace(/<a ([^>]*?)data-destination="(\w+)"([^>]*)>([\s\S]*?)<\/a>/g,
       (_, before, key, after, content) => {
         if (key === 'analysis' && scene.title) return ''

@@ -6,6 +6,7 @@ import LanguageSwitcher from '../routing/LanguageSwitcher'
 import { documentHref, localizeHref, stripLanguagePath } from '../routing/localizedHref'
 import ComponentTag from './ComponentTag'
 import DevViewToggle from './DevViewToggle'
+import SiteFooter from './SiteFooter'
 import { showCookiePreferences } from '../cookieConsent'
 import { supabase } from '../lib/supabase'
 import { useAppI18n } from '../i18n/useAppI18n'
@@ -143,12 +144,13 @@ export default function Layout() {
 
       {published ? <Outlet /> : <main><h1>404</h1></main>}
 
-      <footer className="site-footer">
-        © {latestYear} FireWatch · <a href="https://troboukis.gr/" target="_blank" rel="noreferrer">Thanasis Troboukis</a>
-        {termsPublished && <> · <NavLink to="/terms">{t('navigation:terms')}</NavLink></>}
-        {privacyPublished && <> · <NavLink to="/privacy">{t('navigation:privacy')}</NavLink></>}
-        {' · '}<button type="button" onClick={showCookiePreferences}>{t('navigation:cookiePreferences')}</button>
-      </footer>
+      <SiteFooter
+        year={latestYear}
+        terms={termsPublished && <NavLink to="/terms">{t('navigation:terms')}</NavLink>}
+        privacy={privacyPublished && <NavLink to="/privacy">{t('navigation:privacy')}</NavLink>}
+        cookiePreferences={t('navigation:cookiePreferences')}
+        onCookiePreferences={showCookiePreferences}
+      />
     </div>
   )
 }

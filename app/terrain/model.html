@@ -25,11 +25,11 @@
           <a data-destination="language" title="{{language}}"></a>
         </div>
       </nav>
-      <section id="layers" aria-label="{{layers}}">
-        <button id="layer-toggle" aria-label="{{layers}}" class="paper" aria-expanded="false" aria-controls="layer-list">
+      <section id="layers" class="paper" aria-label="{{layers}}">
+        <button id="layer-toggle" aria-label="{{layers}}" class="panel-title" aria-expanded="false" aria-controls="layer-list">
           <i data-lucide="layers"></i>{{layers}}<i data-lucide="chevron-down"></i>
         </button>
-        <div id="layer-list" class="paper" hidden>
+        <div id="layer-list" hidden>
           <button id="boundary" role="switch" aria-checked="true" aria-label="{{burn}}">
             <img id="burn-key" alt="">
             <span>{{burn}}<small id="product"></small></span>
@@ -86,7 +86,6 @@
         </div>
       </figcaption>
     </figure>
-    {{siteFooter}}
     <dialog id="help-dialog" aria-labelledby="data-title help-title">
       <form method="dialog">
         <h2 id="data-title"><button type="button" id="sources-toggle" aria-expanded="true" aria-controls="data-sources">{{sources}}<i data-lucide="chevron-down"></i></button></h2>
@@ -115,6 +114,7 @@
       <h3>{{keys}}</h3><p>{{keyInfo}}</p>
     </dialog>
   </main>
+  <div class="pyro-app">{{siteFooter}}</div>
   <script type="module" src="/src/features/fires/viewer/cutaway/page.ts"></script>
 </body>
 </html>
