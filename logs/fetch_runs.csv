@@ -997,3 +997,4 @@ run_started_at_athens,fetched_records,rows_added,csv_updated,success,error,error
 2026-12-22 18:02:25 +0200,119,119,True,True,False,NONE
 2026-12-23 12:02:11 +0200,120,120,True,True,False,NONE
 2026-12-23 18:02:22 +0200,0,0,False,False,True,HTTPError: 500 Server Error: Server Error for url: https://diavgeia.gov.gr/luminapi/api/search?q=q%3A%5B%22%CF%80%CF%85%CF%81%CE%BF%CF%80%CF%81%CE%BF%CF%83%CF%84%CE%B1%CF%83%CE%AF%CE%B1%CF%82%22%2C+%22%CF%80%CF%85%CF%81%CE%BF%CF%80%CF%81%CE%BF%CF%83%CF%84%CE%B1%CF%83%CE%AF%CE%B5%CF%82%22%2C+%22%CF%80%CF%85%CF%81%CE%BF%CF%80%CF%81%CE%BF%CF%83%CF%84%CE%B1%CF%83%CE%B9%CF%8E%CE%BD%22%2C+%22%CE%B1%CF%80%CE%BF%CF%88%CE%AF%CE%BB%CF%89%CF%83%CE%B7%22%2C+%22%CE%B1%CF%80%CE%BF%CF%88%CE%AF%CE%BB%CF%89%CF%83%CE%B7%CF%82%22%5D&sort=recent&size=100&page=1&fq=submissionTimestamp%3A%5BDT%282026-12-23T12%3A03%3A52%29+TO+DT%282026-12-23T23%3A59%3A59%29%5D
+2026-12-24 12:02:28 +0200,189,189,True,True,False,NONE
