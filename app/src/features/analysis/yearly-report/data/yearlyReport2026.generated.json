@@ -1,48 +1,48 @@
 {
  "meta": {
-  "built_at": "2026-12-25T00:46:04+00:00",
-  "database_now": "2026-12-25T00:45:44.190828+00:00",
-  "snapshot_at": "2026-12-25T02:45:43+02:00",
+  "built_at": "2026-12-25T10:23:17+00:00",
+  "database_now": "2026-12-25T10:23:13.881394+00:00",
+  "snapshot_at": "2026-12-25T12:23:13+02:00",
   "snapshot_date": "2026-12-25",
-  "snapshot_time": "02:45",
+  "snapshot_time": "12:23",
   "report_year": 2026,
   "period_start": "2026-01-01",
   "period_end": "2026-12-25",
   "year_complete": false,
-  "latest_contract_signed": "2026-12-23",
+  "latest_contract_signed": "2026-12-24",
   "latest_payment_published": "2026-12-24",
   "vat_rate": 0.24
  },
  "total": {
-  "contracts": 2497,
-  "contracts_amount": 149391252.49,
+  "contracts": 2502,
+  "contracts_amount": 149393699.93,
   "payments": 2759,
   "payments_amount": 29843473.81,
-  "amount": 179234726.3
+  "amount": 179237173.74
  },
  "contracts": {
-  "contracts": 2497,
-  "amount": 149391252.49,
+  "contracts": 2502,
+  "amount": 149393699.93,
   "contract_types": [
    {
     "label": "Υπηρεσίες",
-    "count": 1909,
-    "amount": 56016297.85,
-    "share_amount_pct": 37.5,
-    "share_count_pct": 76.45
+    "count": 1911,
+    "amount": 56034467.85,
+    "share_amount_pct": 37.51,
+    "share_count_pct": 76.38
    },
    {
     "label": "Προμήθειες",
-    "count": 457,
-    "amount": 19148125.89,
-    "share_amount_pct": 12.82,
-    "share_count_pct": 18.3
+    "count": 460,
+    "amount": 19161359.28,
+    "share_amount_pct": 12.83,
+    "share_count_pct": 18.39
    },
    {
     "label": "Έργα",
     "count": 96,
-    "amount": 72988574.75,
-    "share_amount_pct": 48.86,
+    "amount": 72959618.8,
+    "share_amount_pct": 48.84,
     "share_count_pct": 3.84
    },
    {
@@ -56,24 +56,24 @@
   "procedures": [
    {
     "label": "Απευθείας Ανάθεση",
-    "count": 1842,
-    "amount": 90339875.94,
-    "share_amount_pct": 60.47,
-    "share_count_pct": 73.77
+    "count": 1845,
+    "amount": 90324153.38,
+    "share_amount_pct": 60.46,
+    "share_count_pct": 73.74
    },
    {
     "label": "Ανοιχτή Διαδικασία",
     "count": 151,
     "amount": 35956510.57,
     "share_amount_pct": 24.07,
-    "share_count_pct": 6.05
+    "share_count_pct": 6.04
    },
    {
     "label": "Διαπραγμάτευση",
-    "count": 458,
-    "amount": 13909206.0,
-    "share_amount_pct": 9.31,
-    "share_count_pct": 18.34
+    "count": 460,
+    "amount": 13927376.0,
+    "share_amount_pct": 9.32,
+    "share_count_pct": 18.39
    },
    {
     "label": "Άλλη",
@@ -92,9 +92,9 @@
    },
    {
     "authority": "ΥΠΟΥΡΓΕΙΟ ΕΘΝΙΚΗΣ ΑΜΥΝΑΣ",
-    "contracts": 213,
-    "amount": 12314481.91,
-    "share_pct": 8.24
+    "contracts": 214,
+    "amount": 12317881.91,
+    "share_pct": 8.25
    },
    {
     "authority": "ΠΕΡΙΦΕΡΕΙΑ ΑΤΤΙΚΗΣ",
@@ -137,39 +137,39 @@
    {
     "cpv": "Υπηρεσίες εκκαθάρισης από αγριόχορτα",
     "contracts": 625,
-    "share_contracts_pct": 25.03
+    "share_contracts_pct": 24.98
    },
    {
     "cpv": "Οχήματα για τις υπηρεσίες εκτάκτου ανάγκης",
     "contracts": 378,
-    "share_contracts_pct": 15.14
+    "share_contracts_pct": 15.11
    },
    {
     "cpv": "Εργασίες πυροπροστασίας",
     "contracts": 258,
-    "share_contracts_pct": 10.33
+    "share_contracts_pct": 10.31
    },
    {
     "cpv": "Πυροσβεστικός εξοπλισμός",
-    "contracts": 248,
-    "share_contracts_pct": 9.93
+    "contracts": 250,
+    "share_contracts_pct": 9.99
    },
    {
     "cpv": "Κλάδεμα δένδρων και θάμνων",
     "contracts": 212,
-    "share_contracts_pct": 8.49
+    "share_contracts_pct": 8.47
    }
   ],
   "by_group": [
    {
     "group": "Υπουργεία",
-    "contracts": 548,
-    "amount": 90884857.0
+    "contracts": 549,
+    "amount": 90859301.05
    },
    {
     "group": "Δήμοι",
-    "contracts": 1084,
-    "amount": 26186660.66
+    "contracts": 1088,
+    "amount": 26214664.05
    },
    {
     "group": "Περιφέρειες",
@@ -183,23 +183,23 @@
    }
   ],
   "direct_awards": {
-   "count": 1842,
-   "amount": 90339875.94,
+   "count": 1845,
+   "amount": 90324153.38,
    "median": 12000.0,
-   "up_to_30k": 1782,
-   "from_25k_to_30k": 342,
+   "up_to_30k": 1786,
+   "from_25k_to_30k": 343,
    "from_20k_to_25k": 122,
-   "above_30k": 60,
+   "above_30k": 59,
    "bins": [
     {
      "lo": 0,
      "hi": 5000,
-     "count": 420
+     "count": 422
     },
     {
      "lo": 5000,
      "hi": 10000,
-     "count": 396
+     "count": 397
     },
     {
      "lo": 10000,
@@ -219,7 +219,7 @@
     {
      "lo": 25000,
      "hi": 30000,
-     "count": 342
+     "count": 343
     },
     {
      "lo": 30000,
@@ -249,7 +249,7 @@
     {
      "lo": 55000,
      "hi": 60000,
-     "count": 12
+     "count": 11
     },
     {
      "lo": 60000,
@@ -848,18 +848,18 @@
   },
   {
    "year": 2026,
-   "contracts": 2497,
-   "amount": 149391252.49,
+   "contracts": 2502,
+   "amount": 149393699.93,
    "by_group": [
     {
      "group": "Υπουργεία",
-     "contracts": 548,
-     "amount": 90884857.0
+     "contracts": 549,
+     "amount": 90859301.05
     },
     {
      "group": "Δήμοι",
-     "contracts": 1084,
-     "amount": 26186660.66
+     "contracts": 1088,
+     "amount": 26214664.05
     },
     {
      "group": "Περιφέρειες",
@@ -888,14 +888,14 @@
     {
      "class": "Χωρίς σαφή κατάταξη",
      "code": 2,
-     "contracts": 339,
-     "amount": 21246709.58
+     "contracts": 338,
+     "amount": 21189109.59
     },
     {
      "class": "Χωρίς ταξινόμηση ακόμη",
      "code": null,
-     "contracts": 566,
-     "amount": 16110491.34
+     "contracts": 572,
+     "amount": 16170538.77
     }
    ]
   }
@@ -1004,16 +1004,16 @@
   {
    "class": "Χωρίς σαφή κατάταξη",
    "code": 2,
-   "contracts": 339,
-   "amount": 21246709.58,
-   "share_amount_pct": 14.22
+   "contracts": 338,
+   "amount": 21189109.59,
+   "share_amount_pct": 14.18
   },
   {
    "class": "Χωρίς ταξινόμηση ακόμη",
    "code": null,
-   "contracts": 566,
-   "amount": 16110491.34,
-   "share_amount_pct": 10.78
+   "contracts": 572,
+   "amount": 16170538.77,
+   "share_amount_pct": 10.82
   }
  ],
  "timing": [
@@ -1610,11 +1610,11 @@
   {
    "year": 2026,
    "scope": "all",
-   "contracts": 2497,
-   "amount": 149391252.49,
+   "contracts": 2502,
+   "amount": 149393699.93,
    "before_may_contracts": 333,
    "before_may_amount": 85082864.75,
-   "may_to_august_contracts": 1500,
+   "may_to_august_contracts": 1499,
    "by_month": [
     {
      "month": 1,
@@ -1642,7 +1642,7 @@
     },
     {
      "month": 7,
-     "contracts": 478
+     "contracts": 477
     },
     {
      "month": 8,
@@ -1662,15 +1662,15 @@
     },
     {
      "month": 12,
-     "contracts": 128
+     "contracts": 134
     }
    ]
   },
   {
    "year": 2026,
    "scope": "municipal",
-   "contracts": 1084,
-   "amount": 26186660.66,
+   "contracts": 1088,
+   "amount": 26214664.05,
    "before_may_contracts": 134,
    "before_may_amount": 6748776.28,
    "may_to_august_contracts": 624,
@@ -1721,7 +1721,7 @@
     },
     {
      "month": 12,
-     "contracts": 73
+     "contracts": 77
     }
    ]
   },
@@ -1904,7 +1904,7 @@
   }
  ],
  "contractors": {
-  "distinct": 1400,
+  "distinct": 1404,
   "top10_share_pct": 33.59,
   "top10": [
    {
@@ -2334,7 +2334,7 @@
   "exact_duplicate_groups": 54,
   "exact_duplicates_extra_amount": 435151.93,
   "report_year_contracts_with_linked_payment": 193,
-  "report_year_contracts_with_linked_payment_value_pct": 42.85,
+  "report_year_contracts_with_linked_payment_value_pct": 42.83,
   "finalizations_by_year": {
    "2024": 179,
    "2025": 241,
@@ -2345,8 +2345,8 @@
   "funded": 325,
   "funding_total": 47500000.0,
   "with_contracts": 256,
-  "contracts": 1084,
-  "contracts_amount": 26186660.66,
+  "contracts": 1088,
+  "contracts_amount": 26214664.05,
   "with_payments": 294,
   "payments": 2631,
   "payments_amount": 31822478.12,
@@ -2631,8 +2631,8 @@
    "ypen_amount": 63755225.5
   },
   "municipal_timing": {
-   "contracts": 1084,
-   "from_may_1": 950
+   "contracts": 1088,
+   "from_may_1": 954
   },
   "first_half": {
    "2024": 193095690.47,
@@ -2653,7 +2653,7 @@
   "civil_protection_ministry_payments": 8
  },
  "dataQuality": {
-  "superseded_or_duplicate_report_year_contract_rows": 101,
+  "superseded_or_duplicate_report_year_contract_rows": 102,
   "scope_excluded_contracts": [
    {
     "reference_number": "26SYMV018999204",
