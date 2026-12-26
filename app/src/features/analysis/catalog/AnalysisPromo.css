@@ -10,7 +10,6 @@
   min-width: 0;
   padding: .55rem clamp(.8rem, 2vw, 1.5rem) .85rem;
   border: 1px solid var(--line-strong);
-  border-top: 3px solid var(--accent);
   background-color: #ece8dc;
   background-image:
     linear-gradient(rgb(17 17 17 / 6%) 1px, transparent 1px),

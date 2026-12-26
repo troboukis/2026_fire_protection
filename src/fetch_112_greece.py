@@ -277,7 +277,7 @@ def extract_112_instructions(client: OpenAI, text: str) -> dict[str, Any]:
 {text}
 """.strip()
     response = client.responses.create(
-        model="gpt-5-mini",
+        model="gpt-6.1-terra",
         input=prompt,
         text={
             "format": {

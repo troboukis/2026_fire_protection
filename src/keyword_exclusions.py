@@ -6,6 +6,11 @@ import unicodedata
 
 MAX_INTERVENING_WORDS = 2
 
+# Filter incoming records from both sources without pruning stored contracts.
+INGEST_ONLY_KEYWORDS: dict[str, int] = {
+    "πυροπροστασ κτιρι": 2,
+}
+
 
 # Common exclusions for both sources, without equivalent case/accent spellings.
 # Each value is the maximum intervening words between consecutive word prefixes.
@@ -49,6 +54,7 @@ DEFAULT_EXCLUDE_KEYWORDS: dict[str, int] = {
     "ντανιελ": 2,
     "προμηθ τοποθετ πυροσβεστικ φωλ": 2,
     "πυροπροστασ κτιριακ εγκαταστασ": 2,
+    **INGEST_ONLY_KEYWORDS,
     # Former KIMDIS additions: no intervening words.
     "νοσοκομειο": 0,
     "σχολ": 0,

@@ -45,7 +45,12 @@ from src.diavgeia_contract_evidence import ContractEvidence, load_contract_evide
 from src.diavgeia_contract_links import CONTRACT_DIAVGEIA_LINKS_SELECT
 from src.diavgeia_relevance_rules import is_confirmed_irrelevant_decision
 from src.filter_relevance import parse_saved_boolean
-from src.keyword_exclusions import DEFAULT_EXCLUDE_KEYWORDS, keyword_max_intervening_words, text_has_exclusion
+from src.keyword_exclusions import (
+    DEFAULT_EXCLUDE_KEYWORDS,
+    INGEST_ONLY_KEYWORDS,
+    keyword_max_intervening_words,
+    text_has_exclusion,
+)
 from src.kimdis_relevance_rules import is_confirmed_irrelevant_procurement
 from src.organization_exclusions import record_has_hospital_organization
 from src.gemi_api_extract import get_gemi_number_by_afm, normalize_afm
@@ -1799,13 +1804,15 @@ def _normalize_keyword_tokens_for_sql(keyword: str) -> list[str]:
 
 
 def prune_excluded_procurements(cur, conn, keywords: Iterable[str], dry_run: bool) -> int:
-    """Delete procurement rows whose title or short_descriptions match any exclude keyword.
+    """Delete procurement rows matching an exclusion eligible for historical cleanup.
 
     Keywords match only at token starts. For example, "ΕΠΑΛ" matches "ΕΠΑΛ"
     and "ΕΠΑΛείου", but not "Δ.Ε. ΠΑΛΑΙΡΟΥ".
     """
-    prepared = [_normalize_keyword_tokens_for_sql(k) for k in keywords if k.strip()]
-    prepared = list(dict.fromkeys(tuple(tokens) for tokens in prepared if tokens))  # dedupe, preserve order
+    normalized = (_normalize_keyword_tokens_for_sql(k) for k in keywords if k.strip())
+    prepared = dict.fromkeys(
+        tuple(tokens) for tokens in normalized if tokens and " ".join(tokens) not in INGEST_ONLY_KEYWORDS
+    )
     if not prepared:
         return 0
 

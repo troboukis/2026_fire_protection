@@ -63,7 +63,7 @@ def test_collectors_and_loader_use_the_same_keyword_policy(collector):
         ("Σύστημα πυρανίχνευσης δασών", "ΔΗΜΟΣ Χ", False),
         ("Ευφυές σύστημα έγκαιρης πυρανίχνευσης", "ΔΗΜΟΣ Χ", False),
         ("Συντήρηση πυροσβεστήρων δημοτικών κτιρίων", "ΔΗΜΟΣ Χ", True),
-        ("Μελέτη ενεργητικής πυροπροστασίας κτιρίου", "ΔΗΜΟΣ Χ", False),
+        ("Μελέτη ενεργητικής πυροπροστασίας κτιρίου", "ΔΗΜΟΣ Χ", True),
         ("Συντήρηση αντιπυρικών ζωνών", "ΔΗΜΟΣ Χ", False),
         ("Συντήρηση χώρων πρασίνου", "ΔΗΜΟΣ Χ", True),
         ("Συντήρηση κοινόχρηστων χώρων πρασίνου", "ΔΗΜΟΣ Χ", False),
@@ -84,6 +84,7 @@ def test_kimdis_and_persisted_diavgeia_agree(collector, subject, organization, e
 
 
 @pytest.mark.parametrize("text", [
+    "Υλοποίηση των υποχρεωτικών μέτρων και μέσων Πυροπροστασίας στο κτίριο του Υπουργείου",
     "Πυροπροστασία γυμνασίου", "Πυροπροστασία λυκείου", "Νηπιαγωγείου",
     "Δημοτικό σχολείο", "Θεατρικής σκηνής", "Πανεπιστημιακές εγκαταστάσεις",
     "Προμήθεια πυροσβεστήρων πολιτικής προστασίας", "ΓΝΘ", "Γ.Ν.Θ.",
@@ -209,6 +210,10 @@ def test_payroll_report_rule_does_not_exclude_collection_or_ingestion(monkeypatc
     assert stats["rows_relevant"] == 1
 
 
+def test_building_rule_alone_does_not_query_or_prune_existing_contracts():
+    assert loader.prune_excluded_procurements(None, None, ["ΠΥΡΟΠΡΟΣΤΑΣ ΚΤΊΡΙ"], dry_run=True) == 0
+
+
 def test_sql_keyword_filter_reads_each_phrases_gap_without_database_access():
     class CaptureCursor:
         def __init__(self):
@@ -222,15 +227,18 @@ def test_sql_keyword_filter_reads_each_phrases_gap_without_database_access():
 
     cursor = CaptureCursor()
     assert loader.prune_excluded_procurements(
-        cursor, None, ["ΣΥΝΤΉΡΗΣΗ ΧΏΡΩΝ ΠΡΑΣΊΝΟΥ", "πιστοποιητικ πυρασφαλ"], dry_run=True
+        cursor, None, ["ΣΥΝΤΉΡΗΣΗ ΧΏΡΩΝ ΠΡΑΣΊΝΟΥ", "πιστοποιητικ πυρασφαλ", "πυροπροστασ κτιρι"], dry_run=True
     ) == 0
     patterns = cursor.calls[-1][1]
+    assert len(patterns) == 4  # Two pre-existing rules, each applied to two columns.
+    assert not any("κτιρι" in pattern for pattern in patterns)
     assert "{0,0}" in patterns[0]
     assert "{0,2}" in patterns[2]
     assert all(statement.lstrip().startswith("SELECT") for statement, _ in cursor.calls)
 
 
 @pytest.mark.parametrize("excluded_fields", [
+    {"title": "ΟΙΚ & ΗΜ εργασίες Πυροπροστασίας κτίριο ΥΠΥΜΕ Βατάτζη 37"},
     {"title": "Πυροπροστασία γυμνασίου"},
     {"shortDescriptions": "Προμήθεια πυροσβεστήρων"},
     {"organization_value": "ΠΑΝΕΠΙΣΤΗΜΙΟ Χ"},
@@ -261,12 +269,13 @@ def test_main_keeps_cpv_and_payment_with_their_contract_after_exclusion(monkeypa
         raw=raw,
         diav=pd.DataFrame([
             {"ada": "KEEP", "subject": "Συντήρηση αντιπυρικών ζωνών", "org_name_clean": "ΔΗΜΟΣ Χ"},
+            {"ada": "ΨΚΗΕ465ΧΘΞ-Χ9Λ", "subject": "Μέτρα Πυροπροστασίας στο κτίριο του Υπουργείου επί της οδού Βατάτζη 37", "org_name_clean": "ΥΠΟΔΟΜΩΝ ΚΑΙ ΜΕΤΑΦΟΡΩΝ"},
             {"ada": "DROP-TITLE", "subject": "Πυροπροστασία γυμνασίου", "org_name_clean": "ΔΗΜΟΣ Χ"},
             {"ada": "DROP-ORG", "subject": "Πυροπροστασία", "org_name_clean": "ΠΑΝΕΠΙΣΤΗΜΙΟ Χ"},
             {"ada": "DROP-HOSPITAL", "subject": "Πυροπροστασία", "org_name_clean": "Γ.Ν. Χ"},
             {"ada": "KEEP-PAYROLL", "subject": "Μισθοδοσία υπαλλήλων", "org_name_clean": "ΠΟΛΙΤΙΚΗΣ ΠΡΟΣΤΑΣΙΑΣ"},
             {"ada": "KEEP-SUBJECTLESS", "subject": "", "description": "Μισθοδοσία υπαλλήλων", "org_name_clean": "ΔΗΜΟΣ Χ"},
-        ]),
+        ]).assign(is_relevant=True),
         fire=pd.DataFrame(), fund=pd.DataFrame(),
         org_map=pd.DataFrame(), region_map=pd.DataFrame(),
         expanded_map=pd.DataFrame(columns=["source_entity_type"]),
@@ -310,10 +319,11 @@ def test_main_keeps_cpv_and_payment_with_their_contract_after_exclusion(monkeypa
                 batches[table] = list(rows)
 
     monkeypatch.setattr("sys.argv", [
-        "stage2_load_erd.py", "--tables", "procurement,cpv,payment",
+        "stage2_load_erd.py", "--tables", "procurement,cpv,payment,diavgeia",
         "--skip-prune-excluded-procurements",
     ])
     monkeypatch.setattr(loader, "read_csvs", lambda **kwargs: bundle)
+    monkeypatch.setattr(loader, "load_contract_evidence", lambda cursor: loader.ContractEvidence())
     monkeypatch.setattr(loader, "resolve_database_url", lambda value: "memory")
     monkeypatch.setattr(loader.psycopg2, "connect", lambda value: MemoryConnection())
     monkeypatch.setattr(loader.psycopg2.extras, "execute_batch", capture_batch)

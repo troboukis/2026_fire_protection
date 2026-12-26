@@ -582,7 +582,7 @@ class Document:
             print(f"[OPENAI] sending chunk for pages={chunk_pages}")
     
         response = client.responses.create(
-            model="gpt-5-mini",
+            model="gpt-6.1-terra",
             input=prompt,
             text={
                 "format": {
