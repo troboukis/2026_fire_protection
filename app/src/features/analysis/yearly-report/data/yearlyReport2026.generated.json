@@ -1,13 +1,13 @@
 {
  "meta": {
-  "built_at": "2026-12-28T16:23:02+00:00",
-  "database_now": "2026-12-28T16:22:58.378876+00:00",
-  "snapshot_at": "2026-12-28T18:22:57+02:00",
-  "snapshot_date": "2026-12-28",
-  "snapshot_time": "18:22",
+  "built_at": "2026-12-29T03:14:45+00:00",
+  "database_now": "2026-12-29T03:14:30.013545+00:00",
+  "snapshot_at": "2026-12-29T05:14:29+02:00",
+  "snapshot_date": "2026-12-29",
+  "snapshot_time": "05:14",
   "report_year": 2026,
   "period_start": "2026-01-01",
-  "period_end": "2026-12-28",
+  "period_end": "2026-12-29",
   "year_complete": false,
   "latest_contract_signed": "2026-12-24",
   "latest_payment_published": "2026-12-28",
@@ -795,18 +795,18 @@
   },
   {
    "year": 2025,
-   "contracts": 2452,
-   "amount": 308619693.31,
+   "contracts": 2457,
+   "amount": 308721607.28,
    "by_group": [
     {
      "group": "Υπουργεία",
-     "contracts": 403,
-     "amount": 208184986.82
+     "contracts": 404,
+     "amount": 208202681.07
     },
     {
      "group": "Δήμοι",
-     "contracts": 1143,
-     "amount": 38227005.97
+     "contracts": 1147,
+     "amount": 38311225.69
     },
     {
      "group": "Περιφέρειες",
@@ -829,14 +829,14 @@
     {
      "class": "Πρόληψη",
      "code": 1,
-     "contracts": 1367,
-     "amount": 222372873.74
+     "contracts": 1371,
+     "amount": 222457093.46
     },
     {
      "class": "Χωρίς σαφή κατάταξη",
      "code": 2,
-     "contracts": 475,
-     "amount": 36401955.56
+     "contracts": 476,
+     "amount": 36419649.81
     },
     {
      "class": "Χωρίς ταξινόμηση ακόμη",
@@ -904,11 +904,11 @@
   "largest_decreases": [
    {
     "authority": "ΥΠΟΥΡΓΕΙΟ ΠΕΡΙΒΑΛΛΟΝΤΟΣ ΚΑΙ ΕΝΕΡΓΕΙΑΣ",
-    "contracts_previous": 90,
+    "contracts_previous": 91,
     "contracts_current": 96,
-    "amount_previous": 153436042.79,
+    "amount_previous": 153453737.04,
     "amount_current": 67658692.59,
-    "change": -85777350.2
+    "change": -85795044.45
    },
    {
     "authority": "ΥΠΟΥΡΓΕΙΟ ΚΛΙΜΑΤΙΚΗΣ ΚΡΙΣΗΣ ΚΑΙ ΠΟΛΙΤΙΚΗΣ ΠΡΟΣΤΑΣΙΑΣ",
