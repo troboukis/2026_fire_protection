@@ -1,13 +1,17 @@
 {
   "sources": {
     "kathimerini": {
-      "url": "https://www.kathimerini.gr/economy/local/564681448/elliniko-epifylaktiki-i-lamda-gia-tin-protasi-piniataro/",
-      "title": "Ελληνικό: Επιφυλακτική η Lamda για την πρόταση Πινιατάρο",
-      "normalized_title": "ΕΛΛΗΝΙΚΟ: ΕΠΙΦΥΛΑΚΤΙΚΗ Η LAMDA ΓΙΑ ΤΗΝ ΠΡΟΤΑΣΗ ΠΙΝΙΑΤΑΡΟ",
+      "url": "https://www.kathimerini.gr/society/564681962/isap-ptosi-atomoy-stis-grammes-toy-trenoy-ektos-leitoyrgias-exi-stathmoi/",
+      "title": "ΗΣΑΠ: Πτώση ατόμου στις γραμμές του τρένου – Εκτός λειτουργίας έξι σταθμοί",
+      "normalized_title": "ΗΣΑΠ: ΠΤΩΣΗ ΑΤΟΜΟΥ ΣΤΙΣ ΓΡΑΜΜΕΣ ΤΟΥ ΤΡΕΝΟΥ – ΕΚΤΟΣ ΛΕΙΤΟΥΡΓΙΑΣ ΕΞΙ ΣΤΑΘΜΟΙ",
       "seen_urls": [
-        "https://www.kathimerini.gr/economy/local/564681448/elliniko-epifylaktiki-i-lamda-gia-tin-protasi-piniataro/"
+        "https://www.kathimerini.gr/society/564681962/isap-ptosi-atomoy-stis-grammes-toy-trenoy-ektos-leitoyrgias-exi-stathmoi/",
+        "https://www.kathimerini.gr/economy/international/564681481/i-moscha-strefetai-se-nees-agores-gia-to-lng/",
+        "https://www.kathimerini.gr/economy/564681541/avana-karakas-opos-kievo-taipei/",
+        "https://www.kathimerini.gr/society/564681926/anavyssos-epeisodiaki-katadioxi-anilikoy-odigoy-choris-diploma-prosekroyse-se-nisida-kai-synelifthi/",
+        "https://www.kathimerini.gr/world/564681941/yemeni-stoys-28-oi-nekroi-apo-saoydaraviki-aeroporiki-epidromi-sti-moka/"
       ],
-      "seen_at_utc": "2026-12-29T10:30:14.789849+00:00"
+      "seen_at_utc": "2026-12-29T10:51:41.168220+00:00"
     },
     "news247": {
       "url": "https://www.news247.gr/politiki/androulakis-oi-epta-desmefseis-tou-pasok-gia-tis-mikromesaies-epixeiriseis/",
@@ -1259,86 +1263,34 @@
       "seen_at_utc": "2026-07-13T16:41:36.396004+00:00"
     },
     "protothema": {
-      "url": "https://www.protothema.gr/greece/article/1934589/dorea-tessaron-thorakismenon-skopion-ston-evro-me-apofasi-tou-konstadinou-tasoula/?utm_source=rss",
-      "title": "Δωρεά τεσσάρων θωρακισμένων σκοπιών στον Έβρο με απόφαση του Κωνσταντίνου Τασούλα",
-      "normalized_title": "ΔΩΡΕΑ ΤΕΣΣΑΡΩΝ ΘΩΡΑΚΙΣΜΕΝΩΝ ΣΚΟΠΙΩΝ ΣΤΟΝ ΕΒΡΟ ΜΕ ΑΠΟΦΑΣΗ ΤΟΥ ΚΩΝΣΤΑΝΤΙΝΟΥ ΤΑΣΟΥΛΑ",
+      "url": "https://www.protothema.gr/greece/article/1934608/zefuri-sunelifthi-42hronos-pou-epiheirise-na-listepsei-duo-odigous-taxi-mesa-se-liges-ores/?utm_source=rss",
+      "title": "Ζεφύρι: Συνελήφθη 42χρονος που επιχείρησε να ληστέψει δύο οδηγούς ταξί μέσα σε λίγες ώρες",
+      "normalized_title": "ΖΕΦΥΡΙ: ΣΥΝΕΛΗΦΘΗ 42ΧΡΟΝΟΣ ΠΟΥ ΕΠΙΧΕΙΡΗΣΕ ΝΑ ΛΗΣΤΕΨΕΙ ΔΥΟ ΟΔΗΓΟΥΣ ΤΑΞΙ ΜΕΣΑ ΣΕ ΛΙΓΕΣ ΩΡΕΣ",
       "seen_urls": [
-        "https://www.protothema.gr/greece/article/1934589/dorea-tessaron-thorakismenon-skopion-ston-evro-me-apofasi-tou-konstadinou-tasoula/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934586/ptosi-atomou-stis-grammes-tou-isap-ston-agio-eleutherio-kleistoi-exi-stathmoi/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934583/fusiko-aerio-kai-alphan-bank-mia-nea-drasi-pou-parehei-megaluteri-exoikonomisi-gia-to-spiti-kai-tin-epiheirisi/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934573/heiropedes-sti-thessaloniki-gia-48hrono-roumano-pou-eihe-katadikastei-gia-viasmo-ston-kanada/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934563/euvoia-40hronos-vrethike-nekros-mesa-stin-epiheirisi-tou-stin-agia-anna/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934540/to-peristeri-etoimazetai-na-spasei-to-rekor-me-vasilopita-92000-kommation-tha-hrisimopoiithoun-7500-auga/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934531/ston-horo-ton-rihter-kasos-kai-kriti-108-seismikes-doniseis-mesa-se-48-ores/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934526/epeisodiaki-katadioxi-autokinitou-stin-anavusso-17hronos-horis-diploma-prosekrouse-se-diahoristiki-nisida-duo-sullipseis/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934516/sunelifthi-50hronos-drapetis-fulakon-sti-thessaloniki-eihe-stin-katohi-tou-mahairi/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934510/purgos-apateones-estisan-tilefoniki-pagida-se-11hrono-ton-epeisan-na-tous-dosei-300000-se-hrimata-kai-kosmimata/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934493/proeklogiki-trohia-ekpa-stis-18-fevrouariou-oi-kalpes-gia-ti-nea-dioikisi-diekdikei-deuteri-thiteia-o-gerasimos-siasos/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934458/pagideutikan-kai-apomakrunthikan-10-agriogourouna-sto-neo-voutza-diafonies-apo-filozoiki-organosi/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934456/koukouvagia-tou-eidous-tuto-metaferthike-apo-tin-ko-stin-anima-me-katagma-sto-ftero-oi-pagides-pou-apeiloun-to-eidos/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934447/epeisodiaki-sullipsi-roumanas-sti-rodo-dagose-astunomiko-prospathise-na-vgei-apo-to-en-kinisei-peripoliko/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934437/gripi-i-fetini-exarsi-einai-idi-35-fores-ishuroteri-apo-perusi-ti-anisuhei-tous-eidikous/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934435/andras-autopurpolithike-sto-aigaleo-parelifthi-apo-asthenoforo-tou-ekav-ehodas-tis-aisthiseis-tou/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934433/sunagermos-gia-ta-apothemata-aimatos-oi-ioseis-apodekatisan-tous-aimodotes-duskolo-to-epomeno-dimino/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934417/i-tourkia-diekdikei-enaerio-horo-sta-katehomena-akomi-kai-enadi-tou-oie/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934413/me-ilio-kai-anodo-tis-thermokrasias-apohairetame-to-2026-protohronia-me-notiades-kai-vrohes-i-prognosi-tsatrafullia/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934410/theologos-kai-daimonologos-sto-edolio-gia-apati-52500-ta-lusimata-mageias-oi-nekroi-daimones-kai-oi-apeiles/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934404/fotia-se-diamerisma-4ou-orofou-sti-thessaloniki-epiheirisi-purosvestikis-kai-ekav-gia-ton-ilikiomeno-enoiko-tou/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934401/gen-free-greece-i-ellada-etoimazetai-gia-ton-kofti-sta-social-media-gia-tous-15arides-kleidi-to-etos-gennisis/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934372/vrethikan-pano-apo-59-kila-kokainis-mesa-se-adallaktika-autokiniton-se-apothiki-tou-el-venizelos/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934358/eihan-stisei-paranomo-kazino-me-27-upologistes-sti-thessaloniki-allazan-tis-othones-gia-na-xegeloun-tin-elas/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934341/georgiadis-epanerhetai-mehri-neoteras-i-upohreotiki-hrisi-tis-maskas-gia-na-ehoume-ti-dipli-epidimia-upo-elegho/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934315/parasursi-duo-pezon-apo-mihani-sta-patisia-dushereia-stin-kukloforia/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934307/sugedrosi-tou-kke-exo-apo-tin-amerikaniki-presveia-kata-ton-pligmaton-stin-kouva-deite-video-kai-fotografies/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934301/agria-subloki-metaxu-7-atomon-sto-kedro-tis-patras-tous-anazita-i-elas/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934300/odigia-tou-upourgeiou-ugeias-gia-upohreotiki-hrisi-maskas-se-nosokomeia-logo-exarsis-covid-kai-gripis/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934261/ekatodades-fanarakia-fotisan-ton-athinas-sti-nuhta-ton-euhon-na-min-ehoume-polemo-na-einai-ola-agapi-deite-video/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934258/exihniastikan-24-listeies-kai-klopes-sti-thessaloniki-tautopoiithikan-20-drastes-duo-anilikoi/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934257/espase-muti-prolava-heirofreno-allios-tha-itan-polu-heirotera-perigrafei-o-odigos-trolei-pou-xulokopithike-peristeri/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934249/autokinito-hanei-ton-elegho-kai-proskrouei-pano-se-tsimedenia-diahoristika-stin-perifereiaki-odo-thessalonikis-video/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934239/sunelifthi-18hronos-allodapos-pou-eihe-metatrepsei-to-spiti-tou-sta-exarheia-se-souper-market-narkotikon/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934229/megali-piesi-sta-paidiatrika-nosokomeia-logo-gripis-594-paidia-exetastikan-sto-aglaia-kuriakou-tin-kuriaki/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934213/o-pateras-tou-vasili-palaiokosta-mesa-apo-ta-matia-tou-katazitoumenou-giou-tou/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934212/mou-glistrise-skotona-leei-38hroni-gia-to-nekro-vrefos-sto-aigio-ekane-mauri-mageia-o-sudrofos-kataggellei-i-mitera-tis/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934204/sunelifthi-anilikos-sta-ioannina-pou-kukloforouse-me-mahairi-12-ekatoston/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934201/sarotikoi-eleghoi-tis-trohaias-stin-attiki-55889-alkotest-8-odigoi-sunelifthisan-methusmenoi/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934177/exarthrothike-organosi-me-plousia-drasi-kai-leia-pano-apo-12-ekat-apo-apates-me-to-reuma-eos-klopes-ih-kai-polisi-tous-/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934174/sto-nosokomeio-35hroni-motosikletistria-meta-apo-trohaio-me-fortigaki-sti-thessaloniki/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934165/parasursi-pezou-apo-autokinito-stou-zografou-dushereia-stin-kukloforia/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934157/agria-listeia-se-spiti-ilikiomenon-sti-glufada-tous-htupisan-kai-tous-kleidosan-se-domatio-tautopoiithikan-oi-4-drastes/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934155/nea-ionia-agrupnia-gia-tin-upodohi-tou-neou-etous-sto-ioniko-kedro-apo-ton-mitropoliti-gavriil/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934131/xanastithike-to-kukloma-narkotikon-sto-diamerisma-ohuro-stin-agia-varvara-me-trohous-ekopsan-tin-porta-oi-astunomikoi/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934112/kuvernoepithesi-ston-elgo-dimitra-ektos-leitourgias-efarmoges-gia-to-gala-to-kreas-kai-ta-auga/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934080/video-apo-tin-petroupoli-astunomikoi-anazitoun-tous-duo-andres-pou-diefugan-meta-tous-purovolismous-gia-mia-thesi/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934079/friki-stin-kissamo-skulos-dehthike-pollaplous-purovolismous-kai-xepsuhise-ston-dromo/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934077/sunelifthi-43hronos-stin-ko-gia-ekdikitiki-pornografia/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934066/sto-nosokomeio-aniliki-sti-rodo-meta-apo-katanalosi-alkool-sunelifthi-29hronos/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934060/mazi-gia-to-paidi-3940-dora-se-paidia-mesa-apo-tis-giortines-draseis-secret-santa-kai-breakfast-boxes/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934059/mitsotakis-metsovo-i-kaluteri-heimerini-touristiki-periodos-ton-teleutaion-eton-apadisi-se-osous-ta-vlepoun-ola-maura/?utm_source=rss",
-        "https://www.protothema.gr/greece/article/1934055/o-hronos-ekdosis-ton-dikastikon-apofaseon-tou-protou-vathmou-meiothike-kata-468-mesa-se-ena-etos/?utm_source=rss"
+        "https://www.protothema.gr/greece/article/1934608/zefuri-sunelifthi-42hronos-pou-epiheirise-na-listepsei-duo-odigous-taxi-mesa-se-liges-ores/?utm_source=rss"
       ],
-      "seen_at_utc": "2026-12-29T10:24:04.781896+00:00"
+      "seen_at_utc": "2026-12-29T10:51:41.168356+00:00"
     },
     "efsyn": {
-      "url": "https://www.efsyn.gr/ellada/1539724/perissotera-apo-55-000-alkotest-stin-attiki-se-mia-evdomada-sto-044-oi-thetikoi/",
-      "title": "Περισσότερα από 55.000 αλκοτέστ στην Αττική σε μία εβδομάδα – Στο 0,44% οι θετικοί",
-      "normalized_title": "ΠΕΡΙΣΣΟΤΕΡΑ ΑΠΟ 55.000 ΑΛΚΟΤΕΣΤ ΣΤΗΝ ΑΤΤΙΚΗ ΣΕ ΜΙΑ ΕΒΔΟΜΑΔΑ – ΣΤΟ 0,44% ΟΙ ΘΕΤΙΚΟΙ",
+      "url": "https://www.efsyn.gr/ellada/1539691/eyropaiko-synedrio-mild-gia-ti-metanasteysi-sostoteri-pliroforisi-ligoteres-diakriseis/",
+      "title": "Ευρωπαϊκό συνέδριο MILD για τη μετανάστευση: Σωστότερη πληροφόρηση, λιγότερες διακρίσεις",
+      "normalized_title": "ΕΥΡΩΠΑΙΚΟ ΣΥΝΕΔΡΙΟ MILD ΓΙΑ ΤΗ ΜΕΤΑΝΑΣΤΕΥΣΗ: ΣΩΣΤΟΤΕΡΗ ΠΛΗΡΟΦΟΡΗΣΗ, ΛΙΓΟΤΕΡΕΣ ΔΙΑΚΡΙΣΕΙΣ",
       "seen_urls": [
-        "https://www.efsyn.gr/ellada/1539724/perissotera-apo-55-000-alkotest-stin-attiki-se-mia-evdomada-sto-044-oi-thetikoi/",
-        "https://www.efsyn.gr/politiki/1539725/marinakis-o-prothypoyrgos-den-apofasizei-tin-imerominia-ton-eklogon-me-vasi-tis-dimoskopiseis/"
+        "https://www.efsyn.gr/ellada/1539691/eyropaiko-synedrio-mild-gia-ti-metanasteysi-sostoteri-pliroforisi-ligoteres-diakriseis/",
+        "https://www.efsyn.gr/politiki/1539727/ypopsifios-me-ti-nd-o-ithopoios-thanasis-viskadoyrakis-statheres-axies-i-pisti-i-oikogeneia-kai-i-patrida/"
       ],
-      "seen_at_utc": "2026-12-29T10:30:14.789941+00:00"
+      "seen_at_utc": "2026-12-29T10:51:41.168322+00:00"
     },
     "in_gr": {
-      "url": "https://www.in.gr/2026/12/29/sports/football/atletiko-madritis-to-2026-itan-i-xronia-pou-gkremistike-to-kastro-tou-metropolitano/",
-      "title": "Το 2026 ήταν η χρονιά που γκρεμίστηκε το «κάστρο» του Μετροπολιτάνο",
-      "normalized_title": "ΤΟ 2026 ΗΤΑΝ Η ΧΡΟΝΙΑ ΠΟΥ ΓΚΡΕΜΙΣΤΗΚΕ ΤΟ «ΚΑΣΤΡΟ» ΤΟΥ ΜΕΤΡΟΠΟΛΙΤΑΝΟ",
+      "url": "https://www.in.gr/2026/12/29/greece/ellinas-katoikos-tis-avanas-o-kouvanikos-laos-peina-eno-eimai-edo-i-kardia-mou-vrisketai-ekei/",
+      "title": "Κραυγή αγωνίας από Έλληνα κάτοικο της Αβάνας: «Ο Κουβανικός λαός πεινά - Ενώ είμαι εδώ, η καρδιά μου βρίσκεται εκεί»",
+      "normalized_title": "ΚΡΑΥΓΗ ΑΓΩΝΙΑΣ ΑΠΟ ΕΛΛΗΝΑ ΚΑΤΟΙΚΟ ΤΗΣ ΑΒΑΝΑΣ: «Ο ΚΟΥΒΑΝΙΚΟΣ ΛΑΟΣ ΠΕΙΝΑ - ΕΝΩ ΕΙΜΑΙ ΕΔΩ, Η ΚΑΡΔΙΑ ΜΟΥ ΒΡΙΣΚΕΤΑΙ ΕΚΕΙ»",
       "seen_urls": [
-        "https://www.in.gr/2026/12/29/sports/football/atletiko-madritis-to-2026-itan-i-xronia-pou-gkremistike-to-kastro-tou-metropolitano/",
-        "https://www.in.gr/2026/12/29/greece/ptosi-atomou-stis-grammes-tou-isap-ston-agio-eleytherio-kleistoi-eksi-stathmoi/"
+        "https://www.in.gr/2026/12/29/greece/ellinas-katoikos-tis-avanas-o-kouvanikos-laos-peina-eno-eimai-edo-i-kardia-mou-vrisketai-ekei/",
+        "https://www.in.gr/2026/12/29/politics/politiki-grammateia/oraios-o-antiperispasmos-me-to-pegasus-alla-den-exei-drako-metopiki-tsipra-me-kyvernisi-gia-tis-ypoklopes/"
       ],
-      "seen_at_utc": "2026-12-29T10:30:14.789898+00:00"
+      "seen_at_utc": "2026-12-29T10:51:41.168281+00:00"
     }
   },
-  "updated_at_utc": "2026-12-29T10:30:14.790017+00:00"
+  "updated_at_utc": "2026-12-29T10:51:41.168431+00:00"
 }
