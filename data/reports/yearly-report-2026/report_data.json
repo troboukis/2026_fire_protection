@@ -1,13 +1,13 @@
 {
  "meta": {
-  "built_at": "2026-12-30T16:21:34+00:00",
-  "database_now": "2026-12-30T16:21:30.788979+00:00",
-  "snapshot_at": "2026-12-30T18:21:30+02:00",
-  "snapshot_date": "2026-12-30",
-  "snapshot_time": "18:21",
+  "built_at": "2026-12-31T01:20:10+00:00",
+  "database_now": "2026-12-31T01:19:53.483385+00:00",
+  "snapshot_at": "2026-12-31T03:19:52+02:00",
+  "snapshot_date": "2026-12-31",
+  "snapshot_time": "03:19",
   "report_year": 2026,
   "period_start": "2026-01-01",
-  "period_end": "2026-12-30",
+  "period_end": "2026-12-31",
   "year_complete": false,
   "latest_contract_signed": "2026-12-29",
   "latest_payment_published": "2026-12-30",
@@ -742,8 +742,8 @@
  "ytd": [
   {
    "year": 2024,
-   "contracts": 2057,
-   "amount": 312219051.9,
+   "contracts": 2061,
+   "amount": 314981912.99,
    "by_group": [
     {
      "group": "Υπουργεία",
@@ -752,18 +752,18 @@
     },
     {
      "group": "Δήμοι",
-     "contracts": 940,
-     "amount": 23985668.69
+     "contracts": 942,
+     "amount": 24011747.72
     },
     {
      "group": "Περιφέρειες",
-     "contracts": 469,
-     "amount": 14366870.88
+     "contracts": 470,
+     "amount": 16342878.94
     },
     {
      "group": "Λοιποί φορείς",
-     "contracts": 275,
-     "amount": 16067857.98
+     "contracts": 276,
+     "amount": 16828631.98
     }
    ],
    "by_prevention": [
@@ -776,14 +776,14 @@
     {
      "class": "Πρόληψη",
      "code": 1,
-     "contracts": 1294,
-     "amount": 230846959.81
+     "contracts": 1297,
+     "amount": 233593691.87
     },
     {
      "class": "Χωρίς σαφή κατάταξη",
      "code": 2,
-     "contracts": 387,
-     "amount": 36946434.0
+     "contracts": 388,
+     "amount": 36962563.03
     },
     {
      "class": "Χωρίς ταξινόμηση ακόμη",
@@ -795,18 +795,18 @@
   },
   {
    "year": 2025,
-   "contracts": 2463,
-   "amount": 308849971.01,
+   "contracts": 2469,
+   "amount": 308889639.59,
    "by_group": [
     {
      "group": "Υπουργεία",
-     "contracts": 405,
-     "amount": 208232681.07
+     "contracts": 407,
+     "amount": 208239481.07
     },
     {
      "group": "Δήμοι",
-     "contracts": 1151,
-     "amount": 38358952.03
+     "contracts": 1155,
+     "amount": 38391820.61
     },
     {
      "group": "Περιφέρειες",
@@ -829,20 +829,20 @@
     {
      "class": "Πρόληψη",
      "code": 1,
-     "contracts": 1374,
-     "amount": 222259292.82
+     "contracts": 1376,
+     "amount": 222265486.52
     },
     {
      "class": "Χωρίς σαφή κατάταξη",
      "code": 2,
-     "contracts": 478,
-     "amount": 36439956.79
+     "contracts": 481,
+     "amount": 36452056.79
     },
     {
      "class": "Χωρίς ταξινόμηση ακόμη",
      "code": null,
-     "contracts": 84,
-     "amount": 7557573.36
+     "contracts": 85,
+     "amount": 7578948.24
     }
    ]
   },
