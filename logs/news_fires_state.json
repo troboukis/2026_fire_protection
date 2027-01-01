@@ -1,13 +1,13 @@
 {
   "sources": {
     "kathimerini": {
-      "url": "https://www.kathimerini.gr/society/564685399/rizosan-stin-ellada-velonia-ti-velonia/",
-      "title": "Ρίζωσαν στην Ελλάδα, βελονιά τη βελονιά",
-      "normalized_title": "ΡΙΖΩΣΑΝ ΣΤΗΝ ΕΛΛΑΔΑ, ΒΕΛΟΝΙΑ ΤΗ ΒΕΛΟΝΙΑ",
+      "url": "https://www.kathimerini.gr/society/564687415/ierapetra-treis-syllipseis-gia-klopes-chalkoy-apo-oikodomes/",
+      "title": "Ιεράπετρα: Τρεις συλλήψεις για κλοπές χαλκού από οικοδομές",
+      "normalized_title": "ΙΕΡΑΠΕΤΡΑ: ΤΡΕΙΣ ΣΥΛΛΗΨΕΙΣ ΓΙΑ ΚΛΟΠΕΣ ΧΑΛΚΟΥ ΑΠΟ ΟΙΚΟΔΟΜΕΣ",
       "seen_urls": [
-        "https://www.kathimerini.gr/society/564685399/rizosan-stin-ellada-velonia-ti-velonia/"
+        "https://www.kathimerini.gr/society/564687415/ierapetra-treis-syllipseis-gia-klopes-chalkoy-apo-oikodomes/"
       ],
-      "seen_at_utc": "2027-01-01T10:30:05.997475+00:00"
+      "seen_at_utc": "2027-01-01T10:51:16.631827+00:00"
     },
     "news247": {
       "url": "https://www.news247.gr/politiki/androulakis-oi-epta-desmefseis-tou-pasok-gia-tis-mikromesaies-epixeiriseis/",
@@ -1268,24 +1268,26 @@
       "seen_at_utc": "2027-01-01T10:30:05.997625+00:00"
     },
     "efsyn": {
-      "url": "https://www.efsyn.gr/politiki/1541830/sto-fanari-gia-tin-protohronia-o-kyriakos-mitsotakis-megali-hara-mas-na-eimaste-edo-eikones-vinteo/",
-      "title": "Στο Φανάρι για την Πρωτοχρονιά ο Κυριάκος Μητσοτάκης: «Μεγάλη χαρά μας να είμαστε εδώ» [εικόνες – βίντεο]",
-      "normalized_title": "ΣΤΟ ΦΑΝΑΡΙ ΓΙΑ ΤΗΝ ΠΡΩΤΟΧΡΟΝΙΑ Ο ΚΥΡΙΑΚΟΣ ΜΗΤΣΟΤΑΚΗΣ: «ΜΕΓΑΛΗ ΧΑΡΑ ΜΑΣ ΝΑ ΕΙΜΑΣΤΕ ΕΔΩ» [ΕΙΚΟΝΕΣ – ΒΙΝΤΕΟ]",
+      "url": "https://www.efsyn.gr/politiki/1541841/minyma-kke-gia-to-2027-kathe-hronos-poy-perna-ginontai-olo-kai-pio-fanera-ta-megala-adiexoda-toy-kapitalismoy/",
+      "title": "Μήνυμα ΚΚΕ για το 2027: «Κάθε χρόνος που περνά γίνονται όλο και πιο φανερά τα μεγάλα αδιέξοδα του καπιταλισμού»",
+      "normalized_title": "ΜΗΝΥΜΑ ΚΚΕ ΓΙΑ ΤΟ 2027: «ΚΑΘΕ ΧΡΟΝΟΣ ΠΟΥ ΠΕΡΝΑ ΓΙΝΟΝΤΑΙ ΟΛΟ ΚΑΙ ΠΙΟ ΦΑΝΕΡΑ ΤΑ ΜΕΓΑΛΑ ΑΔΙΕΞΟΔΑ ΤΟΥ ΚΑΠΙΤΑΛΙΣΜΟΥ»",
       "seen_urls": [
-        "https://www.efsyn.gr/politiki/1541830/sto-fanari-gia-tin-protohronia-o-kyriakos-mitsotakis-megali-hara-mas-na-eimaste-edo-eikones-vinteo/"
+        "https://www.efsyn.gr/politiki/1541841/minyma-kke-gia-to-2027-kathe-hronos-poy-perna-ginontai-olo-kai-pio-fanera-ta-megala-adiexoda-toy-kapitalismoy/"
       ],
-      "seen_at_utc": "2027-01-01T10:30:05.997583+00:00"
+      "seen_at_utc": "2027-01-01T10:51:16.631903+00:00"
     },
     "in_gr": {
-      "url": "https://www.in.gr/2027/01/01/greece/protoxronia-pos-kinountai-simera-ta-mmm-stin-athina/",
-      "title": "Πρωτοχρονιά: Πώς κινούνται σήμερα τα ΜΜΜ στην Αθήνα",
-      "normalized_title": "ΠΡΩΤΟΧΡΟΝΙΑ: ΠΩΣ ΚΙΝΟΥΝΤΑΙ ΣΗΜΕΡΑ ΤΑ ΜΜΜ ΣΤΗΝ ΑΘΗΝΑ",
+      "url": "https://www.in.gr/2027/01/01/economy/aade-ektos-leitourgias-efarmoges-gia-deka-imeres-ti-allazei-stis-pliromes/",
+      "title": "Εκτός λειτουργίες εφαρμογές της ΑΑΔΕ για δέκα μέρες - Τι αλλάζει στις πληρωμές",
+      "normalized_title": "ΕΚΤΟΣ ΛΕΙΤΟΥΡΓΙΕΣ ΕΦΑΡΜΟΓΕΣ ΤΗΣ ΑΑΔΕ ΓΙΑ ΔΕΚΑ ΜΕΡΕΣ - ΤΙ ΑΛΛΑΖΕΙ ΣΤΙΣ ΠΛΗΡΩΜΕΣ",
       "seen_urls": [
-        "https://www.in.gr/2027/01/01/greece/protoxronia-pos-kinountai-simera-ta-mmm-stin-athina/",
-        "https://www.in.gr/2027/01/01/sports/football/o-montrits-ypoklithike-ston-florentino-pereth-perasa-13-xronia-me-ton-kalytero-proedro-olon-ton-epoxon/"
+        "https://www.in.gr/2027/01/01/economy/aade-ektos-leitourgias-efarmoges-gia-deka-imeres-ti-allazei-stis-pliromes/",
+        "https://www.in.gr/2027/01/01/sports/basketball/euroleague/o-gianai-apeilise-me-minysi-tin-podosfairiki-xapoel-tel-aviv-logo-apodokimasion/",
+        "https://www.in.gr/2027/01/01/economy/oikonomikes-eidiseis/fotovoltaika-kai-mpataries-meionoun-to-kostos-energeias-kata-40/",
+        "https://www.in.gr/2027/01/01/greece/2027-oles-oi-argies-tis-neas-xronias-pote-peftei-to-pasxa-kai-pos-diamorfonontai-ta-triimera/"
       ],
-      "seen_at_utc": "2027-01-01T10:30:05.997520+00:00"
+      "seen_at_utc": "2027-01-01T10:51:16.631867+00:00"
     }
   },
-  "updated_at_utc": "2027-01-01T10:30:05.997693+00:00"
+  "updated_at_utc": "2027-01-01T10:51:16.631953+00:00"
 }
