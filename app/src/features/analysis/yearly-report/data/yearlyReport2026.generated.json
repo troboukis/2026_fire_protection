@@ -1,14 +1,14 @@
 {
  "meta": {
-  "built_at": "2026-12-31T16:21:05+00:00",
-  "database_now": "2026-12-31T16:21:01.318795+00:00",
-  "snapshot_at": "2026-12-31T18:21:00+02:00",
-  "snapshot_date": "2026-12-31",
-  "snapshot_time": "18:21",
+  "built_at": "2027-01-01T01:40:21+00:00",
+  "database_now": "2027-01-01T01:40:02.664207+00:00",
+  "snapshot_at": "2027-01-01T03:40:02+02:00",
+  "snapshot_date": "2027-01-01",
+  "snapshot_time": "03:40",
   "report_year": 2026,
   "period_start": "2026-01-01",
   "period_end": "2026-12-31",
-  "year_complete": false,
+  "year_complete": true,
   "latest_contract_signed": "2026-12-30",
   "latest_payment_published": "2026-12-31",
   "vat_rate": 0.24
