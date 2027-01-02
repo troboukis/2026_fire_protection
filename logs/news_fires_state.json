@@ -1,84 +1,13 @@
 {
   "sources": {
     "kathimerini": {
-      "url": "https://www.kathimerini.gr/society/564684991/teli-kykloforias-2027-pos-ypologizetai-to-prostimo-gia-ekprothesmi-pliromi-analytika-paradeigmata/",
-      "title": "Τέλη κυκλοφορίας 2027: Πώς υπολογίζεται το πρόστιμο για εκπρόθεσμη πληρωμή – Αναλυτικά παραδείγματα",
-      "normalized_title": "ΤΕΛΗ ΚΥΚΛΟΦΟΡΙΑΣ 2027: ΠΩΣ ΥΠΟΛΟΓΙΖΕΤΑΙ ΤΟ ΠΡΟΣΤΙΜΟ ΓΙΑ ΕΚΠΡΟΘΕΣΜΗ ΠΛΗΡΩΜΗ – ΑΝΑΛΥΤΙΚΑ ΠΑΡΑΔΕΙΓΜΑΤΑ",
+      "url": "https://www.kathimerini.gr/world/564688912/mesi-anatoli-anisychia-stis-vryxelles-gia-nea-energeiaki-krisi-ekklisi-gia-apoklimakosi/",
+      "title": "Μέση Ανατολή: Ανησυχία στις Βρυξέλλες για νέα ενεργειακή κρίση – Έκκληση για αποκλιμάκωση",
+      "normalized_title": "ΜΕΣΗ ΑΝΑΤΟΛΗ: ΑΝΗΣΥΧΙΑ ΣΤΙΣ ΒΡΥΞΕΛΛΕΣ ΓΙΑ ΝΕΑ ΕΝΕΡΓΕΙΑΚΗ ΚΡΙΣΗ – ΕΚΚΛΗΣΗ ΓΙΑ ΑΠΟΚΛΙΜΑΚΩΣΗ",
       "seen_urls": [
-        "https://www.kathimerini.gr/society/564684991/teli-kykloforias-2027-pos-ypologizetai-to-prostimo-gia-ekprothesmi-pliromi-analytika-paradeigmata/",
-        "https://www.kathimerini.gr/k/gastronomos/564686578/chylopites-me-xinomyzithra-kai-pesto-maintanoy-me-koykoynaria/",
-        "https://www.kathimerini.gr/politics/564688906/mesi-anatoli-synedriazei-ektaktos-ayrio-to-kysea-gia-tis-exelixeis/",
-        "https://www.kathimerini.gr/society/564688900/ektakto-deltio-tis-emy-erchontai-vroches-kai-kataigides/",
-        "https://www.kathimerini.gr/world/564688882/mesi-anatoli-provlimata-stin-enaeria-kykloforia-logo-ton-neon-vomvardismon/",
-        "https://www.kathimerini.gr/society/564688879/nea-ionia-paresyran-me-ich-ypallilo-kavas-gia-na-min-plirosoyn/",
-        "https://www.kathimerini.gr/world/564688870/idf-stocheysame-ton-chamene-tha-yparxei-enimerosi-gia-ta-apotelesmata/",
-        "https://www.kathimerini.gr/society/564688867/tragodia-stin-anavysso-enas-nekros-kai-enas-traymatias-se-trochaio/",
-        "https://www.kathimerini.gr/politics/564688858/ektaktos-stin-kypro-i-fregata-nearchos/",
-        "https://www.kathimerini.gr/k/gastronomos/564686572/choirino-me-esperidoeidi-apo-ti-nena-ismyrnogloy/",
-        "https://www.kathimerini.gr/politics/564688852/dendias-se-etoimotita-polemiko-naytiko-kai-polemiki-aeroporia-gia-syndromi-stin-kypro/",
-        "https://www.kathimerini.gr/world/564688846/oykrania-elixe-i-48ori-ekecheiria-gia-tin-protochronia/",
-        "https://www.kathimerini.gr/society/564685372/i-istoria-tis-polis-synomilei-me-to-simera/",
-        "https://www.kathimerini.gr/world/564688840/mesi-anatoli-nea-anaflexi-me-pligmata-ipa-kai-israil-kata-toy-iran/",
-        "https://www.kathimerini.gr/society/reportaz/564673441/oi-ntetektiv-tis-asfaltoy/",
-        "https://www.kathimerini.gr/society/564688834/cheimerines-ekptoseis-2027-pote-kanoyn-premiera-poies-kyriakes-tha-einai-anoichta-ta-katastimata/",
-        "https://www.kathimerini.gr/society/564688828/me-ypsiles-thermokrasies-kai-vroches-to-savvatokyriako/",
-        "https://www.kathimerini.gr/world/564688816/gbu-43-i-mitera-olon-ton-vomvon-to-yperoplo-poy-chrisimopoiisan-oi-ipa-kata-toy-iran/",
-        "https://www.kathimerini.gr/k/gastronomos/564686566/kotopoylo-me-mila-kai-amygdalovoytyro-sto-tigani/",
-        "https://www.kathimerini.gr/world/564688807/stis-floges-i-mesi-anatoli-pligmata-kai-apeiles-meta-ta-nea-chtypimata-kata-toy-iran/",
-        "https://www.kathimerini.gr/istoria/564686446/san-simera-2-ianoyarioy-1492-paradidetai-to-emirato-tis-granada/",
-        "https://www.kathimerini.gr/life/564685441/i-foyska-ton-sympliromaton-diatrofis/",
-        "https://www.kathimerini.gr/visual/infographics/564685714/se-istoriko-ypsilo-oi-times-katoikion/",
-        "https://www.kathimerini.gr/eortologio/564678598/eortologio-poioi-giortazoyn-simera-2-ianoyarioy/",
-        "https://www.kathimerini.gr/world/564688804/ipa-kai-israil-chtypoyn-xana-to-iran/",
-        "https://www.kathimerini.gr/culture/564685513/ta-megala-eikastika-rantevoy/",
-        "https://www.kathimerini.gr/world/564688795/i-anthropic-zita-syggnomi-gia-tin-koinopoiisi-dedomenon-christon-toy-claude/",
-        "https://www.kathimerini.gr/culture/564685528/etos-manoli-andronikoy-to-2027/",
-        "https://www.kathimerini.gr/life/technology/564688792/poso-allaxe-i-zoi-me-tin-techniti-noimosyni-i-google-kanei-apologismo/",
-        "https://www.kathimerini.gr/economy/business/564685741/oi-katatheseis-ton-epicheiriseon-ayxithikan-kata-15-3-dis-sto-11mino/",
-        "https://www.kathimerini.gr/world/564688786/kolomvia-o-stratos-vomvardise-theseis-diakiniton-narkotikon-29-nekroi/",
-        "https://www.kathimerini.gr/athletics/564688780/top-talents-2027-deka-ellines-kato-ton-18-eton-poy-xechorizoyn/",
-        "https://www.kathimerini.gr/world/564687784/pethane-sta-32-toy-choris-diathiki-machi-gia-tin-perioysia-toy-disekatommyrioychoy-idryti-tis-ondo/",
-        "https://www.kathimerini.gr/world/564688375/ekrixi-fortigoy-sti-nea-yorki-okto-traymaties/",
-        "https://www.kathimerini.gr/world/564687715/analysi-cnn-o-netaniachoy-thelei-na-rixei-tin-kyvernisi-poy-ton-edioxe-apo-tin-exoysia/",
-        "https://www.kathimerini.gr/world/564687685/tha-epistrepsei-o-erntogan-sto-ntavos/",
-        "https://www.kathimerini.gr/world/564687616/amerikanikes-mystikes-ypiresies-kineziki-voitheia-stin-anaptyxi-drones-se-koyva-nikaragoya/",
-        "https://www.kathimerini.gr/economy/564685693/okto-stoys-deka-ergodotes-den-vriskoyn-to-katallilo-prosopiko/",
-        "https://www.kathimerini.gr/world/564687790/tragodia-stin-india-72-nekroi-apo-ti-chionostivada-sto-kasmir/",
-        "https://www.kathimerini.gr/world/564687763/epikoinonia-tramp-aizenkot-gia-to-iran-sto-trapezi-nea-pligmata/",
-        "https://www.kathimerini.gr/world/564687745/vienni-antidraseis-gia-ton-roso-maestro-stin-protochroniatiki-synaylia/",
-        "https://www.kathimerini.gr/culture/564685510/foros-epi-tis-vlakeias/",
-        "https://www.kathimerini.gr/society/dikastiko/564687730/enosi-dikastikon-leitoyrgon-ste-anisychia-gia-tis-dimosies-paremvaseis-se-ekkremeis-ypotheseis/",
-        "https://www.kathimerini.gr/society/564685396/prostasia-me-asteriskoys-sto-ethniko-parko-delta-axioy/",
-        "https://www.kathimerini.gr/society/564687676/fotia-se-diamerisma-pemptoy-orofoy-stin-kallithea-anafores-gia-dyo-egklovismenoys/",
-        "https://www.kathimerini.gr/society/564687643/metanasteytiko-pano-apo-32-000-afixeis-stin-kriti-to-2026/",
-        "https://www.kathimerini.gr/world/564687637/koyvanos-axiomatikos-amyntika-ta-drones-stis-egkatastaseis-poy-vomvardisan-oi-ipa/",
-        "https://www.kathimerini.gr/culture/564687604/pethane-o-ereynitis-toy-rempetikoy-panagiotis-koynadis/",
-        "https://www.kathimerini.gr/k/gastronomos/564686551/ti-trone-oi-giaponezoi-stis-giortes-to-paraxeno-ethimo-toy-kfc-oi-toyrtes-kai-ta-mochi/",
-        "https://www.kathimerini.gr/society/564687592/dipli-piesi-sta-nosokomeia-apo-gripi-kai-koronoio/",
-        "https://www.kathimerini.gr/society/564685375/mporei-i-athina-na-ginei-amsterntam/",
-        "https://www.kathimerini.gr/world/564687586/i-kataigida-eric-saronei-ti-gallia-me-anemoys-eos-140-chlm-ora-kai-chionoptoseis/",
-        "https://www.kathimerini.gr/culture/cinema/564679564/giati-vlepoyme-kathe-chrono-tis-idies-eortastikes-tainies/",
-        "https://www.kathimerini.gr/athletics/analysis/564687556/dyo-podosfairikes-eyches-gia-to-2027/",
-        "https://www.kathimerini.gr/society/564687571/minysi-iatroy-ston-g-kalliakmani-meta-to-epeisodio-sto-kentro-ygeias-astakoy/",
-        "https://www.kathimerini.gr/life/wellness/564663676/gymnastiki-prin-apo-tin-anatoli-toy-ilioy/",
-        "https://www.kathimerini.gr/athletics/564687547/loytseskoy-to-2026-itan-i-cheiroteri-chronia-poy-echo-zisei-ypefera-otan-efyga-ap-ton-paok/",
-        "https://www.kathimerini.gr/k/gastronomos/564686545/choirino-me-selino-kai-agria-chorta-apo-tin-kalamata/",
-        "https://www.kathimerini.gr/politics/564687532/tasoylas-i-enotita-tha-mas-exoplisei-gia-tis-prokliseis-tis-neas-eklogikis-chronias/",
-        "https://www.kathimerini.gr/world/564687517/tramp-gia-iran-den-schediazo-ameso-pligma-alla-to-kathestos-symperiferetai-aschima/",
-        "https://www.kathimerini.gr/world/564687508/epanekkinisi-stis-scheseis-germanias-toyrkias-to-2027/",
-        "https://www.kathimerini.gr/world/564687496/tailandi-35-nekroi-kathe-imera-se-trochaia-dystychimata/",
-        "https://www.kathimerini.gr/society/dikastiko/564687484/enosi-dikastikon-leitoyrgon-elegktikoy-synedrioy-i-krisi-gia-tin-exetasi-martyron-anikei-sto-dikazon-dikastirio/",
-        "https://www.kathimerini.gr/world/564687472/zelenski-o-poytin-chrisimopoiei-tis-eortastikes-ekecheiries-gia-na-epireasei-ton-tramp/",
-        "https://www.kathimerini.gr/k/gastronomos/564686530/moschari-sofigado-me-petimezi-kydonia-kai-mpoyrneles/",
-        "https://www.kathimerini.gr/world/564687463/e-e-ochi-se-monomeri-allagi-toy-status-quo-sta-stena-tis-taivan/",
-        "https://www.kathimerini.gr/world/564687445/yemeni-toylachiston-11-nekroi-apo-saoydaravikoys-vomvardismoys/",
-        "https://www.kathimerini.gr/politics/564687454/kyr-mitsotakis-apo-to-fanari-i-ellada-epithymei-ti-synergasia-me-oloys-toys-geitones-tis/",
-        "https://www.kathimerini.gr/world/564687442/saoydiki-aravia-toylachiston-248-ekteleseis-to-2026/",
-        "https://www.kathimerini.gr/world/564687430/vretania-i-proti-eyropaiki-chora-me-katholiki-apagoreysi-agoras-kapnoy-stis-epomenes-genies/",
-        "https://www.kathimerini.gr/visual/podcasts/564684187/i-nea-geografia-tis-oikonomikis-ischyos-oi-prokliseis-gia-tin-eyropi-kai-tin-ellada/",
-        "https://www.kathimerini.gr/world/564687421/indonisia-tesseris-nekroi-kai-13-agnooymenoi-apo-xafnikes-plimmyres/"
+        "https://www.kathimerini.gr/world/564688912/mesi-anatoli-anisychia-stis-vryxelles-gia-nea-energeiaki-krisi-ekklisi-gia-apoklimakosi/"
       ],
-      "seen_at_utc": "2027-01-02T10:18:52.160197+00:00"
+      "seen_at_utc": "2027-01-02T10:51:31.508112+00:00"
     },
     "news247": {
       "url": "https://www.news247.gr/politiki/androulakis-oi-epta-desmefseis-tou-pasok-gia-tis-mikromesaies-epixeiriseis/",
@@ -1330,33 +1259,42 @@
       "seen_at_utc": "2026-07-13T16:41:36.396004+00:00"
     },
     "protothema": {
-      "url": "https://www.protothema.gr/greece/article/1936289/epeisodio-on-air-karmitrou-vasilakopoulou-na-ta-kano-ola-moni-mou-gia-na-min-pieso-to-esu-laikismos-tou-aishistou-eidous/?utm_source=rss",
-      "title": "Επεισόδιο on air Καραμήτρου-Βασιλακοπούλου: «Να τα κάνω όλα μόνη μου για να μην πιέσω το ΕΣΥ» - «Λαϊκισμος του αισχίστου είδους»",
-      "normalized_title": "ΕΠΕΙΣΟΔΙΟ ON AIR ΚΑΡΑΜΗΤΡΟΥ-ΒΑΣΙΛΑΚΟΠΟΥΛΟΥ: «ΝΑ ΤΑ ΚΑΝΩ ΟΛΑ ΜΟΝΗ ΜΟΥ ΓΙΑ ΝΑ ΜΗΝ ΠΙΕΣΩ ΤΟ ΕΣΥ» - «ΛΑΙΚΙΣΜΟΣ ΤΟΥ ΑΙΣΧΙΣΤΟΥ ΕΙΔΟΥΣ»",
+      "url": "https://www.protothema.gr/greece/article/1936297/vandalisan-ton-tafo-tou-paulou-fussa-sto-shisto-espasan-ola-ta-marmara-deite-fotografies/?utm_source=rss",
+      "title": "Βανδάλισαν τον τάφο του Παύλου Φύσσα στο Σχιστό, έσπασαν όλα τα μάρμαρα, δείτε φωτογραφίες",
+      "normalized_title": "ΒΑΝΔΑΛΙΣΑΝ ΤΟΝ ΤΑΦΟ ΤΟΥ ΠΑΥΛΟΥ ΦΥΣΣΑ ΣΤΟ ΣΧΙΣΤΟ, ΕΣΠΑΣΑΝ ΟΛΑ ΤΑ ΜΑΡΜΑΡΑ, ΔΕΙΤΕ ΦΩΤΟΓΡΑΦΙΕΣ",
       "seen_urls": [
-        "https://www.protothema.gr/greece/article/1936289/epeisodio-on-air-karmitrou-vasilakopoulou-na-ta-kano-ola-moni-mou-gia-na-min-pieso-to-esu-laikismos-tou-aishistou-eidous/?utm_source=rss"
+        "https://www.protothema.gr/greece/article/1936297/vandalisan-ton-tafo-tou-paulou-fussa-sto-shisto-espasan-ola-ta-marmara-deite-fotografies/?utm_source=rss",
+        "https://www.protothema.gr/greece/article/1936296/anilikos-peiraxe-tin-ilektroniki-tautotita-tou-gia-na-bei-se-bar-sto-irakleio-kai-na-piei-alkool/?utm_source=rss"
       ],
-      "seen_at_utc": "2027-01-02T10:30:13.927538+00:00"
+      "seen_at_utc": "2027-01-02T10:51:31.508233+00:00"
     },
     "efsyn": {
-      "url": "https://www.efsyn.gr/ellada/1542374/fasistiki-proklisi-sto-shisto-vandalisan-ton-tafo-toy-payloy-fyssa-eikones/",
-      "title": "Φασιστική πρόκληση στο Σχιστό: Βανδάλισαν τον τάφο του Παύλου Φύσσα [εικόνες]",
-      "normalized_title": "ΦΑΣΙΣΤΙΚΗ ΠΡΟΚΛΗΣΗ ΣΤΟ ΣΧΙΣΤΟ: ΒΑΝΔΑΛΙΣΑΝ ΤΟΝ ΤΑΦΟ ΤΟΥ ΠΑΥΛΟΥ ΦΥΣΣΑ [ΕΙΚΟΝΕΣ]",
+      "url": "https://www.efsyn.gr/gallery/ogdonta-hronia-pio-grigoros-ap-ti-skia-toy/",
+      "title": "Ογδόντα χρόνια πιο γρήγορος απ’ τη σκιά του!",
+      "normalized_title": "ΟΓΔΟΝΤΑ ΧΡΟΝΙΑ ΠΙΟ ΓΡΗΓΟΡΟΣ ΑΠ’ ΤΗ ΣΚΙΑ ΤΟΥ!",
       "seen_urls": [
-        "https://www.efsyn.gr/ellada/1542374/fasistiki-proklisi-sto-shisto-vandalisan-ton-tafo-toy-payloy-fyssa-eikones/"
+        "https://www.efsyn.gr/gallery/ogdonta-hronia-pio-grigoros-ap-ti-skia-toy/",
+        "https://www.efsyn.gr/gallery/thaymata-stin-agria-dysi/",
+        "https://www.efsyn.gr/gallery/mia-eikona-347-lexeis/",
+        "https://www.efsyn.gr/gallery/to-lexiko-tis-krisis-02-01-2027/",
+        "https://www.efsyn.gr/gallery/i-teleytaia-epanastasi/",
+        "https://www.efsyn.gr/gallery/h-eis-ton-ps-02-01-2027/",
+        "https://www.efsyn.gr/gallery/pos-einai-apo-mesa-02-01-2027/",
+        "https://www.efsyn.gr/gallery/ennea-pente-02-01-2027/",
+        "https://www.efsyn.gr/politiki/1542037/ypoklopes-gyrise-mpoymerangk-to-siopitirio-mitsotaki-fovithike-ti-martyria-dendia/"
       ],
-      "seen_at_utc": "2027-01-02T10:30:13.927475+00:00"
+      "seen_at_utc": "2027-01-02T10:51:31.508195+00:00"
     },
     "in_gr": {
-      "url": "https://www.in.gr/2027/01/02/politics/diplomatia/ektakti-synedriasi-tou-kysea-tin-kyriaki-meta-tin-epithesi-ipa-israil-sto-iran/",
-      "title": "Έκτακτη συνεδρίαση του ΚΥΣΕΑ την Κυριακή μετά την επίθεση ΗΠΑ – Ισραήλ στο Ιράν",
-      "normalized_title": "ΕΚΤΑΚΤΗ ΣΥΝΕΔΡΙΑΣΗ ΤΟΥ ΚΥΣΕΑ ΤΗΝ ΚΥΡΙΑΚΗ ΜΕΤΑ ΤΗΝ ΕΠΙΘΕΣΗ ΗΠΑ – ΙΣΡΑΗΛ ΣΤΟ ΙΡΑΝ",
+      "url": "https://www.in.gr/2027/01/02/greece/paylos-fyssas-vandalisan-ton-tafo-tou-sto-nekrotafeio-sxistou/",
+      "title": "Βανδάλισαν τον τάφο του Παύλου Φύσσα στο νεκροταφείο Σχιστού",
+      "normalized_title": "ΒΑΝΔΑΛΙΣΑΝ ΤΟΝ ΤΑΦΟ ΤΟΥ ΠΑΥΛΟΥ ΦΥΣΣΑ ΣΤΟ ΝΕΚΡΟΤΑΦΕΙΟ ΣΧΙΣΤΟΥ",
       "seen_urls": [
-        "https://www.in.gr/2027/01/02/politics/diplomatia/ektakti-synedriasi-tou-kysea-tin-kyriaki-meta-tin-epithesi-ipa-israil-sto-iran/",
-        "https://www.in.gr/2027/01/02/politics/politiki-grammateia/kke-oi-nees-egklimatikes-epitheseis-ton-ipa-israil-sto-iran-epivevaionoun-pos-i-fotia-tou-polemou-dynamonei/"
+        "https://www.in.gr/2027/01/02/greece/paylos-fyssas-vandalisan-ton-tafo-tou-sto-nekrotafeio-sxistou/",
+        "https://www.in.gr/2027/01/02/sports/othersports/united-cup-exase-o-tsitsipas-isofarise-i-tsexia/"
       ],
-      "seen_at_utc": "2027-01-02T10:30:13.927401+00:00"
+      "seen_at_utc": "2027-01-02T10:51:31.508160+00:00"
     }
   },
-  "updated_at_utc": "2027-01-02T10:30:13.927616+00:00"
+  "updated_at_utc": "2027-01-02T10:51:31.508302+00:00"
 }
